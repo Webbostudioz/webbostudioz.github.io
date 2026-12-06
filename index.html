@@ -60,6 +60,10 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .ptc{position:absolute;animation:ptc 2.3s cubic-bezier(.16,1,.3,1) both}@keyframes ptc{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3)}12%{opacity:1}62%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 .mockin{animation:mockin .7s 1.45s ease both}@keyframes mockin{from{opacity:0}to{opacity:1}}
 .hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.atk{animation:atk 3s ease-in infinite}@keyframes atk{0%{transform:translate(var(--x),var(--y));opacity:0}12%{opacity:1}55%{transform:translate(calc(var(--x) * .27),calc(var(--y) * .27));opacity:1}80%{transform:translate(calc(var(--x) * .55),calc(var(--y) * .55));opacity:0}100%{opacity:0}}
+.shring{animation:shring 2.6s ease-out infinite}@keyframes shring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.shon{animation:shon .5s ease-in-out infinite alternate}@keyframes shon{from{box-shadow:0 0 40px rgba(200,255,61,.18)}to{box-shadow:0 0 90px rgba(200,255,61,.5)}}
+.svc2:hover{border-color:#34343D;transform:translateY(-4px)}
 
 }
 
@@ -109,6 +113,10 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .wr{-webkit-appearance:none;appearance:none;width:100%;height:4px;margin:6px 0;border-radius:2px;background:linear-gradient(90deg,#C8FF3D var(--p),#2E2E36 var(--p));outline:none;cursor:pointer}.wr::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#F4F4F0;border:4px solid #C8FF3D;box-shadow:0 4px 12px rgba(0,0,0,.45)}.wr::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#F4F4F0;border:4px solid #C8FF3D}.wr:focus-visible{box-shadow:0 0 0 3px rgba(200,255,61,.25)}
 .ptc{position:absolute;animation:ptc 2.3s cubic-bezier(.16,1,.3,1) both}@keyframes ptc{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3)}12%{opacity:1}62%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 .mockin{animation:mockin .7s 1.45s ease both}@keyframes mockin{from{opacity:0}to{opacity:1}}
+.atk{animation:atk 3s ease-in infinite}@keyframes atk{0%{transform:translate(var(--x),var(--y));opacity:0}12%{opacity:1}55%{transform:translate(calc(var(--x) * .27),calc(var(--y) * .27));opacity:1}80%{transform:translate(calc(var(--x) * .55),calc(var(--y) * .55));opacity:0}100%{opacity:0}}
+.shring{animation:shring 2.6s ease-out infinite}@keyframes shring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.shon{animation:shon .5s ease-in-out infinite alternate}@keyframes shon{from{box-shadow:0 0 40px rgba(200,255,61,.18)}to{box-shadow:0 0 90px rgba(200,255,61,.5)}}
+.svc2:hover{border-color:#34343D;transform:translateY(-4px)}
 
 </style>
 </head>
@@ -336,6 +344,28 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
       </div></template>
     </div>
     <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; color: #C9C9CF">{{t.everyLabel}}</b><div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-sc="for" data-list="{{ every }}" data-as="e"><span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #26262D; display: inline-flex; align-items: center; font-size: 12px; color: #9A9AA3">{{e}}</span></template></div></div>
+  </section>
+
+  <section id="safe" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.sfEyebrow}}</span>
+    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06">{{t.sfTitleA}} <span class="chrome">{{t.sfTitleB}}</span></h2>
+    <p style="margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{t.sfSub}}</p>
+    <div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #15151A, #0F0F13); border: 1px solid #24242B; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; background: #1C1C22"><span style="flex: 1; min-width: 0; height: 26px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9AA3; white-space: nowrap; overflow: hidden"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7BE08C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg><span style="color: #7BE08C">https://</span>yourshop.com</span><span style="height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #3A3A44; display: inline-flex; align-items: center; font-size: 11px; color: #9A9AA3">{{t.sfDemo}}</span></div>
+        <div aria-hidden="true" style="position: relative; height: 230px; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(200,255,61,.07), rgba(200,255,61,0) 60%)">
+          <template data-sc="for" data-list="{{ safeDots }}" data-as="d"><span class="atk" style="position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FF5F57; box-shadow: 0 0 10px rgba(255,95,87,.8); --x: {{d.x}}; --y: {{d.y}}; animation-delay: {{d.d}}; animation-duration: {{d.du}}"></span></template>
+          <span class="shring" style="position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.45)"></span>
+          <span class="shring" style="animation-delay: 1.3s; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.3)"></span>
+          <div class="{{shieldCls}}" style="position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #23232B, #121217); border: 1px solid #3A3A44; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(200,255,61,.18)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5.5c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6.5z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+        </div>
+        <div style="padding: 16px; border-top: 1px solid #22222A; display: flex; flex-direction: column; gap: 10px; min-height: 220px; box-sizing: border-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><button type="button" onClick="{{ runSafe }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: #F4F4F0; color: #0B0B0E; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>{{safeBtn}}</button><b style="font-size: 13px; font-weight: 600; color: #7BE08C">{{safeScore}}</b></div>
+          <template data-sc="if" data-value="{{ safeIdle }}"><span style="font-size: 13px; color: #6E6E78">{{t.sfIdle}}</span></template>
+          <template data-sc="for" data-list="{{ safeLog }}" data-as="g"><div class="{{g.cls}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #16161C; border: 1px solid #22222A"><span style="flex-shrink: 0; margin-top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(40,200,64,.15); color: #7BE08C; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">✓</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #9A9AA3">{{g.a}}</span><b style="font-size: 13px; font-weight: 600; color: #F4F4F0">{{g.b}}</b></span></div></template>
+        </div>
+      </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 4px"><template data-sc="for" data-list="{{ safeItems }}" data-as="s"><div class="cin svc2" style="animation-delay: {{s.dl}}; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B; transition: border-color .35s ease, transform .45s cubic-bezier(.16,1,.3,1)"><span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 11px; background: rgba(200,255,61,.1); color: #C8FF3D; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.25">{{s.t}}</b><span style="font-size: 12px; line-height: 1.5; color: #9A9AA3">{{s.d}}</span></div></template></div>
   </section>
 
   <section id="process" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 16px">
@@ -693,6 +723,31 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
     <div style="margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; color: #8A8A93"><b style="color: #F4F4F0">{{t.everyLabel}}</b><template data-sc="for" data-list="{{ every }}" data-as="e"><span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #5C5C66"></span>{{e}}</span></template></div>
   </section>
 
+  <section id="safe" style="max-width: 1440px; margin: 0 auto; padding: 0 56px 150px; box-sizing: border-box">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.sfEyebrow}}</span><h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.sfTitleA}} <span class="chrome">{{t.sfTitleB}}</span></h2></div>
+      <p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.sfSub}}</p>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; margin-top: 64px; align-items: start">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><template data-sc="for" data-list="{{ safeItems }}" data-as="s"><div class="cin svc2" style="animation-delay: {{s.dl}}; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B; transition: border-color .35s ease, transform .45s cubic-bezier(.16,1,.3,1)"><span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 11px; background: rgba(200,255,61,.1); color: #C8FF3D; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 17px; font-weight: 700">{{s.t}}</b><span style="font-size: 13px; line-height: 1.55; color: #9A9AA3">{{s.d}}</span></div></template></div>
+      <div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #15151A, #0F0F13); border: 1px solid #24242B; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; background: #1C1C22"><span style="flex: 1; min-width: 0; height: 26px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9AA3; white-space: nowrap; overflow: hidden"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7BE08C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg><span style="color: #7BE08C">https://</span>yourshop.com</span><span style="height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #3A3A44; display: inline-flex; align-items: center; font-size: 11px; color: #9A9AA3">{{t.sfDemo}}</span></div>
+        <div aria-hidden="true" style="position: relative; height: 290px; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(200,255,61,.07), rgba(200,255,61,0) 60%)">
+          <template data-sc="for" data-list="{{ safeDots }}" data-as="d"><span class="atk" style="position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FF5F57; box-shadow: 0 0 10px rgba(255,95,87,.8); --x: {{d.x}}; --y: {{d.y}}; animation-delay: {{d.d}}; animation-duration: {{d.du}}"></span></template>
+          <span class="shring" style="position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.45)"></span>
+          <span class="shring" style="animation-delay: 1.3s; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.3)"></span>
+          <div class="{{shieldCls}}" style="position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #23232B, #121217); border: 1px solid #3A3A44; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(200,255,61,.18)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5.5c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6.5z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
+        </div>
+        <div style="padding: 16px; border-top: 1px solid #22222A; display: flex; flex-direction: column; gap: 10px; min-height: 250px; box-sizing: border-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><button type="button" onClick="{{ runSafe }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: #F4F4F0; color: #0B0B0E; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>{{safeBtn}}</button><b style="font-size: 13px; font-weight: 600; color: #7BE08C">{{safeScore}}</b></div>
+          <template data-sc="if" data-value="{{ safeIdle }}"><span style="font-size: 13px; color: #6E6E78">{{t.sfIdle}}</span></template>
+          <template data-sc="for" data-list="{{ safeLog }}" data-as="g"><div class="{{g.cls}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #16161C; border: 1px solid #22222A"><span style="flex-shrink: 0; margin-top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(40,200,64,.15); color: #7BE08C; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">✓</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #9A9AA3">{{g.a}}</span><b style="font-size: 13px; font-weight: 600; color: #F4F4F0">{{g.b}}</b></span></div></template>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <section id="process" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); background: linear-gradient(180deg, rgba(16,16,21,.55), rgba(13,13,16,.8) 50%, rgba(16,16,21,.55))">
     <div style="max-width: 1440px; margin: 0 auto; padding: 140px 56px; box-sizing: border-box">
       <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px">
@@ -847,7 +902,7 @@ class HomeComp extends DCLogic {
     this.t5 = setInterval(() => { if (this.state.wAuto) this.setState({ wl: this.state.wl === 'en' ? 'bn' : 'en', wlk: this.state.wlk + 1 }); }, 3500);
     this.t3 = setInterval(() => { if (this.simN < 30) { this.simN += 1; this.bizOrder(); } }, 7000);
   }
-  componentWillUnmount() { clearInterval(this.t); clearInterval(this.t2); clearInterval(this.t3); clearInterval(this.t4); clearInterval(this.t5); clearTimeout(this.scT); clearTimeout(this.sdT); }
+  componentWillUnmount() { (this.sfT || []).forEach(clearTimeout); clearInterval(this.t); clearInterval(this.t2); clearInterval(this.t3); clearInterval(this.t4); clearInterval(this.t5); clearTimeout(this.scT); clearTimeout(this.sdT); }
   startTour() { clearInterval(this.t4); this.t4 = setInterval(() => { if (this.state.bAuto) this.setState({ biz: (this.state.biz + 1) % 5, bk: this.state.bk + 1 }); }, 8000); }
   whyVals(L, bn) {
     const st = this.state;
@@ -901,6 +956,42 @@ class HomeComp extends DCLogic {
         nodeBg: reached ? '#C8FF3D' : '#1C1C22', nodeFg: reached ? '#0B0B0E' : '#8A8A93', nodeBd: reached ? '#C8FF3D' : '#3A3A44', beam: on,
         nx: (i * 50) + '%', pick: () => { if (this.state.lvl !== i) this.setState({ lvl: i }); } }); }),
       lvFill: (sel * 50) + '%', lvFrac: String(sel / 2)
+    };
+  }
+  safeVals(L) {
+    const st = this.state, k = st.sk || 0;
+    const EV = [
+      [L('5 wrong passwords on the owner login', 'মালিকের লগইনে ৫ বার ভুল পাসওয়ার্ড'), L('Locked for 15 minutes · owner alerted', '১৫ মিনিটের জন্য লক · মালিককে জানানো হয়েছে')],
+      [L('A script searched the page for payment keys', 'একটি স্ক্রিপ্ট পেজে পেমেন্ট কী খুঁজেছে'), L('Nothing to find · keys stay on the server', 'কিছুই পায়নি · কী থাকে সার্ভারে')],
+      [L('Someone tried to read a checkout on public Wi-Fi', 'পাবলিক ওয়াইফাইতে কেউ চেকআউটের তথ্য পড়তে চেয়েছে'), L('Unreadable · protected by HTTPS', 'পড়া যায়নি · HTTPS দিয়ে সুরক্ষিত')],
+      [L('A new device tried to open the dashboard', 'নতুন ডিভাইস থেকে ড্যাশবোর্ড খোলার চেষ্টা'), L('Asked for the 2-step code · blocked', '২-ধাপের কোড চেয়েছে · আটকানো হয়েছে')]
+    ];
+    const ITEMS = [
+      ['M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', L('HTTPS on every page', 'প্রতিটি পেজে HTTPS'), L('Forms and payments travel encrypted.', 'ফর্ম আর পেমেন্ট যায় এনক্রিপ্টেড হয়ে।')],
+      ['M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4zM8.5 10.5h.01M15.5 15.5h.01M10 16h.01', L('No tracking or ad cookies', 'ট্র্যাকিং বা বিজ্ঞাপনের কুকি নেই'), L('Logins use one essential cookie, nothing more.', 'লগইনে শুধু একটি দরকারি কুকি, আর কিছু না।')],
+      ['M14 10a4 4 0 1 0-3.5 4L4 20v1h3l1-1v-2h2v-2h1.5', L('Keys locked on the server', 'কী থাকে সার্ভারে লক করা'), L('Payment and API keys never sit in the browser.', 'পেমেন্ট আর API কী কখনো ব্রাউজারে থাকে না।')],
+      ['M7 3h10v18H7zM11 18h2', L('2-step login for owners', 'মালিকের জন্য ২-ধাপের লগইন'), L('Your dashboard needs a code from your phone.', 'ড্যাশবোর্ডে ঢুকতে ফোনের কোড লাগে।')],
+      ['M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4M12 8v4l3 2', L('Backups and version history', 'ব্যাকআপ আর ভার্সন হিস্টরি'), L('Every change is saved, so we can roll back.', 'প্রতিটি পরিবর্তন সেভ থাকে, দরকারে আগের অবস্থায় ফেরানো যায়।')],
+      ['M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6', L('You own your data and domain', 'ডেটা আর ডোমেইন আপনার'), L('Customers, content and domain stay yours, even if you leave us.', 'কাস্টমার, কনটেন্ট আর ডোমেইন আপনারই থাকে, আমাদের ছেড়ে গেলেও।')]
+    ];
+    const num = (s) => (st.lang === 'bn' ? String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(s));
+    return {
+      sft: { sfEyebrow: L('SAFE BY DEFAULT', 'শুরু থেকেই সুরক্ষিত'), sfTitleA: L('Built safe', 'সুরক্ষিতভাবে তৈরি,'), sfTitleB: L('from day one.', 'প্রথম দিন থেকেই।'),
+        sfSub: L('No one can honestly promise a site will never be attacked. Here is exactly what we do to protect your site and your customers.', 'কেউ সৎভাবে বলতে পারে না যে কোনো সাইটে কখনো আক্রমণ হবে না। আপনার সাইট আর কাস্টমারদের সুরক্ষায় আমরা ঠিক যা যা করি, তা এখানে।'),
+        sfRun: L('Run a test attack', 'একটা টেস্ট অ্যাটাক চালান'), sfAgain: L('Run it again', 'আবার চালান'), sfRunning: L('Testing…', 'পরীক্ষা চলছে…'), sfIdle: L('Press the button to see how a Webbo site reacts.', 'Webbo সাইট কীভাবে সাড়া দেয় দেখতে বাটন চাপুন।'), sfDemo: L('Demo · simulated', 'ডেমো · সিমুলেশন') },
+      safeDots: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i / 8) * Math.PI * 2 + 0.35; return { x: Math.round(Math.cos(a) * 280) + 'px', y: Math.round(Math.sin(a) * 280) + 'px', d: '-' + (i * 0.41).toFixed(2) + 's', du: (2.6 + (i % 3) * 0.4).toFixed(1) + 's' }; }),
+      safeItems: ITEMS.map(([icon, t, d], i) => ({ icon, t, d, dl: (i * 0.06).toFixed(2) + 's' })),
+      safeLog: EV.slice(0, k).map(([a, b], i) => ({ a, b, cls: i === k - 1 ? (k % 2 ? 'fr1' : 'fr2') : '' })).reverse(),
+      safeIdle: k === 0, safeHasLog: k > 0,
+      safeScore: k > 0 ? num(k) + L(' of 4 blocked', '/৪ আটকানো হয়েছে') : '',
+      safeBtn: st.sRun ? L('Testing…', 'পরীক্ষা চলছে…') : (k >= 4 ? L('Run it again', 'আবার চালান') : L('Run a test attack', 'একটা টেস্ট অ্যাটাক চালান')),
+      safeOn: !!st.sRun, shieldCls: st.sRun ? 'shon' : '', hitA: (st.sk || 0) % 2 === 1 && st.sRun, hitB: (st.sk || 0) % 2 === 0 && st.sRun && (st.sk || 0) > 0,
+      runSafe: () => {
+        if (this.state.sRun) return;
+        (this.sfT || []).forEach(clearTimeout);
+        this.setState({ sRun: true, sk: 0 });
+        this.sfT = [1, 2, 3, 4].map((n) => setTimeout(() => this.setState({ sk: n, sRun: n < 4 }), n * 1100));
+      }
     };
   }
   bizItems() {
@@ -1080,6 +1171,7 @@ class HomeComp extends DCLogic {
     const BZ = this.bizVals(L, bn); Object.assign(t, BZ.t); delete BZ.t;
     const WY = this.whyVals(L, bn); Object.assign(t, WY.wt); delete WY.wt;
     const LVV = this.levelVals(L); Object.assign(t, LVV.lt); delete LVV.lt;
+    const SFV = this.safeVals(L); Object.assign(t, SFV.sft); delete SFV.sft;
     const P = [
       { n: '01', name: L('Creator portfolio', 'ক্রিয়েটর পোর্টফোলিও'), desc: L('Reel wall, video player and an admin panel for a Dhaka creator. Name kept private.', 'ঢাকার এক ক্রিয়েটরের জন্য রিল ওয়াল, ভিডিও প্লেয়ার আর অ্যাডমিন প্যানেল। নাম গোপন রাখা হয়েছে।'), url: L('private client site', 'প্রাইভেট ক্লায়েন্ট সাইট'), fcls: 'f1', mcls: 'm1', real: true, link: false, badge: L('Private client', 'প্রাইভেট ক্লায়েন্ট'), chips: [L('Moving Reel wall', 'চলমান রিল ওয়াল'), L('Video board', 'ভিডিও বোর্ড'), L('Admin panel', 'অ্যাডমিন প্যানেল'), L('Contact form', 'যোগাযোগ ফর্ম')] },
       { n: '02', name: 'The No Outsiders', desc: L('Event site with access codes, ticket tiers and QR check-in.', 'অ্যাক্সেস কোড, টিকিটের ধরন আর QR চেক-ইনসহ ইভেন্ট সাইট।'), url: 'thenooutsiders.github.io/event', href: 'https://thenooutsiders.github.io/event/', fcls: 'f2', mcls: 'm2', real: true, link: true, chips: [L('Access codes', 'অ্যাক্সেস কোড'), L('Ticket tiers', 'টিকিটের ধরন'), L('QR tickets', 'QR টিকিট'), L('Door scanner', 'ডোর স্ক্যানার')] },
@@ -1140,7 +1232,7 @@ class HomeComp extends DCLogic {
     const TY = [L('Shop', 'দোকান'), L('Café / restaurant', 'ক্যাফে / রেস্টুরেন্ট'), L('Event', 'ইভেন্ট'), L('Creator', 'ক্রিয়েটর'), L('Other', 'অন্যান্য')];
     const E = st.errs;
     const clr = (k) => { if (this.state.errs[k]) { const n = Object.assign({}, this.state.errs); delete n[k]; this.setState({ errs: n }); } };
-    const R = Object.assign(BZ, WY, LVV, {
+    const R = Object.assign(BZ, WY, LVV, SFV, {
       lang: st.lang, t, cur: Object.assign({}, c, { real: !!c.img, concept: !c.img, img: c.img || '', here: c.here || '' }),
       langX: bn ? '50px' : '0px', enOn: bn ? 'false' : 'true', bnOn: bn ? 'true' : 'false', enFg: bn ? '#9A9AA3' : '#0B0B0E', bnFg: bn ? '#0B0B0E' : '#9A9AA3',
       toEn: () => this.setState({ lang: 'en' }), toBn: () => this.setState({ lang: 'bn' }),
