@@ -35,7 +35,7 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .scanl{animation:scanl 1.2s ease-in-out infinite alternate}@keyframes scanl{from{top:8%}to{top:90%}}
 .nin{animation:nin .6s cubic-bezier(.16,1,.3,1) both}@keyframes nin{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
 
-.bbeam{position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 250deg,rgba(200,255,61,.9) 320deg,rgba(244,244,240,.9) 345deg,rgba(200,255,61,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bbeam 6s linear infinite;pointer-events:none}@keyframes bbeam{to{--a:360deg}}
+.bbeam{position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.bbeam::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(from 0deg,rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 250deg,rgba(200,255,61,.9) 320deg,rgba(244,244,240,.9) 345deg,rgba(200,255,61,0) 360deg);animation:bspin 6s linear infinite;will-change:transform}
 .chrome{background-image:linear-gradient(100deg,#F4F4F0 0%,#8A8A93 18%,#F4F4F0 34%,#C8FF3D 50%,#F4F4F0 66%,#8A8A93 82%,#F4F4F0 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chrome 8s ease-in-out infinite alternate}@keyframes chrome{from{background-position:0% 50%}to{background-position:100% 50%}}
 .orb{animation:orb 16s linear infinite}@keyframes orb{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-860px);opacity:0}}
 .tb1{animation:tb1 8s linear both}@keyframes tb1{from{transform:scaleX(0)}to{transform:scaleX(1)}}.tb2{animation:tb2 8s linear both}@keyframes tb2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -64,6 +64,10 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .shring{animation:shring 2.6s ease-out infinite}@keyframes shring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.7);opacity:0}}
 .shon{animation:shon .5s ease-in-out infinite alternate}@keyframes shon{from{box-shadow:0 0 40px rgba(200,255,61,.18)}to{box-shadow:0 0 90px rgba(200,255,61,.5)}}
 .svc2:hover{border-color:#34343D;transform:translateY(-4px)}
+html{scroll-behavior:smooth}
+.flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 }
 
@@ -89,7 +93,7 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .scanl{animation:scanl 1.2s ease-in-out infinite alternate}@keyframes scanl{from{top:8%}to{top:90%}}
 .nin{animation:nin .6s cubic-bezier(.16,1,.3,1) both}@keyframes nin{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
 
-.bbeam{position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a),rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 250deg,rgba(200,255,61,.9) 320deg,rgba(244,244,240,.9) 345deg,rgba(200,255,61,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bbeam 6s linear infinite;pointer-events:none}@keyframes bbeam{to{--a:360deg}}
+.bbeam{position:absolute;inset:0;z-index:4;border-radius:inherit;padding:1px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.bbeam::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(from 0deg,rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 250deg,rgba(200,255,61,.9) 320deg,rgba(244,244,240,.9) 345deg,rgba(200,255,61,0) 360deg);animation:bspin 6s linear infinite;will-change:transform}
 .chrome{background-image:linear-gradient(100deg,#F4F4F0 0%,#8A8A93 18%,#F4F4F0 34%,#C8FF3D 50%,#F4F4F0 66%,#8A8A93 82%,#F4F4F0 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chrome 8s ease-in-out infinite alternate}@keyframes chrome{from{background-position:0% 50%}to{background-position:100% 50%}}
 .orb{animation:orb 16s linear infinite}@keyframes orb{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-860px);opacity:0}}
 .tb1{animation:tb1 8s linear both}@keyframes tb1{from{transform:scaleX(0)}to{transform:scaleX(1)}}.tb2{animation:tb2 8s linear both}@keyframes tb2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -117,6 +121,10 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
 .shring{animation:shring 2.6s ease-out infinite}@keyframes shring{from{transform:scale(.75);opacity:.9}to{transform:scale(1.7);opacity:0}}
 .shon{animation:shon .5s ease-in-out infinite alternate}@keyframes shon{from{box-shadow:0 0 40px rgba(200,255,61,.18)}to{box-shadow:0 0 90px rgba(200,255,61,.5)}}
 .svc2:hover{border-color:#34343D;transform:translateY(-4px)}
+html{scroll-behavior:smooth}
+.flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 </style>
 </head>

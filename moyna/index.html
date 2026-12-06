@@ -17,7 +17,7 @@ body{margin:0;background:#F5EEE3}
 a{color:#2B1D14}
 
 .foil{background-image:linear-gradient(115deg,#C65D3B 0%,#F2B37A 18%,#8B3A22 36%,#F7D9A8 52%,#C65D3B 70%,#E8A36B 86%,#C65D3B 100%);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}@keyframes foil{from{background-position:0% 50%}to{background-position:100% 50%}}
-.beam{position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from var(--a),rgba(198,93,59,0) 0deg,rgba(198,93,59,0) 250deg,#C65D3B 320deg,rgba(198,93,59,0) 360deg);animation:beam 5s linear infinite;pointer-events:none}@keyframes beam{to{--a:360deg}}
+.beam{position:absolute;inset:-2px;border-radius:inherit;overflow:hidden;pointer-events:none}.beam::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(from 0deg,rgba(198,93,59,0) 0deg,rgba(198,93,59,0) 250deg,#C65D3B 320deg,rgba(198,93,59,0) 360deg);animation:bspin 5s linear infinite;will-change:transform}
 .steam{animation:steam 3.2s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.8)}30%{opacity:.75}100%{opacity:0;transform:translateY(-40px) scaleY(1.15)}}
 .swirl{animation:swirl 30s linear infinite;transform-origin:150px 150px}@keyframes swirl{to{transform:rotate(360deg)}}
 .bean{animation:bean 9s ease-in-out infinite alternate}@keyframes bean{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-22px) rotate(40deg)}}
@@ -38,6 +38,10 @@ a{color:#2B1D14}
 .press{transition:transform .2s ease}.press:active{transform:scale(.96)}
 .inp:focus{outline:none;border-color:#C65D3B;box-shadow:0 0 0 3px rgba(198,93,59,.18)}
 .hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+html{scroll-behavior:smooth}
+.flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 }
 @media (min-width: 768px){
@@ -46,7 +50,7 @@ body{margin:0;background:#F5EEE3}
 a{color:#2B1D14}a:hover{color:#C65D3B}
 
 .foil{background-image:linear-gradient(115deg,#C65D3B 0%,#F2B37A 18%,#8B3A22 36%,#F7D9A8 52%,#C65D3B 70%,#E8A36B 86%,#C65D3B 100%);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}@keyframes foil{from{background-position:0% 50%}to{background-position:100% 50%}}
-.beam{position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from var(--a),rgba(198,93,59,0) 0deg,rgba(198,93,59,0) 250deg,#C65D3B 320deg,rgba(198,93,59,0) 360deg);animation:beam 5s linear infinite;pointer-events:none}@keyframes beam{to{--a:360deg}}
+.beam{position:absolute;inset:-2px;border-radius:inherit;overflow:hidden;pointer-events:none}.beam::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(from 0deg,rgba(198,93,59,0) 0deg,rgba(198,93,59,0) 250deg,#C65D3B 320deg,rgba(198,93,59,0) 360deg);animation:bspin 5s linear infinite;will-change:transform}
 .steam{animation:steam 3.2s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.8)}30%{opacity:.75}100%{opacity:0;transform:translateY(-46px) scaleY(1.15)}}
 .swirl{animation:swirl 30s linear infinite;transform-origin:150px 150px}@keyframes swirl{to{transform:rotate(360deg)}}
 .bean{animation:bean 9s ease-in-out infinite alternate}@keyframes bean{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-26px) rotate(40deg)}}
@@ -61,6 +65,10 @@ a{color:#2B1D14}a:hover{color:#C65D3B}
 .fill{animation:fill 7.5s linear both}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .mi:hover{background:#3A2A1F}.mi:hover .addb{transform:scale(1.1)}
 .inp:focus{outline:none;border-color:#C65D3B;box-shadow:0 0 0 3px rgba(198,93,59,.18)}
+html{scroll-behavior:smooth}
+.flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 }
 </style>

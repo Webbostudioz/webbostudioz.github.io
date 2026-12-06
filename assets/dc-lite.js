@@ -118,6 +118,10 @@
     if (this.__mount) this.__mount.schedule();
   };
 
+  var st = document.createElement('style');
+  st.textContent = '[data-off],[data-off] *,[data-off] *::before,[data-off] *::after{animation-play-state:paused!important}';
+  document.head.appendChild(st);
+
   window.dcMount = function (root, views) {
     var cur = null, inst = null, pending = false, compiled = {};
     function pick() { for (var i = 0; i < views.length; i++) if (!views[i].media || matchMedia(views[i].media).matches) return views[i]; return views[views.length - 1]; }
@@ -127,7 +131,8 @@
       var vals = inst.renderVals();
       children(root, build(compiled[cur.tpl], vals, cur.tpl + ':', []));
     }
-    var api = { schedule: function () { if (!pending) { pending = true; Promise.resolve().then(render); } } };
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    var api = { schedule: function () { if (!pending) { pending = true; raf(render); } } };
     function start() {
       var v = pick();
       if (cur && v.tpl === cur.tpl) return;
@@ -138,7 +143,15 @@
       root.innerHTML = '';
       if (!keep) { inst = new v.cls({}); inst.__mount = api; }
       render();
+      watch();
       if (!keep && inst.componentDidMount) inst.componentDidMount();
+    }
+    var io = null;
+    function watch() {
+      if (!('IntersectionObserver' in window)) return;
+      if (!io) io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.removeAttribute('data-off'); else e.target.setAttribute('data-off', ''); }); }, { rootMargin: '200px 0px' });
+      io.disconnect();
+      root.querySelectorAll('section').forEach(function (el) { io.observe(el); });
     }
     start();
     views.forEach(function (v) { if (v.media) matchMedia(v.media).addEventListener('change', start); });
