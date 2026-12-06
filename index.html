@@ -319,9 +319,22 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
   </section>
 
   <section id="services" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 14px">
-    <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.svcEyebrow}}</span>
-    <h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05">{{t.svcTitle}}</h2>
-    <template data-sc="for" data-list="{{ services }}" data-as="s"><div class="cin" style="padding: 22px; border-radius: 20px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #1C1C22; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700">{{s.t}}</b></div><span style="font-size: 13px; line-height: 1.55; color: #9A9AA3">{{s.d}}</span><ul style="margin: 0; padding: 12px 0 0; border-top: 1px solid #22222A; list-style: none; display: flex; flex-direction: column; gap: 8px"><template data-sc="for" data-list="{{s.items}}" data-as="it"><li style="display: flex; gap: 8px; font-size: 13px; color: #C9C9CF"><span aria-hidden="true" style="color: #C8FF3D">✓</span>{{it}}</li></template></ul></div></template>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.lvEyebrow}}</span>
+    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06">{{t.lvTitleA}} <span class="chrome">{{t.lvTitleB}}</span></h2>
+    <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{t.lvSub}}</p>
+    <div role="radiogroup" aria-label="{{t.lvEyebrow}}" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding-left: 30px">
+      <span aria-hidden="true" style="position: absolute; left: 11px; top: 24px; bottom: 24px; width: 2px; border-radius: 1px; background: #22222A"></span>
+      <span aria-hidden="true" style="position: absolute; left: 11px; top: 24px; width: 2px; height: calc((100% - 48px) * {{lvFrac}}); border-radius: 1px; background: #C8FF3D; box-shadow: 0 0 10px rgba(200,255,61,.5); transition: height .7s cubic-bezier(.16,1,.3,1)"></span>
+      <template data-sc="for" data-list="{{ levels }}" data-as="v"><div class="cin" role="radio" aria-checked="{{v.on}}" tabindex="0" onClick="{{v.pick}}" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 20px; background: {{v.bg}}; border: 1px solid {{v.bd}}; cursor: pointer; transition: border-color .4s ease, background .4s ease">
+        <span aria-hidden="true" style="position: absolute; left: -30px; top: 22px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid {{v.nodeBd}}; background: {{v.nodeBg}}; color: {{v.nodeFg}}; display: flex; align-items: center; justify-content: center; font: 700 10px 'Space Grotesk', sans-serif; transition: background .5s ease, color .5s ease, border-color .5s ease">{{v.n}}</span>
+        <div style="position: absolute; inset: 0; border-radius: 20px; overflow: hidden; pointer-events: none"><template data-sc="if" data-value="{{v.beam}}"><span class="bbeam" aria-hidden="true"></span></template></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: {{v.tagBg}}; color: {{v.tagFg}}; display: inline-flex; align-items: center; font: 700 10px Inter, 'Hind Siliguri', sans-serif; letter-spacing: .12em">{{t.lvLevel}} {{v.n}}</span><template data-sc="if" data-value="{{v.pop}}"><span style="font-size: 11px; color: #C8FF3D">★ {{t.lvPopular}}</span></template></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -.03em">{{v.name}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #C9C9CF">{{v.line}}</p><span style="font-size: 12px; color: #8A8A93">{{v.best}}</span></div>
+        <template data-sc="if" data-value="{{v.hasPlus}}"><span style="font-size: 12px; font-weight: 600; color: #C8FF3D">{{v.plus}}</span></template>
+        <ul style="margin: 0; padding: 12px 0 0; border-top: 1px solid #22222A; list-style: none; display: flex; flex-direction: column; gap: 9px"><template data-sc="for" data-list="{{v.items}}" data-as="it"><li style="display: flex; gap: 9px; font-size: 13px; line-height: 1.45; color: #C9C9CF"><span aria-hidden="true" style="flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; background: rgba(200,255,61,.12); color: #C8FF3D; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800">✓</span>{{it}}</li></template></ul>
+        <a href="#mockup" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid {{v.ctaBd}}; background: {{v.ctaBg}}; color: {{v.ctaFg}}; text-decoration: none; font-size: 14px; font-weight: 600">{{t.lvCta}} →</a>
+      </div></template>
+    </div>
     <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; color: #C9C9CF">{{t.everyLabel}}</b><div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-sc="for" data-list="{{ every }}" data-as="e"><span style="height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid #26262D; display: inline-flex; align-items: center; font-size: 12px; color: #9A9AA3">{{e}}</span></template></div></div>
   </section>
 
@@ -654,16 +667,26 @@ a{color:#F4F4F0}a:hover{color:#C8FF3D}
   </section>
 
   <section id="services" style="max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
-    <span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.svcEyebrow}}</span>
-    <h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.svcTitle}}</h2>
-    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 64px">
-      <template data-sc="for" data-list="{{ services }}" data-as="s">
-        <div class="svc" style="display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 22px; background: #121217; border: 1px solid #26262D; transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .35s ease">
-          <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: #1C1C22; border: 1px solid #2E2E36; color: #F4F4F0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span>
-          <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.02em">{{s.t}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #9A9AA3">{{s.d}}</p></div>
-          <ul style="margin: 0; padding: 18px 0 0; list-style: none; border-top: 1px solid #22222A; display: flex; flex-direction: column; gap: 10px">
-            <template data-sc="for" data-list="{{s.items}}" data-as="it"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.4; color: #D6D6DC"><span aria-hidden="true" style="color: #6E6E78; font-weight: 700">✓</span>{{it}}</li></template>
-          </ul>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+      <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.lvEyebrow}}</span><h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.lvTitleA}}<br><span class="chrome">{{t.lvTitleB}}</span></h2></div>
+      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.lvSub}}</p>
+    </div>
+    <div aria-hidden="true" style="position: relative; margin: 64px 16.66% 0; height: 36px">
+      <span style="position: absolute; left: 0; right: 0; top: 17px; height: 2px; border-radius: 1px; background: #22222A"></span>
+      <span style="position: absolute; left: 0; top: 17px; height: 2px; border-radius: 1px; width: {{lvFill}}; background: linear-gradient(90deg, #C8FF3D, #E4FF8A); box-shadow: 0 0 12px rgba(200,255,61,.5); transition: width .7s cubic-bezier(.16,1,.3,1)"></span>
+      <template data-sc="for" data-list="{{ levels }}" data-as="v"><span style="position: absolute; top: 0; left: {{v.nx}}; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; border: 1.5px solid {{v.nodeBd}}; background: {{v.nodeBg}}; color: {{v.nodeFg}}; display: flex; align-items: center; justify-content: center; font: 700 12px 'Space Grotesk', sans-serif; transition: background .5s ease, color .5s ease, border-color .5s ease">{{v.n}}</span></template>
+    </div>
+    <div role="radiogroup" aria-label="{{t.lvEyebrow}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; align-items: stretch">
+      <template data-sc="for" data-list="{{ levels }}" data-as="v">
+        <div class="cin" role="radio" aria-checked="{{v.on}}" tabindex="0" onClick="{{v.pick}}" onMouseMove="{{v.pick}}" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 30px; border-radius: 22px; background: {{v.bg}}; border: 1px solid {{v.bd}}; opacity: {{v.op}}; transform: {{v.tf}}; cursor: pointer; transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .4s ease, border-color .4s ease, background .4s ease">
+          <template data-sc="if" data-value="{{v.beam}}"><span class="bbeam" aria-hidden="true"></span></template>
+          <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(244,244,240,0), rgba(244,244,240,.18), rgba(244,244,240,0))"></span>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="height: 28px; padding: 0 12px; border-radius: 999px; background: {{v.tagBg}}; color: {{v.tagFg}}; display: inline-flex; align-items: center; font: 700 11px Inter, 'Hind Siliguri', sans-serif; letter-spacing: .12em; transition: background .4s ease, color .4s ease">{{t.lvLevel}} {{v.n}}</span><template data-sc="if" data-value="{{v.pop}}"><span style="font-size: 12px; color: #C8FF3D">★ {{t.lvPopular}}</span></template></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.03em">{{v.name}}</h3><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #C9C9CF">{{v.line}}</p><span style="font-size: 13px; color: #8A8A93">{{v.best}}</span></div>
+          <div style="height: 1px; background: #22222A"></div>
+          <template data-sc="if" data-value="{{v.hasPlus}}"><span style="font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #C8FF3D">{{v.plus}}</span></template>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px"><template data-sc="for" data-list="{{v.items}}" data-as="it"><li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: #C9C9CF"><span aria-hidden="true" style="flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(200,255,61,.12); color: #C8FF3D; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">✓</span>{{it}}</li></template></ul>
+          <a href="#mockup" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 999px; border: 1px solid {{v.ctaBd}}; background: {{v.ctaBg}}; color: {{v.ctaFg}}; text-decoration: none; font-size: 15px; font-weight: 600; transition: background .4s ease, color .4s ease, border-color .4s ease">{{t.lvCta}} →</a>
         </div>
       </template>
     </div>
@@ -860,6 +883,26 @@ class HomeComp extends DCLogic {
       wToBn: () => { if (this.state.wl !== 'bn') this.setState({ wl: 'bn', wlk: this.state.wlk + 1 }); this.setState({ wAuto: false }); }
     };
   }
+  levelVals(L) {
+    const st = this.state, sel = st.lvl == null ? 1 : st.lvl;
+    const LV = [
+      { n: '01', name: L('Website', 'ওয়েবসাইট'), line: L('Look professional and get found.', 'পেশাদার দেখান, সহজে খুঁজে পাওয়া যাক।'), best: L('Best for: creators, events, new businesses', 'যাদের জন্য: ক্রিয়েটর, ইভেন্ট, নতুন ব্যবসা'), plus: '',
+        items: [L('Custom design in Bangla, English or both', 'বাংলা, ইংরেজি বা দুটোতেই কাস্টম ডিজাইন'), L('Fast on every phone', 'প্রতিটি ফোনে দ্রুত'), L('WhatsApp, call and map buttons', 'হোয়াটসঅ্যাপ, কল আর ম্যাপ বাটন'), L('Booking or ticket forms', 'বুকিং বা টিকিট ফর্ম'), L('Update photos and text yourself', 'নিজেই ছবি আর লেখা আপডেট'), L('Free hosting setup', 'ফ্রি হোস্টিং সেটআপ')] },
+      { n: '02', name: L('Online store', 'অনলাইন স্টোর'), line: L('Take orders and payments online.', 'অনলাইনে অর্ডার আর পেমেন্ট নিন।'), best: L('Best for: shops, cafés, home businesses', 'যাদের জন্য: দোকান, ক্যাফে, হোম বিজনেস'), plus: L('Everything in Website, plus:', 'ওয়েবসাইটের সবকিছু, সাথে:'),
+        items: [L('Product or menu catalogue', 'প্রোডাক্ট বা মেনু ক্যাটালগ'), L('Cart and checkout', 'কার্ট ও চেকআউট'), L('bKash, Nagad, card or cash on delivery', 'বিকাশ, নগদ, কার্ড বা ক্যাশ অন ডেলিভারি'), L('Delivery charges worked out for you', 'ডেলিভারি চার্জ নিজে থেকেই হিসাব'), L('Order alerts by SMS or email', 'এসএমএস বা ইমেইলে অর্ডারের নোটিফিকেশন'), L('Order list in your dashboard', 'ড্যাশবোর্ডে অর্ডারের তালিকা')] },
+      { n: '03', name: L('Business system', 'বিজনেস সিস্টেম'), line: L('Run the whole shop from one place.', 'এক জায়গা থেকে পুরো দোকান চালান।'), best: L('Best for: shops with a counter and staff', 'যাদের জন্য: কাউন্টার আর স্টাফসহ দোকান'), plus: L('Everything in Online store, plus:', 'অনলাইন স্টোরের সবকিছু, সাথে:'),
+        items: [L('POS for the counter, with barcode scanning', 'কাউন্টারের জন্য POS, বারকোড স্ক্যানসহ'), L('Real-time stock for website and counter', 'ওয়েবসাইট আর কাউন্টারের রিয়েল-টাইম স্টক'), L('Instant alerts for orders and low stock', 'অর্ডার আর স্টক কমার সাথে সাথে নোটিফিকেশন'), L('Sales reports', 'বিক্রির রিপোর্ট'), L('Staff logins with access control', 'অ্যাক্সেস কন্ট্রোলসহ স্টাফ লগইন'), L('Built to order for your business', 'আপনার ব্যবসা অনুযায়ী তৈরি')] }
+    ];
+    return {
+      lt: { lvEyebrow: L('WHAT WE BUILD', 'আমরা যা বানাই'), lvTitleA: L('Start with a website.', 'শুরু করুন ওয়েবসাইট দিয়ে।'), lvTitleB: L('Grow into a system.', 'বড় হোন সিস্টেমে।'), lvSub: L('Three levels, one partner. Each level builds on the last, so you only add what your business is ready for.', 'তিনটি ধাপ, একই পার্টনার। প্রতিটি ধাপ আগেরটার উপর তৈরি, তাই ব্যবসা যতটুকু প্রস্তুত, ততটুকুই যোগ করুন।'), lvCta: L('Start here', 'এখান থেকে শুরু'), lvPopular: L('Most chosen', 'সবচেয়ে জনপ্রিয়'), lvLevel: L('LEVEL', 'ধাপ') },
+      levels: LV.map((v, i) => { const on = i === sel, reached = i <= sel; return Object.assign({}, v, { on: on ? 'true' : 'false', pop: i === 1, hasPlus: !!v.plus,
+        bg: on ? 'linear-gradient(180deg, #1A1A20 0%, #121216 100%)' : 'linear-gradient(180deg, #141418 0%, #0F0F13 100%)', bd: on ? '#3A3A44' : '#22222A', tf: on ? 'translateY(-8px)' : 'none', op: on ? '1' : '.72',
+        tagBg: on ? '#C8FF3D' : '#1C1C22', tagFg: on ? '#0B0B0E' : '#9A9AA3', ctaBg: on ? '#C8FF3D' : 'transparent', ctaFg: on ? '#0B0B0E' : '#F4F4F0', ctaBd: on ? '#C8FF3D' : '#3A3A44',
+        nodeBg: reached ? '#C8FF3D' : '#1C1C22', nodeFg: reached ? '#0B0B0E' : '#8A8A93', nodeBd: reached ? '#C8FF3D' : '#3A3A44', beam: on,
+        nx: (i * 50) + '%', pick: () => { if (this.state.lvl !== i) this.setState({ lvl: i }); } }); }),
+      lvFill: (sel * 50) + '%', lvFrac: String(sel / 2)
+    };
+  }
   bizItems() {
     return [
       { id: 'mt', n: 'Monsoon Tee', p: 1450, c: '#1F1F1F', tile: '#E2DDD2' },
@@ -1036,6 +1079,7 @@ class HomeComp extends DCLogic {
     const c = O[st.pi];
     const BZ = this.bizVals(L, bn); Object.assign(t, BZ.t); delete BZ.t;
     const WY = this.whyVals(L, bn); Object.assign(t, WY.wt); delete WY.wt;
+    const LVV = this.levelVals(L); Object.assign(t, LVV.lt); delete LVV.lt;
     const P = [
       { n: '01', name: L('Creator portfolio', 'ক্রিয়েটর পোর্টফোলিও'), desc: L('Reel wall, video player and an admin panel for a Dhaka creator. Name kept private.', 'ঢাকার এক ক্রিয়েটরের জন্য রিল ওয়াল, ভিডিও প্লেয়ার আর অ্যাডমিন প্যানেল। নাম গোপন রাখা হয়েছে।'), url: L('private client site', 'প্রাইভেট ক্লায়েন্ট সাইট'), fcls: 'f1', mcls: 'm1', real: true, link: false, badge: L('Private client', 'প্রাইভেট ক্লায়েন্ট'), chips: [L('Moving Reel wall', 'চলমান রিল ওয়াল'), L('Video board', 'ভিডিও বোর্ড'), L('Admin panel', 'অ্যাডমিন প্যানেল'), L('Contact form', 'যোগাযোগ ফর্ম')] },
       { n: '02', name: 'The No Outsiders', desc: L('Event site with access codes, ticket tiers and QR check-in.', 'অ্যাক্সেস কোড, টিকিটের ধরন আর QR চেক-ইনসহ ইভেন্ট সাইট।'), url: 'thenooutsiders.github.io/event', href: 'https://thenooutsiders.github.io/event/', fcls: 'f2', mcls: 'm2', real: true, link: true, chips: [L('Access codes', 'অ্যাক্সেস কোড'), L('Ticket tiers', 'টিকিটের ধরন'), L('QR tickets', 'QR টিকিট'), L('Door scanner', 'ডোর স্ক্যানার')] },
@@ -1096,7 +1140,7 @@ class HomeComp extends DCLogic {
     const TY = [L('Shop', 'দোকান'), L('Café / restaurant', 'ক্যাফে / রেস্টুরেন্ট'), L('Event', 'ইভেন্ট'), L('Creator', 'ক্রিয়েটর'), L('Other', 'অন্যান্য')];
     const E = st.errs;
     const clr = (k) => { if (this.state.errs[k]) { const n = Object.assign({}, this.state.errs); delete n[k]; this.setState({ errs: n }); } };
-    const R = Object.assign(BZ, WY, {
+    const R = Object.assign(BZ, WY, LVV, {
       lang: st.lang, t, cur: Object.assign({}, c, { real: !!c.img, concept: !c.img, img: c.img || '', here: c.here || '' }),
       langX: bn ? '50px' : '0px', enOn: bn ? 'false' : 'true', bnOn: bn ? 'true' : 'false', enFg: bn ? '#9A9AA3' : '#0B0B0E', bnFg: bn ? '#0B0B0E' : '#9A9AA3',
       toEn: () => this.setState({ lang: 'en' }), toBn: () => this.setState({ lang: 'bn' }),
