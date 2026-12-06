@@ -5,6 +5,7 @@ Website for **Webbo**, a web studio in Dhaka building sites for shops, cafés, e
 - `/` — Webbo homepage (desktop and phone layouts, English / বাংলা)
 - `/osthir/` — OSTHIR streetwear shop, a concept demo with checkout
 - `/moyna/` — Moyna café, a concept demo with order-ahead and table booking
+- `/terms/`, `/privacy/`, `/copyright/` — legal pages (English / বাংলা)
 
 Live at https://webbostudioz.github.io
 

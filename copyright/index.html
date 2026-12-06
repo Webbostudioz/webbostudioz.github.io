@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copyright · Webbo</title>
+<meta name="description" content="Who owns what, in plain words.">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#09090B;color:#F4F4F0;font-family:Inter,'Hind Siliguri',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#F4F4F0}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 80% -120px,rgba(200,255,61,.09),rgba(200,255,61,0) 70%)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(18px,4vw,56px);background:rgba(9,9,11,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(244,244,240,.06)}
+.logo{display:inline-flex;align-items:center;gap:2px;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.04em}
+.logo i{width:8px;height:8px;border-radius:50%;background:#C8FF3D;margin-top:10px}
+.lang{position:relative;display:inline-flex;padding:3px;border-radius:999px;border:1px solid #2A2A33;background:#111116}
+.lang button{position:relative;z-index:1;width:46px;height:36px;border:0;border-radius:999px;background:transparent;color:#9A9AA3;font:600 13px Inter,'Hind Siliguri',sans-serif;cursor:pointer;transition:color .3s}
+.lang span{position:absolute;top:3px;left:3px;width:46px;height:36px;border-radius:999px;background:#F4F4F0;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+html[lang=bn] .lang span{transform:translateX(46px)}html[lang=en] .lang .en,html[lang=bn] .lang .bn{color:#0B0B0E}
+html[lang=en] [lang=bn],html[lang=bn] [lang=en]{display:none!important}
+main{max-width:820px;margin:0 auto;padding:64px clamp(18px,4vw,40px) 40px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;color:#8A8A93;text-transform:uppercase}
+h1{margin:14px 0 0;font-family:'Space Grotesk','Hind Siliguri',sans-serif;font-size:clamp(38px,6vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.upd{margin-top:14px;font-size:13px;color:#6E6E78}
+.intro{margin:28px 0 0;padding:20px 22px;border-radius:18px;background:linear-gradient(180deg,#15151A,#101014);border:1px solid #24242B;font-size:16px;line-height:1.65;color:#C9C9CF}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2E2E36;text-decoration:none;font-size:14px;color:#C9C9CF}.tabs a.on{background:#F4F4F0;color:#0B0B0E;border-color:#F4F4F0}
+section{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:26px 0;border-bottom:1px solid #1F1F26;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+section b.n{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:#C8FF3D;padding-top:3px}
+section h2{margin:0;font-family:'Space Grotesk','Hind Siliguri',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.02em}
+section p{margin:8px 0 0;font-size:15px;line-height:1.7;color:#B4B4BC}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+footer{max-width:820px;margin:0 auto;padding:32px clamp(18px,4vw,40px) 60px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:#8A8A93}footer a{color:#C9C9CF}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>try{var l=localStorage.getItem('webbo-lang');if(l==='bn'||l==='en')document.documentElement.lang=l;}catch(e){}</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<nav>
+  <a class="logo" href="../">webbo<i></i></a>
+  <div class="lang" role="group" aria-label="Language"><span aria-hidden="true"></span><button type="button" class="en" onclick="setLang('en')">EN</button><button type="button" class="bn" onclick="setLang('bn')" style="font-family:'Hind Siliguri',sans-serif">বাং</button></div>
+</nav>
+<main>
+  <span class="eyebrow"><span lang="en">Webbo · Legal</span><span lang="bn">Webbo · আইনি তথ্য</span></span>
+  <h1><span lang="en">Copyright</span><span lang="bn">কপিরাইট</span></h1>
+  <div class="upd"><span lang="en">Last updated: 7 December 2026</span><span lang="bn">সর্বশেষ হালনাগাদ: ৭ ডিসেম্বর ২০২৬</span></div>
+  <div class="tabs"><a href="../terms/" class=""><span lang="en">Terms</span><span lang="bn">শর্তাবলী</span></a><a href="../privacy/" class=""><span lang="en">Privacy</span><span lang="bn">গোপনীয়তা</span></a><a href="../copyright/" class="on"><span lang="en">Copyright</span><span lang="bn">কপিরাইট</span></a></div>
+  <p class="intro"><span lang="en">Who owns what, in plain words.</span><span lang="bn">কোনটার মালিক কে, সহজ ভাষায়।</span></p>
+  <section style="animation-delay:0.04s"><b class="n"><span lang="en">01</span><span lang="bn">০১</span></b><div><h2><span lang="en">This website</span><span lang="bn">এই ওয়েবসাইট</span></h2><p lang="en">The design, text, graphics and code of this website are © 2026 Webbo. Please do not copy them without our written permission.</p><p lang="bn">এই ওয়েবসাইটের ডিজাইন, লেখা, গ্রাফিক্স আর কোড © ২০২৬ Webbo। আমাদের লিখিত অনুমতি ছাড়া এগুলো কপি করবেন না।</p></div></section>
+  <section style="animation-delay:0.08s"><b class="n"><span lang="en">02</span><span lang="bn">০২</span></b><div><h2><span lang="en">Demo sites</span><span lang="bn">ডেমো সাইট</span></h2><p lang="en">OSTHIR and Moyna are made-up brands created by Webbo to show what we can build. They are not real businesses, and any resemblance to a real business is unintended.</p><p lang="bn">OSTHIR আর Moyna আমাদের কাজ দেখাতে Webbo-র বানানো কাল্পনিক ব্র্যান্ড। এগুলো আসল কোনো ব্যবসা নয়, আর কোনো আসল ব্যবসার সাথে মিল থাকলে তা অনিচ্ছাকৃত।</p></div></section>
+  <section style="animation-delay:0.12s"><b class="n"><span lang="en">03</span><span lang="bn">০৩</span></b><div><h2><span lang="en">Client work we show</span><span lang="bn">ক্লায়েন্টের যে কাজ দেখাই</span></h2><p lang="en">We only show client projects with permission. When a client asks, we hide their name and details, as we do for our creator portfolio client.</p><p lang="bn">ক্লায়েন্টের প্রজেক্ট আমরা শুধু অনুমতি নিয়ে দেখাই। ক্লায়েন্ট চাইলে তাদের নাম আর তথ্য লুকিয়ে রাখি, যেমন আমাদের ক্রিয়েটর পোর্টফোলিও ক্লায়েন্টের ক্ষেত্রে করেছি।</p></div></section>
+  <section style="animation-delay:0.16s"><b class="n"><span lang="en">04</span><span lang="bn">০৪</span></b><div><h2><span lang="en">Your site after full payment</span><span lang="bn">পুরো পেমেন্টের পর আপনার সাইট</span></h2><p lang="en">Once a project is paid in full, you own your site&#x27;s design, your content, your data and your domain. Webbo keeps ownership of its reusable tools and code, and you receive a permanent licence to use them as part of your site.</p><p lang="bn">প্রজেক্টের পুরো পেমেন্টের পর আপনার সাইটের ডিজাইন, কনটেন্ট, ডেটা আর ডোমেইনের মালিক আপনি। Webbo তার পুনরায় ব্যবহারযোগ্য টুল আর কোডের মালিকানা রাখে, আর আপনি আপনার সাইটের অংশ হিসেবে সেগুলো ব্যবহারের স্থায়ী অনুমতি পান।</p></div></section>
+  <section style="animation-delay:0.20s"><b class="n"><span lang="en">05</span><span lang="bn">০৫</span></b><div><h2><span lang="en">Your content</span><span lang="bn">আপনার কনটেন্ট</span></h2><p lang="en">Photos, logos and text you give us stay yours. By sending them, you confirm you have the right to use them on your site.</p><p lang="bn">আপনার দেওয়া ছবি, লোগো আর লেখা আপনারই থাকে। এগুলো পাঠানোর মাধ্যমে আপনি নিশ্চিত করেন যে সাইটে এগুলো ব্যবহারের অধিকার আপনার আছে।</p></div></section>
+  <section style="animation-delay:0.24s"><b class="n"><span lang="en">06</span><span lang="bn">০৬</span></b><div><h2><span lang="en">Other people&#x27;s work</span><span lang="bn">অন্যদের কাজ</span></h2><p lang="en">Fonts, icons, payment logos and services from other companies belong to their owners and are used under their own licences. Brand names such as bKash, Nagad, Visa and Mastercard belong to their owners.</p><p lang="bn">অন্য কোম্পানির ফন্ট, আইকন, পেমেন্ট লোগো আর সার্ভিস তাদের মালিকদের, এবং তাদের নিজস্ব লাইসেন্সে ব্যবহার করা হয়। বিকাশ, নগদ, ভিসা আর মাস্টারকার্ডের মতো ব্র্যান্ড নাম তাদের মালিকদের।</p></div></section>
+  <section style="animation-delay:0.28s"><b class="n"><span lang="en">07</span><span lang="bn">০৭</span></b><div><h2><span lang="en">Reporting a problem</span><span lang="bn">সমস্যা জানাতে</span></h2><p lang="en">If you believe something on this website uses your work without permission, email webbostudioz@yahoo.com and we will review it and remove it quickly if needed.</p><p lang="bn">এই ওয়েবসাইটের কিছু যদি অনুমতি ছাড়া আপনার কাজ ব্যবহার করছে বলে মনে হয়, webbostudioz@yahoo.com-এ ইমেইল করুন। আমরা দেখে প্রয়োজনে দ্রুত সরিয়ে দেব।</p></div></section>
+</main>
+<footer><span>© 2026 Webbo · <span lang="en">Dhaka</span><span lang="bn">ঢাকা</span></span><a href="../"><span lang="en">Home</span><span lang="bn">হোম</span></a><a href="https://wa.me/8801998076384">WhatsApp</a><a href="mailto:webbostudioz@yahoo.com">webbostudioz@yahoo.com</a></footer>
+<script>function setLang(l){document.documentElement.lang=l;try{localStorage.setItem('webbo-lang',l);}catch(e){}}</script>
+</body>
+</html>
