@@ -10,6 +10,7 @@ Everything needed to keep working on the Webbo site in a new chat.
 | Design canvas | Claude artifact "Webbo · Homepage", https://claude.ai/artifact/Lumaic1dWF31NfBMEme8w1 (shared publicly) |
 | Canvas source files | `_source/canvas/` (copies of the canvas `project/` files) |
 | Build scripts | `_source/build/` |
+| Live site preview in Claude | Artifact "Webbo · live site preview", https://claude.ai/artifact/Ea9B113hgr2TnrENZvAwuQ (a copy of the built site; after each deploy, republish it from the built files with links between pages made relative) |
 
 ## How the site is built
 
