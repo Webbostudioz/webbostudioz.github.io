@@ -291,6 +291,7 @@ def main_calm():
     # no page-wide bands or lines: the fixed background must run through every section
     for x, y in [('<section id="process" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); background: linear-gradient(180deg, rgba(16,16,21,.55), rgba(13,13,16,.8) 50%, rgba(16,16,21,.55))">', '<section id="process">'),
                  ('<div aria-hidden="true" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); overflow: hidden; padding: 26px 0;', '<div aria-hidden="true" style="overflow: hidden; padding: 26px 0;')]:
+        if 'overflow: hidden; padding: 26px 0;' in x and x not in s: continue  # the strip was removed from the homepage
         assert x in s, x[:40]; s = s.replace(x, y)
     open(OUT + 'MainCalm.dc.html', 'w').write(s)
     print('MainCalm.dc.html', len(s))
@@ -311,7 +312,7 @@ def phone_calm():
     s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { cancelAnimationFrame(this.raf); ', 1)
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + eng, 1)
     x = '<div aria-hidden="true" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); overflow: hidden;'
-    assert x in s; s = s.replace(x, '<div aria-hidden="true" style="overflow: hidden;')
+    s = s.replace(x, '<div aria-hidden="true" style="overflow: hidden;')  # strip removed; nothing to change if it is gone
     open(OUT + 'PhoneCalm.dc.html', 'w').write(s)
     print('PhoneCalm.dc.html', len(s))
 phone_calm()

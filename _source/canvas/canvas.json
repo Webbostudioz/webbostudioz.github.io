@@ -222,44 +222,44 @@
       "y": 3180
     },
     "LogoN1.dc.html": {
-      "h": 980,
-      "page": "logos2",
-      "title": "Logo N1 · Loop",
-      "w": 1440,
       "x": 0,
-      "y": 0
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Logo N1 · Loop",
+      "page": "logos2"
     },
     "LogoN2.dc.html": {
-      "h": 980,
-      "page": "logos2",
-      "title": "Logo N2 · Ligature",
-      "w": 1440,
       "x": 1520,
-      "y": 0
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Logo N2 · Ligature",
+      "page": "logos2"
     },
     "LogoN3.dc.html": {
-      "h": 980,
-      "page": "logos2",
-      "title": "Logo N3 · Fold",
-      "w": 1440,
       "x": 0,
-      "y": 1060
+      "y": 1060,
+      "w": 1440,
+      "h": 980,
+      "title": "Logo N3 · Fold",
+      "page": "logos2"
     },
     "LogoN4.dc.html": {
-      "h": 980,
-      "page": "logos2",
-      "title": "Logo N4 · Select",
-      "w": 1440,
       "x": 1520,
-      "y": 1060
+      "y": 1060,
+      "w": 1440,
+      "h": 980,
+      "title": "Logo N4 · Select",
+      "page": "logos2"
     },
     "LogoN5.dc.html": {
-      "h": 980,
-      "page": "logos2",
-      "title": "Logo N5 · Switch (chosen)",
-      "w": 1440,
       "x": 0,
-      "y": 2120
+      "y": 2120,
+      "w": 1440,
+      "h": 980,
+      "title": "Logo N5 · Switch (chosen)",
+      "page": "logos2"
     },
     "Main.dc.html": {
       "expand": "fill",

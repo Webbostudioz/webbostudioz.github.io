@@ -158,13 +158,15 @@ def N4_icon(ink, acc, bg):
 
 
 # ---------------- N5 · Switch: the last o is a switch turned on
+SW_DROP = 8
 def switch(x, acc, ink, bg, anim, h=420):
     w = h * 1.72
     r = h / 2
     kn = r - 52
     cls = 'lg-knob' if anim else ''
-    return (f'<rect x="{x}" y="{-h - 38}" width="{w:.1f}" height="{h}" rx="{r}" fill="{acc}"/>'
-            f'<circle class="{cls}" cx="{x + w - r:.1f}" cy="{-h / 2 - 38}" r="{kn}" fill="{bg}"/>', x + w)
+    drop = SW_DROP  # the switch sits on the baseline like the round letters (a hair of overshoot)
+    return (f'<rect x="{x}" y="{-h + drop}" width="{w:.1f}" height="{h}" rx="{r}" fill="{acc}"/>'
+            f'<circle class="{cls}" cx="{x + w - r:.1f}" cy="{-h / 2 + drop}" r="{kn}" fill="{bg}"/>', x + w)
 
 
 def N5(ink, acc, anim=True, bg=DARK):
@@ -176,7 +178,7 @@ def N5(ink, acc, anim=True, bg=DARK):
 def N5_icon(ink, acc, bg):
     h = 380; w = h * 1.72
     return (f'<rect x="-500" y="-500" width="1000" height="1000" rx="230" fill="{bg}"/>'
-            + f'<g transform="translate({-w / 2:.1f} {h / 2 + 38})">' + switch(0, acc, ink, bg, False, h)[0] + '</g>')
+            + f'<g transform="translate({-w / 2:.1f} {h / 2 - SW_DROP})">' + switch(0, acc, ink, bg, False, h)[0] + '</g>')
 
 
 MARKS = {

@@ -164,8 +164,7 @@ HERO_D = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
         <span class="hh-thumb" aria-hidden="true" style="border-radius: 999px"></span>
         <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sb" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
       </div>
-      ''' + line('17px') + '''
-      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 18px"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span>
+      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 40px"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span>
     </div>
   </section>''')
 
@@ -180,8 +179,7 @@ HERO_P = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
         <span class="hh-thumb" aria-hidden="true" style="border-radius: 14px"></span>
         <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sbp" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span aria-hidden="true" class="hh-ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for>
       </div>
-      ''' + line('16px').replace('max-width: 640px', 'max-width: none') + '''
-      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 10px; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span>
+      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 22px; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span>
     </div>
   </section>''')
 
@@ -475,8 +473,9 @@ def build(base, out, hero, phone):
     # nav fades in when the intro lands (skipped visitors see it at once)
     fab = 'class="wafab"'; assert s.count(fab) == 1; s = s.replace(fab, 'class="wafab hh-fab {{hh.skip}}"')
     # the moving strip under the hero also waits for the intro, so nothing peeks in at the bottom
-    strip = s.index('<div aria-hidden="true" style="overflow: hidden; padding: ', s.index('<section id="top"'))
-    s = s[:strip] + '<div aria-hidden="true" class="hh-nav {{hh.skip}}" style="overflow: hidden; padding: ' + s[strip + len('<div aria-hidden="true" style="overflow: hidden; padding: '):]
+    # (the strip under the hero was removed; the Work section now waits instead)
+    w = '<section id="work"'; assert s.count(w) == 1
+    s = s.replace(w, '<section id="work" class="hh-nav {{hh.skip}}"', 1)
     nav = s.index('<nav aria-label="Main" '); s = s[:nav] + '<nav class="hh-nav {{hh.skip}}" aria-label="Main" ' + s[nav + len('<nav aria-label="Main" '):]
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS, 1)
     s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    this.hhMount();\n', 1)
