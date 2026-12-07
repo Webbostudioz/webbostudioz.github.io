@@ -57,6 +57,30 @@ def css():
     # returning visitors, a click / scroll / key during the intro, or reduce motion: jump straight to the end
     s += ''.join('.hh-skip .%s%s,.hh-skip.%s%s{animation-delay:-60s !important}' % (P, k, P, k) for k in ONCE)
     s += '.hh-skip .hh-intro{display:none}'
+    s += ('.hh-rbox{display:inline-block;box-sizing:border-box;vertical-align:baseline;padding:0 .2em .04em;margin:0 .03em;border-radius:.16em;background:#C8FF3D;color:#0B0B0E;overflow:hidden;overflow:clip;white-space:nowrap;line-height:1.02;'
+          'transition:width .6s cubic-bezier(.34,1.3,.64,1);box-shadow:0 10px 40px rgba(200,255,61,.18)}'
+          '.hh-rtx{display:inline-block;white-space:nowrap}'
+          '.hh-rin1,.hh-rin2{display:inline-block;white-space:pre;animation-duration:.55s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}'
+          '.hh-rin1{animation-name:hh-rin1}.hh-rin2{animation-name:hh-rin2}'
+          '@keyframes hh-rin1{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}@keyframes hh-rin2{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}'
+          '.hh-seg{position:relative}.hh-thumb{position:absolute;z-index:0;left:var(--l,5px);top:var(--t,5px);right:var(--r,5px);bottom:var(--b,5px);opacity:var(--o,0);'
+          'background:rgba(200,255,61,.13);border:1px solid rgba(200,255,61,.75);box-shadow:0 0 28px rgba(200,255,61,.16),inset 0 0 18px rgba(200,255,61,.08);'
+          'transition:left var(--dl,0s) cubic-bezier(.3,1.25,.5,1),right var(--dr,0s) cubic-bezier(.3,1.25,.5,1),top var(--dt,0s) cubic-bezier(.3,1.25,.5,1),bottom var(--db,0s) cubic-bezier(.3,1.25,.5,1),opacity .3s}'
+          '.hh-sb{position:relative;z-index:1;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#A6A6AE;font:500 15px Inter,"Hind Siliguri",sans-serif;cursor:pointer;transition:color .35s}'
+          '.hh-sb:hover{color:#F4F4F0}.hh-sb[aria-pressed="true"]{color:#F4F4F0}'
+          '.hh-sbp{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 12px;border-radius:14px;border:1.5px solid #2A2A33;background:rgba(14,14,18,.55);color:#C9C9CF;font:600 14px Inter,"Hind Siliguri",sans-serif;text-align:left;cursor:pointer;transition:color .35s,border-color .35s,background .35s}'
+          '.hh-sbp[aria-pressed="true"]{color:#F4F4F0;border-color:transparent;background:transparent}'
+          '.hh-ib{width:30px;height:30px;border-radius:9px;background:rgba(244,244,240,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .35s,color .35s}'
+          '.hh-sbp[aria-pressed="true"] .hh-ib{background:#C8FF3D;color:#0B0B0E}'
+          '.hh-star{position:relative;display:inline-flex;padding:2px;border-radius:999px;overflow:hidden;isolation:isolate}'
+          '.hh-orbit{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;z-index:0;'
+          'background:conic-gradient(from 0deg,rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 230deg,rgba(200,255,61,.55) 300deg,#F6FFE0 336deg,rgba(200,255,61,0) 350deg);animation:hh-orbit 3.6s linear infinite;will-change:transform}'
+          '@keyframes hh-orbit{to{transform:rotate(360deg)}}'
+          '.hh-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9998;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8FB23A,#C8FF3D);box-shadow:0 0 12px rgba(200,255,61,.6);pointer-events:none;transition:opacity .35s}'
+          '.hh-arrive h2{animation:hh-land .8s cubic-bezier(.16,1,.3,1)}@keyframes hh-land{from{transform:translateY(16px);opacity:.35}to{transform:none;opacity:1}}'
+          '#mockup.hh-arrive > div{animation:hh-glow 1.6s ease-out}@keyframes hh-glow{0%{box-shadow:0 0 0 1px rgba(200,255,61,.9),0 0 70px rgba(200,255,61,.35)}100%{box-shadow:0 0 0 1px rgba(200,255,61,0),0 0 70px rgba(200,255,61,0)}}'
+          '@supports not (overflow:clip){.hh-rbox{vertical-align:-.2em}}'
+          '@media (prefers-reduced-motion: reduce){.hh-orbit{animation:none;opacity:0}.hh-thumb{transition:none}.hh-rbox{transition:none}}')
     return s
 
 # ------------------------------------------------------------------ shared pieces of markup
@@ -104,10 +128,10 @@ def intro(cy, hole_scale, cap_size):
     </div>
 '''
 
-def headline(size, lh):
+def headline(size, lh, gap):
     return ('''<h1 aria-label="{{hh.h1}}" style="margin: 22px 0 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: ''' + size + '''; font-weight: 700; letter-spacing: -.05em; line-height: ''' + lh + '''">
-        <span aria-hidden="true" style="display: block"><sc-for list="{{ hh.l1 }}" as="w" hint-placeholder-count="4"><span class="hh-slam" style="animation-delay: {{w.d}}; margin: 0 .11em">{{w.t}}</span></sc-for></span>
-        <span aria-hidden="true" style="display: block; color: #8A8A93"><sc-for list="{{ hh.l2 }}" as="w" hint-placeholder-count="5"><span class="hh-slam" style="animation-delay: {{w.d}}; margin: 0 .11em; color: {{w.c}}">{{w.t}}</span></sc-for></span>
+        <span aria-hidden="true" style="display: block"><span style="display: {{hh.preD}}"><span class="hh-slam" style="animation-delay: {{hh.d0}}; margin: 0 ''' + gap + ''' 0 0">{{hh.pre}}</span></span><span style="white-space: nowrap"><span class="hh-slam" style="animation-delay: {{hh.d1}}"><span class="hh-rbox" id="hh-rbox"><span class="hh-rtx"><sc-for list="{{ hh.word }}" as="c" hint-placeholder-count="6"><span class="{{hh.rcls}}" style="animation-delay: {{c.d}}">{{c.t}}</span></sc-for></span></span></span><span class="hh-slam" style="animation-delay: {{hh.d2}}; margin-left: {{hh.postGap}}">{{hh.post}}</span></span></span>
+        <span aria-hidden="true" style="display: block; color: #8A8A93"><sc-for list="{{ hh.l2 }}" as="w" hint-placeholder-count="5"><span class="hh-slam" style="animation-delay: {{w.d}}; margin: 0 ''' + gap + ''' 0 0; color: {{w.c}}">{{w.t}}</span></sc-for></span>
       </h1>''')
 
 def line(fs):
@@ -122,12 +146,13 @@ HERO_D = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
   <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(380, '1', '34px') + '''    <div style="position: absolute; left: 0; right: 0; top: 171px; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 40px">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">{{t.eyebrow}}</span>
-      ''' + headline('84px', '1.02') + '''
-      <div class="hh-up" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
-        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-pl" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+      ''' + headline('84px', '1.04', '.22em') + '''
+      <div class="hh-up hh-seg" id="hh-seg" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 36px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 5px; border-radius: 999px; border: 1px solid #2A2A33; background: rgba(14,14,18,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)">
+        <span class="hh-thumb" aria-hidden="true" style="border-radius: 999px"></span>
+        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sb" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
       </div>
       ''' + line('17px') + '''
-      <a href="#mockup" class="hh-up" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a>
+      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 18px"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span>
     </div>
   </section>''')
 
@@ -137,10 +162,13 @@ HERO_P = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
   <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(400, '.42', '22px') + '''    <div style="position: relative; z-index: 4; padding: 40px 18px 0; display: flex; flex-direction: column; gap: 0">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">{{t.eyebrow}}</span>
-      ''' + headline('42px', '1.04').replace('margin: 0 .11em', 'margin: 0 .2em 0 0').replace('margin: 22px 0 0', 'margin: 16px 0 0') + '''
-      <div class="hh-up" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 12px; border-radius: 14px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 14px Inter, 'Hind Siliguri', sans-serif; text-align: left; cursor: pointer; transition: background .3s ease, border-color .3s ease, color .3s ease"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9px; background: {{o.ib}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for></div>
+      ''' + headline('42px', '1.08', '.2em').replace('margin: 22px 0 0', 'margin: 16px 0 0') + '''
+      <div class="hh-up hh-seg" id="hh-seg" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <span class="hh-thumb" aria-hidden="true" style="border-radius: 14px"></span>
+        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sbp" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span aria-hidden="true" class="hh-ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for>
+      </div>
       ''' + line('16px').replace('max-width: 640px', 'max-width: none') + '''
-      <a href="#mockup" class="hh-up" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a>
+      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 10px; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span>
     </div>
   </section>''')
 
@@ -221,17 +249,22 @@ JS = r'''
     }
     const D = this.hhD, X = this.hhText(L), T = __T__;
     let n = 0; const w = (t, c) => ({ t, c: c || 'inherit', d: (T + .62 + (n++) * 0.09).toFixed(2) + 's' });
-    const l1 = L('What do you run?', 'আপনার কিসের ব্যবসা?').split(' ').map((t) => w(t));
+    const pi = this.state.pi || 0, bn = L(0, 1) === 1;
+    const WORDS = bn ? ['দোকান', 'ক্যাফে', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a café', 'an event', 'a channel'];
+    const d0 = w('').d, d1 = w('').d, d2 = w('').d;
+    // Bangla letters join into one shape, so Bangla rolls in as a whole word; English rolls letter by letter
+    const word = bn ? [{ t: WORDS[pi % 4], d: '0s' }] : Array.from(WORDS[pi % 4]).map((t, i) => ({ t, d: (i * 0.022).toFixed(3) + 's' }));
     const p2 = L("We'll show you its website.", 'আমরা দেখাব তার ওয়েবসাইট।').split(' ');
     const l2 = p2.map((t, i) => w(t, i === p2.length - 1 ? '#C8FF3D' : ''));
     const chipT = [L('New order · ৳1,450', 'নতুন অর্ডার · ৳১,৪৫০'), L('Table booked', 'টেবিল বুকড'), L('1.7M views', '১৭ লাখ ভিউ'), L('QR check-in', 'QR চেক-ইন')];
     return {
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
-      stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, cards: D.cards, l1, l2,
+      stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, cards: D.cards, l2,
+      pre: L('Run', 'আপনার'), post: L('?', 'আছে?'), postGap: bn ? '.22em' : '.02em', preD: bn && ph ? 'block' : 'inline', d0, d1, d2, word, rcls: (this.state.pk || 0) % 2 ? 'hh-rin2' : 'hh-rin1',
       cy: D.cy,
       chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: (dy + 380 - parseInt(D.cy, 10)) + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
       clutter: D.clutter.map((c) => Object.assign({}, X[c.k], c)),
-      h1: L("What do you run? We'll show you its website.", 'আপনার কিসের ব্যবসা? আমরা দেখাব তার ওয়েবসাইট।'),
+      h1: L('Run ' + WORDS[pi % 4] + "? We'll show you its website.", 'আপনার ' + WORDS[pi % 4] + ' আছে? আমরা দেখাব তার ওয়েবসাইট।'),
       capA: L('Your business is', 'আপনার ব্যবসা এখন'), capB: L('everywhere.', 'সব জায়গায়।')
     };
   }
@@ -240,6 +273,21 @@ JS = r'''
     try { if (!this.hhSeen) localStorage.setItem('webbo-intro-seen', '1'); } catch (e) {}
     const fit = () => { try { const k = Math.min(1, window.innerWidth / (this.hhPhone ? 390 : 1440)); const el = document.getElementById('top'); if (el) el.style.setProperty('--hk', String(this.hhPhone ? Math.min(1.12, window.innerWidth / 390) : k)); } catch (e) {} };
     fit(); window.addEventListener('resize', fit); this.hhFit = fit;
+    // keep the picker thumb and the headline box in step with every change (choice, language, size, fonts)
+    const lay = () => { cancelAnimationFrame(this.hhLayRaf); this.hhLayRaf = requestAnimationFrame(() => this.hhLayout()); };
+    this.hhLay = lay; window.addEventListener('resize', lay);
+    try { this.hhMo = new MutationObserver(lay); const top = document.getElementById('top'); if (top) this.hhMo.observe(top, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed'] }); } catch (e) {}
+    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay); } catch (e) {}
+    setTimeout(lay, 60); setTimeout(lay, 1200);
+    // one listener for every in-page link, plus the sparks on the hero button
+    this.hhClick = (ev) => {
+      const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a || ev.defaultPrevented || ev.button > 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      const href = a.getAttribute('href'); if (!href || href.length < 2) return;
+      if (a.classList.contains('hh-cta')) this.hhSpark(ev.clientX || 0, ev.clientY || 0);
+      if (this.hhGo(href.slice(1), href)) ev.preventDefault();
+    };
+    document.addEventListener('click', this.hhClick);
     if (!this.hhSeen && !this.state.hhSkip) {
       const skip = () => { this.hhStop(); if (!this.state.hhSkip) this.setState({ hhSkip: true }); };
       this.hhSkipFn = skip;
@@ -248,11 +296,71 @@ JS = r'''
       this.hhStreams();
     }
   }
+  hhLayout() {
+    // Rubber Segment: the thumb stretches toward the new choice (leading edge first), then the trailing edge catches up
+    try {
+      const seg = document.getElementById('hh-seg'), th = seg && seg.querySelector('.hh-thumb'), on = seg && seg.querySelector('[aria-pressed="true"]');
+      if (seg && th && on) {
+        const l = on.offsetLeft, t = on.offsetTop, r = seg.clientWidth - l - on.offsetWidth, b = seg.clientHeight - t - on.offsetHeight;
+        const p = this.hhThumb, fast = '.26s', slow = '.5s';
+        if (p) {
+          th.style.setProperty('--dl', l > p.l ? slow : fast); th.style.setProperty('--dr', l > p.l ? fast : slow);
+          th.style.setProperty('--dt', t > p.t ? slow : fast); th.style.setProperty('--db', t > p.t ? fast : slow);
+        } else ['--dl', '--dr', '--dt', '--db'].forEach((k) => th.style.setProperty(k, '0s'));
+        if (!p || p.l !== l || p.t !== t || p.r !== r || p.b !== b) {
+          th.style.setProperty('--l', l + 'px'); th.style.setProperty('--t', t + 'px'); th.style.setProperty('--r', r + 'px'); th.style.setProperty('--b', b + 'px'); th.style.setProperty('--o', '1');
+          this.hhThumb = { l, t, r, b };
+        }
+      }
+      // Rotating Text: the lime box eases to the width of the new word
+      const box = document.getElementById('hh-rbox'), tx = box && box.querySelector('.hh-rtx');
+      if (box && tx) { const cs = getComputedStyle(box); const wpx = Math.ceil(tx.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)); if (Math.abs((parseFloat(box.style.width) || 0) - wpx) > .5) box.style.width = wpx + 'px'; }
+    } catch (e) {}
+  }
+  hhSpark(x, y) {
+    // Click Spark: a short burst of lime sparks where the button was pressed
+    try {
+      const wrap = document.createElement('div'); wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.cssText = 'position:fixed;left:' + x + 'px;top:' + y + 'px;width:0;height:0;z-index:9999;pointer-events:none';
+      for (let i = 0; i < 10; i++) {
+        const sp = document.createElement('i'), a = i * 36 + (Math.random() * 10 - 5);
+        sp.style.cssText = 'position:absolute;left:-1px;top:-5px;width:2px;height:10px;border-radius:2px;background:' + (i % 3 ? '#C8FF3D' : '#F6FFE0') + ';box-shadow:0 0 6px rgba(200,255,61,.8)';
+        wrap.appendChild(sp);
+        sp.animate([{ transform: 'rotate(' + a + 'deg) translateY(-8px) scaleY(1)', opacity: 1 }, { transform: 'rotate(' + a + 'deg) translateY(-34px) scaleY(.2)', opacity: 0 }], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+      }
+      document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 560);
+    } catch (e) {}
+  }
+  hhGo(id, href) {
+    // in-page jumps: an eased glide with a thin progress line, then the section settles as you land
+    const el = document.getElementById(id); if (!el) return false;
+    let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const nav = document.querySelector('nav'); let off = 20;
+    try { const ps = getComputedStyle(nav).position; if (ps === 'sticky' || ps === 'fixed') off = nav.offsetHeight + 12; } catch (e) {}
+    const root = document.documentElement, from = window.scrollY, to = Math.max(0, Math.min(el.getBoundingClientRect().top + from - off, root.scrollHeight - window.innerHeight));
+    const land = () => { el.classList.remove('hh-arrive'); void el.offsetWidth; el.classList.add('hh-arrive'); clearTimeout(this.hhArr); this.hhArr = setTimeout(() => el.classList.remove('hh-arrive'), 1700); try { history.replaceState(null, '', href); } catch (e) {} };
+    cancelAnimationFrame(this.hhGlide);
+    if (reduce || Math.abs(to - from) < 4) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, to); root.style.scrollBehavior = ''; land(); return true; }
+    const dist = Math.abs(to - from), dur = Math.min(1250, Math.max(520, 380 + dist * 0.16));
+    let bar = document.querySelector('.hh-progress'); if (!bar) { bar = document.createElement('div'); bar.className = 'hh-progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar); }
+    bar.style.opacity = '1';
+    const ease = (t) => (t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
+    const t0 = performance.now(); root.style.scrollBehavior = 'auto';
+    const stop = () => { cancelAnimationFrame(this.hhGlide); root.style.scrollBehavior = ''; bar.style.opacity = '0'; ['wheel', 'touchstart'].forEach((ev) => window.removeEventListener(ev, stop)); };
+    ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = ease(k);
+      window.scrollTo(0, from + (to - from) * e); bar.style.transform = 'scaleX(' + e + ')';
+      if (k < 1) this.hhGlide = requestAnimationFrame(step); else { stop(); setTimeout(() => { bar.style.transform = 'scaleX(0)'; }, 380); land(); }
+    };
+    this.hhGlide = requestAnimationFrame(step);
+    return true;
+  }
   hhStop() {
     if (this.hhSkipFn) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
     this.hhSkipFn = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
   }
-  hhUnmount() { this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); }
+  hhUnmount() { this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
   hhStreams() {
     // the disk's gas: thin streams that wave and ripple where each piece falls in
     const NS = 'http://www.w3.org/2000/svg', T = __T__;

@@ -63,7 +63,7 @@ To change a normal section, edit the files in `orig/` and rerun 1–2. The intro
 
 ## Current status (7 December 2026)
 
-- Live: homepage (desktop + phone), OSTHIR and Moyna demos, Terms / Privacy / Copyright, mockup form that opens WhatsApp prefilled.
-- In progress: choosing a new hero (top of the homepage). Boards are on the canvas page "New hero ideas". Favourite so far: **6 · Black hole** (`HeroHole.dc.html`): business clutter (WhatsApp chats, bKash SMS, sticky notes) spirals into a black hole, it explodes, and the clean hero lands with four site cards.
-- Next once a hero is chosen: Bangla text, a lighter phone version, play the full intro only on the first visit (a click or scroll skips it), then put it on the live site.
+- Live: homepage (desktop + phone, EN/BN) with the black hole intro (first visit only; a click, scroll or key skips it), the calm Grainient + Dark Veil background with device tiers, OSTHIR and Moyna demos, Terms / Privacy / Copyright, mockup form that opens WhatsApp prefilled.
+- Hero touches (from React Bits ideas, rebuilt by hand in `hero_live.py`): Rotating Text (the lime word box in "Run [a shop]?", follows the business picker; Bangla rolls as a whole word because its letters join), Rubber Segment (the picker's thumb stretches toward the new choice, then catches up), Star Border (light travelling round the main button), Click Spark (lime sparks when the main button is pressed).
+- Every in-page link (`#mockup`, `#work`, `#services`, `#process`, `#faq`, `#top`) glides there with an eased scroll, a thin lime progress line at the top, and a landing touch (the heading settles; the mockup form glows once). Reduce motion jumps instantly. Code: `hhGo` in `hero_live.py`.
 - Waiting on the owner: registered business name / trade licence for the legal pages; maybe a client agreement template.
