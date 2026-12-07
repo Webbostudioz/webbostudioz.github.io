@@ -203,7 +203,19 @@ v_body = g_body.replace('Grainient · whole page', 'Dark Veil · whole page')
 b_body = (hero('Grainient · hero').replace('<canvas id="bgA" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">', '<canvas id="bgA" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent)">')
           + '\n' + section('bgB', 'Dark Veil · section').replace('<canvas id="bgB" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">', '<canvas id="bgB" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(transparent, #000 35%); mask-image: linear-gradient(transparent, #000 35%)">').replace('border-top: 1px solid rgba(244,244,240,.05)', 'border-top: 0'))
 
+# 4) Mixed: both layers behind the whole page, blended as light, no boundary anywhere
+MIX_CANVASES = '''  <canvas id="bgG" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%); mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%)"></canvas>
+  <canvas id="bgV" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%); mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%)"></canvas>
+  <div aria-hidden="true" class="grain" style="position: absolute; inset: 0; opacity: .06; pointer-events: none"></div>
+'''
+d_body = (MIX_CANVASES
+          + hero('Grainient + Dark Veil · mixed').replace('<canvas id="bgA" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>', '').replace('<div aria-hidden="true" class="grain" style="position: absolute; inset: 0; opacity: .06; pointer-events: none"></div>', '')
+          + '\n' + section(None, '').replace('border-top: 1px solid rgba(244,244,240,.05)', 'border-top: 0'))
+MIX_GRAIN = GRAIN_OPTS.replace("'#22330D', '#4C6E17', '#94C22A'", "'#1B290B', '#3A5512', '#729A22'")
+MIX_VEIL = VEIL_OPTS.replace("opacity: 0.72", "opacity: 0.55").replace("rotation: 0", "rotation: 18")
+
 files = {
+  'BgMixed.dc.html': board('Webbo background · Grainient and Dark Veil mixed', d_body, ["['bgG', 'grain', " + MIX_GRAIN + "]", "['bgV', 'veil', " + MIX_VEIL + "]"]),
   'BgGrainient.dc.html': board('Webbo background · Grainient', g_body, ["['bgAll', 'grain', " + GRAIN_OPTS + "]"]),
   'BgDarkVeil.dc.html': board('Webbo background · Dark Veil', v_body, ["['bgAll', 'veil', " + VEIL_OPTS + "]"]),
   'BgBoth.dc.html': board('Webbo background · Grainient + Dark Veil', b_body, ["['bgA', 'grain', " + GRAIN_OPTS + "]", "['bgB', 'veil', " + VEIL_OPTS + "]"]),

@@ -226,6 +226,15 @@
    "title": "C · Grainient (hero) + Dark Veil (section)",
    "is_interactive": true,
    "page": "bgs"
+  },
+  "BgMixed.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "D · Mixed: Grainient + Dark Veil blended, no edges",
+   "is_interactive": true,
+   "page": "bgs"
   }
  },
  "order": [
@@ -251,7 +260,8 @@
   "HeroType.dc.html",
   "BgGrainient.dc.html",
   "BgDarkVeil.dc.html",
-  "BgBoth.dc.html"
+  "BgBoth.dc.html",
+  "BgMixed.dc.html"
  ],
  "notes": {
   "t1": {
@@ -304,7 +314,7 @@
    "y": -300,
    "text": "Background ideas · React Bits Grainient and Dark Veil in Webbo colours",
    "kind": "title1",
-   "maxW": 4480,
+   "maxW": 6000,
    "page": "bgs"
   }
  },
