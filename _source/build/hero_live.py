@@ -35,9 +35,10 @@ KF = {
   'slam':  ('0%{opacity:0;transform:scale(2.1);filter:blur(14px)}55%{opacity:1;transform:scale(.95);filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}',
             'display:inline-block;animation-duration:.75s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,1.2,.4,1)'),
   'up':    ('from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}', 'animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1)'),
+  'fab':   ('from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}', 'animation-duration:.6s;animation-delay:%s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.56,.64,1)' % f(E + 2.3)),
   'nav':   ('from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}', 'animation-duration:.8s;animation-delay:%s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1)' % f(E + 1.7)),
 }
-ONCE = ['orb', 'inr', 'cfi', 'cap', 'bh', 'cam', 'sha', 'bd', 'flash', 'ring', 'sh', 'spk', 'shake', 'slam', 'up', 'nav']
+ONCE = ['orb', 'inr', 'cfi', 'cap', 'bh', 'cam', 'sha', 'bd', 'flash', 'ring', 'sh', 'spk', 'shake', 'slam', 'up', 'nav', 'fab']
 
 def css():
     s = ''
@@ -75,10 +76,7 @@ CARD = ('<div style="position: absolute; left: 0; top: 0; box-sizing: border-box
 def intro(cy, hole_scale, cap_size):
     """The mess, the black hole and the blast. The centre is --hcy, set from the visible screen height."""
     c = 'var(--hcy, ' + str(cy) + 'px)'
-    return '''    <div aria-hidden="true" class="hh-bd" style="position: fixed; inset: 0; z-index: -1; background: #09090B; pointer-events: none">
-      <sc-for list="{{ hh.stars }}" as="t" hint-placeholder-count="30"><i style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.z}}; height: {{t.z}}; border-radius: 50%; background: #F4F4F0; opacity: {{t.o}}"></i></sc-for>
-    </div>
-    <div aria-hidden="true" class="hh-intro hh-cam" style="position: absolute; inset: 0; pointer-events: none; transform-origin: 50% ''' + c + '''">
+    return '''    <div aria-hidden="true" class="hh-intro hh-cam" style="position: absolute; inset: 0; pointer-events: none; transform-origin: 50% ''' + c + '''">
       <div class="hh-sha" style="position: absolute; left: 50%; top: ''' + c + '''; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,0) 60%)"></div>
       <div style="position: absolute; left: 50%; top: ''' + c + '''; width: 0; height: 0; transform: scale(var(--hk, 1))">
         <sc-for list="{{ hh.clutter }}" as="c" hint-placeholder-count="12"><div class="hh-orb" style="position: absolute; left: 0; top: 0; width: 0; height: 0; --t0: {{c.t0}}; --dt: {{c.dt}}; animation-delay: {{c.d}}; animation-duration: {{c.du}}"><div class="hh-inr" style="position: absolute; left: 0; top: 0; --r0: {{c.r0}}; animation-delay: {{c.d}}; animation-duration: {{c.du}}"><div class="hh-cfi" style="position: absolute; left: 0; top: 0; --do: {{c.o}}; animation-delay: {{c.fi}}"><div class="hh-bob" style="position: absolute; left: 0; top: 0; --bd: {{c.bd}}">''' + CARD + '''</div></div></div></div></sc-for>
@@ -95,7 +93,7 @@ def intro(cy, hole_scale, cap_size):
       </div>
     </div>
     <div aria-hidden="true" class="hh-shake" style="position: absolute; inset: 0; pointer-events: none">
-      <div class="hh-flash hh-intro" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% ''' + c + ''', rgba(244,255,214,.95), rgba(200,255,61,.28) 26%, rgba(9,9,11,0) 62%)"></div>
+      <div class="hh-flash hh-intro" style="position: absolute; left: 0; right: 0; top: -160px; bottom: -90px; background: radial-gradient(circle at 50% calc(''' + c + ''' + 160px), rgba(244,255,214,.95), rgba(200,255,61,.28) 26%, rgba(9,9,11,0) 62%)"></div>
       <sc-for list="{{ hh.rings }}" as="r" hint-placeholder-count="3"><div class="hh-ring hh-intro" style="position: absolute; left: 50%; top: ''' + c + '''; width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 1px solid {{r.c}}; animation-delay: {{r.d}}"></div></sc-for>
       <sc-for list="{{ hh.embers }}" as="e" hint-placeholder-count="16"><i class="hh-emb" style="position: absolute; left: {{e.x}}; top: {{e.y}}; width: {{e.z}}; height: {{e.z}}; border-radius: 50%; background: {{e.c}}; box-shadow: 0 0 10px {{e.c}}; --o: {{e.o}}; --de: {{e.t}}; --du: {{e.du}}"></i></sc-for>
       <div style="position: absolute; left: 50%; top: ''' + c + '''; width: 0; height: 0; transform: scale(var(--hk, 1))">
@@ -118,7 +116,10 @@ def line(fs):
         <sc-if value="{{ kb }}" hint-placeholder-val="{{ false }}"><p class="hh-line2" style="margin: 18px 0 0; font-size: ''' + fs + '''; line-height: 1.55; color: #A6A6AE">{{cur.line}}</p></sc-if>
       </div>''')
 
-HERO_D = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; overflow: hidden; --hcy: {{hh.cy}}">
+HERO_D = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position: fixed; inset: 0; z-index: -1; background: #09090B; pointer-events: none">
+    <sc-for list="{{ hh.stars }}" as="t" hint-placeholder-count="30"><i style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.z}}; height: {{t.z}}; border-radius: 50%; background: #F4F4F0; opacity: {{t.o}}"></i></sc-for>
+  </div>
+  <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(380, '1', '34px') + '''    <div style="position: absolute; left: 0; right: 0; top: 171px; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 40px">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">{{t.eyebrow}}</span>
       ''' + headline('84px', '1.02') + '''
@@ -130,7 +131,10 @@ HERO_D = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; 
     </div>
   </section>''')
 
-HERO_P = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; overflow: hidden; --hcy: {{hh.cy}}">
+HERO_P = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position: fixed; inset: 0; z-index: -1; background: #09090B; pointer-events: none">
+    <sc-for list="{{ hh.stars }}" as="t" hint-placeholder-count="30"><i style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.z}}; height: {{t.z}}; border-radius: 50%; background: #F4F4F0; opacity: {{t.o}}"></i></sc-for>
+  </div>
+  <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(400, '.42', '22px') + '''    <div style="position: relative; z-index: 4; padding: 40px 18px 0; display: flex; flex-direction: column; gap: 0">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">{{t.eyebrow}}</span>
       ''' + headline('42px', '1.04').replace('margin: 0 .11em', 'margin: 0 .2em 0 0').replace('margin: 22px 0 0', 'margin: 16px 0 0') + '''
@@ -303,6 +307,10 @@ def build(base, out, hero, phone):
     s = s[:i] + hero + s[j:]
     s = s.replace('</style>\n</helmet>', css() + '\n</style>\n</helmet>', 1)
     # nav fades in when the intro lands (skipped visitors see it at once)
+    fab = 'class="wafab"'; assert s.count(fab) == 1; s = s.replace(fab, 'class="wafab hh-fab {{hh.skip}}"')
+    # the moving strip under the hero also waits for the intro, so nothing peeks in at the bottom
+    strip = s.index('<div aria-hidden="true" style="overflow: hidden; padding: ', s.index('<section id="top"'))
+    s = s[:strip] + '<div aria-hidden="true" class="hh-nav {{hh.skip}}" style="overflow: hidden; padding: ' + s[strip + len('<div aria-hidden="true" style="overflow: hidden; padding: '):]
     nav = s.index('<nav aria-label="Main" '); s = s[:nav] + '<nav class="hh-nav {{hh.skip}}" aria-label="Main" ' + s[nav + len('<nav aria-label="Main" '):]
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS, 1)
     s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    this.hhMount();\n', 1)
