@@ -22,12 +22,12 @@
    "name": "Background ideas"
   },
   {
-   "id": "demos",
-   "name": "Demo sites"
-  },
-  {
    "id": "logos",
    "name": "Logo ideas"
+  },
+  {
+   "id": "posters",
+   "name": "Posters"
   }
  ],
  "boards": {
@@ -103,44 +103,6 @@
    "h": 860,
    "title": "Hero 6 · Phone carousel",
    "is_interactive": true
-  },
-  "DemoShop.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 3090,
-   "title": "Demo · OSTHIR streetwear shop",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "demos"
-  },
-  "DemoCafe.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 2920,
-   "title": "Demo · Moyna café (EN / বাংলা)",
-   "expand": "fill",
-   "is_interactive": true,
-   "page": "demos"
-  },
-  "DemoShopPhone.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 390,
-   "h": 3384,
-   "title": "Phone · OSTHIR shop",
-   "is_interactive": true,
-   "page": "demos"
-  },
-  "DemoCafePhone.dc.html": {
-   "x": 3510,
-   "y": 0,
-   "w": 390,
-   "h": 3512,
-   "title": "Phone · Moyna café (EN / বাংলা)",
-   "is_interactive": true,
-   "page": "demos"
   },
   "HomePhone.dc.html": {
    "x": -480,
@@ -323,6 +285,54 @@
    "h": 980,
    "title": "Logo 7 · Seal",
    "page": "logos"
+  },
+  "Poster1S.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "title": "Poster 1 · We're open · Story / Reel 9:16",
+   "page": "posters"
+  },
+  "Poster1Q.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 1080,
+   "h": 1080,
+   "title": "Poster 1 · We're open · Square 1:1",
+   "page": "posters"
+  },
+  "Poster2S.dc.html": {
+   "x": 1160,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "title": "Poster 2 · What we're about · Story / Reel 9:16",
+   "page": "posters"
+  },
+  "Poster2Q.dc.html": {
+   "x": 1160,
+   "y": 2040,
+   "w": 1080,
+   "h": 1080,
+   "title": "Poster 2 · What we're about · Square 1:1",
+   "page": "posters"
+  },
+  "Poster3S.dc.html": {
+   "x": 2320,
+   "y": 0,
+   "w": 1080,
+   "h": 1920,
+   "title": "Poster 3 · How it works · Story / Reel 9:16",
+   "page": "posters"
+  },
+  "Poster3Q.dc.html": {
+   "x": 2320,
+   "y": 2040,
+   "w": 1080,
+   "h": 1080,
+   "title": "Poster 3 · How it works · Square 1:1",
+   "page": "posters"
   }
  },
  "order": [
