@@ -595,12 +595,10 @@ hole_css = (dup(hole_kf) + burst_css[burst_css.index('.dr{'):] +
 
 RING = '-webkit-mask: radial-gradient(circle, transparent 21%, #000 23.5%, #000 34%, transparent 58%); mask: radial-gradient(circle, transparent 21%, #000 23.5%, #000 34%, transparent 58%)'
 def disk(extra=''):
-    L = lambda cls, bg: '<div ' + cls + 'style="position: absolute; inset: 0; border-radius: 50%; background: ' + bg + '; ' + RING + '"></div>'
-    return ('<div style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px; filter: url(#bhwarp)' + extra + '"><div style="position: absolute; left: 0; top: 0; width: 680px; height: 680px; transform: rotateX(79deg)">'
-      + L('', 'radial-gradient(circle, rgba(255,255,240,1) 23%, rgba(232,255,165,.95) 26%, rgba(200,255,61,.62) 32%, rgba(200,255,61,.2) 44%, rgba(200,255,61,0) 57%)')
-      + L('', 'repeating-radial-gradient(circle, rgba(9,9,11,0) 0 7px, rgba(9,9,11,.12) 7px 9px)')
-      + L('class="dsk" ', 'conic-gradient(from 0deg, rgba(255,255,255,.4), rgba(255,255,255,0) 16%, rgba(255,255,255,0) 48%, rgba(255,255,255,.28) 60%, rgba(255,255,255,0) 78%)')
-      + L('', 'conic-gradient(from 100deg, rgba(9,9,11,0), rgba(9,9,11,.55) 40%, rgba(9,9,11,.6) 55%, rgba(9,9,11,0) 90%)')
+    L = lambda bg: '<div style="position: absolute; inset: 0; border-radius: 50%; background: ' + bg + '; ' + RING + '"></div>'
+    return ('<div style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px' + extra + '"><div style="position: absolute; left: 0; top: 0; width: 680px; height: 680px; transform: rotateX(79deg)">'
+      + L('radial-gradient(circle, rgba(255,255,240,.85) 23%, rgba(232,255,165,.7) 26%, rgba(200,255,61,.38) 32%, rgba(200,255,61,.1) 44%, rgba(200,255,61,0) 57%)')
+      + L('conic-gradient(from 100deg, rgba(9,9,11,0), rgba(9,9,11,.5) 40%, rgba(9,9,11,.55) 55%, rgba(9,9,11,0) 90%)')
       + '</div></div>')
 
 CARD = ('<div style="position: absolute; left: 0; top: 0; box-sizing: border-box; transform: translate(-50%,-50%) rotate(calc({{c.tl}} - {{c.t0}})) scale({{c.s}}); width: {{c.w}}; min-height: {{c.h}}; padding: {{c.pad}}; '
@@ -616,9 +614,11 @@ hole_block = ('''  <div aria-hidden="true" class="cam" style="position: absolute
     <div class="bh" style="position: absolute; left: 50%; top: 447px; width: 0; height: 0"><div style="position: absolute; left: 0; top: 0; transform: rotate(-8deg)">
       <div style="position: absolute; left: -440px; top: -440px; width: 880px; height: 880px; border-radius: 50%; background: radial-gradient(circle, rgba(220,255,150,.18), rgba(200,255,61,.06) 32%, rgba(200,255,61,0) 62%)"></div>
       ''' + disk() + '''
+      <div id="bhs-back" style="position: absolute; left: 0; top: 0"></div>
       <div style="position: absolute; left: -116px; top: -116px; width: 232px; height: 232px; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,240,1) 0%, rgba(230,255,160,.85) 20%, rgba(200,255,61,.18) 48%, rgba(200,255,61,.22) 68%, rgba(240,255,200,.62) 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 62%, #000 64.5%, #000 72%, transparent 96%); mask: radial-gradient(circle closest-side, transparent 62%, #000 64.5%, #000 72%, transparent 96%); filter: blur(1.6px)"></div>
       <div style="position: absolute; left: -74px; top: -74px; width: 148px; height: 148px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1.5px rgba(255,255,236,.95), 0 0 18px 3px rgba(220,255,140,.6), 0 0 70px 22px rgba(0,0,0,.9)"></div>
       ''' + disk('; -webkit-mask-image: linear-gradient(to bottom, transparent 50.5%, #000 54%); mask-image: linear-gradient(to bottom, transparent 50.5%, #000 54%)') + '''
+      <div id="bhs-front" style="position: absolute; left: 0; top: 0"></div>
     </div></div>
   </div>
 ''')
@@ -664,19 +664,55 @@ CLUTTER_JS = r"""
     this.stars = Array.from({ length: 70 }, () => ({ x: (rnd() * 1440).toFixed(0) + 'px', y: (rnd() * 860).toFixed(0) + 'px', z: rnd() < .2 ? '2px' : '1px', o: (.08 + rnd() * .28).toFixed(2) }));
 """
 WARP_JS = """  componentDidMount() {
-    try {
-      if (document.getElementById('bhwarp')) return;
-      const NS = 'http://www.w3.org/2000/svg', el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
-      const svg = el('svg', { width: '0', height: '0', 'aria-hidden': 'true' }); svg.style.position = 'absolute';
-      const f = el('filter', { id: 'bhwarp', x: '-10%', y: '-10%', width: '120%', height: '120%' });
-      const t = el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.004 0.022', numOctaves: '1', seed: '7', result: 'n' });
-      t.appendChild(el('animate', { attributeName: 'baseFrequency', dur: '6s', values: '0.004 0.022;0.0055 0.03;0.004 0.022', repeatCount: 'indefinite' }));
-      f.appendChild(t);
-      f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: '13', xChannelSelector: 'R', yChannelSelector: 'G' }));
-      svg.appendChild(f); document.body.appendChild(svg);
-    } catch (e) {}
+    this.t0 = performance.now();
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = () => { const v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '-400 -200 800 400'); v.setAttribute('width', '800'); v.setAttribute('height', '400'); v.setAttribute('aria-hidden', 'true');
+      v.style.cssText = 'position:absolute;left:-400px;top:-200px;overflow:visible;filter:drop-shadow(0 0 6px rgba(200,255,61,.8))'; return v; };
+    this.R = []; for (let i = 0; i < 15; i++) this.R.push(88 + i * 17 + (i % 2) * 4);
+    this.sv = [mk(), mk()]; this.paths = [[], []];
+    for (let h = 0; h < 2; h++) for (let i = 0; i < this.R.length; i++) {
+      const pth = document.createElementNS(NS, 'path');
+      pth.setAttribute('fill', 'none'); pth.setAttribute('stroke', i < 4 ? '#F6FFE0' : '#C8FF3D'); pth.setAttribute('stroke-linecap', 'round');
+      pth.setAttribute('stroke-width', Math.max(.7, 1.7 - i * .07).toFixed(2)); pth.setAttribute('opacity', Math.max(.18, .85 - i * .048).toFixed(2));
+      if (i % 3 === 1) pth.setAttribute('stroke-dasharray', (30 + i * 4) + ' ' + (14 + i * 2));
+      this.sv[h].appendChild(pth); this.paths[h].push(pth);
+    }
+    // when and where each piece hits the disk (in the disk's own tilted frame)
+    this.kicks = this.clutter.map((c) => { const a = (parseFloat(c.t0) + parseFloat(c.dt) + 8) * Math.PI / 180;
+      return { ta: parseFloat(c.d) + parseFloat(c.du) * .9, ang: Math.atan2(Math.sin(a) / .2, Math.cos(a)) }; });
+    const loop = (now) => { this.raf = requestAnimationFrame(loop); try { this.drawStreams(now); } catch (e) {} };
+    this.raf = requestAnimationFrame(loop);
   }
-"""
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  drawStreams(now) {
+    const t = (now - this.t0) / 1000;
+    if (t < 1.05 || t > TEND) return;
+    const back = document.getElementById('bhs-back'), front = document.getElementById('bhs-front');
+    if (!back || !front) return;
+    if (this.sv[0].parentNode !== back) back.appendChild(this.sv[0]);
+    if (this.sv[1].parentNode !== front) front.appendChild(this.sv[1]);
+    let energy = 0; const act = [];
+    for (const k of this.kicks) { const d = t - k.ta; if (d >= 0 && d < 1.4) { const e = Math.exp(-d / .38); energy += e; act.push([k.ang + d * 2.4, e]); } }
+    const q = .2, N = 64;
+    for (let i = 0; i < this.R.length; i++) {
+      const r0 = this.R[i], amp = 1.4 + i * .5, ph = t * (2.4 - i * .08) + i * .8;
+      for (let h = 0; h < 2; h++) {
+        let d = '';
+        for (let j = 0; j <= N; j++) {
+          const th = (h === 0 ? Math.PI : 0) + Math.PI * j / N;
+          let r = r0 + 3.5 * Math.sin(4 * th + ph * .7 + i);
+          let w = amp * Math.sin(3 * th - ph) + amp * .55 * Math.sin(5 * th + ph * 1.3 + i);
+          for (const [a, e] of act) { const dd = Math.atan2(Math.sin(th - a), Math.cos(th - a)); const g = Math.exp(-(dd * dd) / .55) * e; w += 13 * g * Math.sin(dd * 3.5 - t * 8 + i * .25) * (1 - i * .035); r += 7 * g; }
+          d += (j ? 'L' : 'M') + (r * Math.cos(th)).toFixed(1) + ' ' + (r * q * Math.sin(th) + w).toFixed(1);
+        }
+        this.paths[h][i].setAttribute('d', d);
+        if (i % 3 === 1) this.paths[h][i].setAttribute('stroke-dashoffset', (-t * 140).toFixed(1));
+      }
+    }
+    this.sv[0].style.opacity = this.sv[1].style.opacity = String(Math.min(1, .72 + energy * .28));
+  }
+""".replace('TEND', '%.2f' % (T2 + .15))
+
 hj = burst_js
 for a, b in [("const T = 0.36;", "const T = %.2f;" % T2),
              ("d: (1.0 + (n++) * 0.09)", "d: (%.2f + (n++) * 0.09)" % (E2 + .98)),
@@ -684,6 +720,7 @@ for a, b in [("const T = 0.36;", "const T = %.2f;" % T2),
               "rings: [{ d: '%.2fs', c: '#C8FF3D' }, { d: '%.2fs', c: 'rgba(244,244,240,.7)' }, { d: '%.2fs', c: 'rgba(200,255,61,.5)' }]," % (E2 + .36, E2 + .46, E2 + .6)),
              ("    this.embers = EM;\n", "    this.embers = EM;\n" + CLUTTER_JS),
              ("  renderVals() {", WARP_JS + "  renderVals() {"),
+             ("replay: () => this.setState({ ph: st.ph === 'p1' ? 'p2' : 'p1' })", "replay: () => { this.t0 = performance.now(); this.setState({ ph: st.ph === 'p1' ? 'p2' : 'p1' }); }"),
              ("      ph: st.ph, sparks: this.sparks,", "      ph: st.ph, sparks: this.sparks, clutter: this.clutter, stars: this.stars,")]:
     assert a in hj, a[:40]; hj = hj.replace(a, b)
 open(OUT + 'HeroHole.dc.html', 'w').write(page('Webbo hero · Black hole', hole_css, hb, hj))
