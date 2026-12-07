@@ -42,6 +42,14 @@ This site is plain HTML/JS, not React, so effects are rebuilt in the DC / dc-lit
 `MainCalm.dc.html` / `PhoneCalm.dc.html` (made by `bgmock.py`): React Bits Grainient + Dark Veil, ported to plain WebGL2, fixed behind the whole page, no page-wide bands or lines.
 The background picks a level per device and never touches the page's own animations: high (desktop, both layers, 60fps), mid (phones, both layers, 0.7 resolution, 30fps), low (weak devices: only Grainient, 0.5 resolution, 24fps), still (reduce motion or data saver: one frame). It steps itself down every 2.5 s if frames are being missed, pauses while the tab is hidden, and falls back to a CSS gradient without WebGL2.
 
+## Homepage pipeline (since 7 Dec 2026)
+
+`_source/orig/` holds the homepage before the new hero and background. Rebuild in this order:
+1. `python3 bgmock.py` reads `orig/Main.dc.html` and `orig/HomePhone.dc.html` and writes `MainCalm.dc.html` / `PhoneCalm.dc.html` (calm background, no page-wide bands).
+2. `python3 hero_live.py` takes those and writes the real `Main.dc.html` / `HomePhone.dc.html` with the black hole hero (classes prefixed `hh-`).
+3. Then `build.py`, `legal.py`, copy, commit, push as usual.
+To change a normal section, edit the files in `orig/` and rerun 1–2. The intro plays only on a visitor's first visit (`localStorage` key `webbo-intro-seen`); a click, scroll, swipe or key skips it; reduce motion skips it.
+
 ## Rules the owner set
 
 - Brand: dark `#09090B`, lime `#C8FF3D`, Space Grotesk + Inter (+ Hind Siliguri for Bangla). EN / বাংলা everywhere.
