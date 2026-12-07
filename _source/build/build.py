@@ -2,7 +2,7 @@ import re, os
 PH='(max-width: 767px)'; DK='(min-width: 768px)'
 SRC='/home/claude/webbo-canvas/project/'
 OUT='/home/claude/webbo-site/'
-BLOB={'cdec1e2e63cdb892a36d6d44623510f9':'anon-full.jpg','86eb0040a5660c9521ea2d6dcc344da2':'anon-mfull.jpg','f19dd3d010331b01636842fcd573bddb':'tno-full.jpg','639e1a8e058a5da586dd1354ffbc91fe':'tno-mfull.jpg','05ae1f1ea83498f8cf99d9f03b08c58d':'demo-shop-desk.jpg','3ebf2eb1741220d1c4c6e2ed9ae12929':'demo-shop-mob.jpg','c96da20a7351ce7971a387be4d758819':'demo-cafe-desk.jpg','bf254643b719b10f312aafe4fe921ac5':'demo-cafe-mob.jpg','fa3925a2595738e27ac536018d6dd8bc':'osthir-desk.jpg','d0a107f4ffcc403f0dbcdec7f69d4947':'osthir-mob.jpg','f2324d4f890b744d8c10facab54aa06b':'kaash-desk.jpg','3f376d709391fa95a6cd4b04b15f91b5':'kaash-mob.jpg','1f4bf8d4d5b5906ff1874154d27d4513':'tno-tix-full.jpg','1d42e4f18814eea136f5252c93d65936':'tno-tix-mfull.jpg'}
+BLOB={'cdec1e2e63cdb892a36d6d44623510f9':'anon-full.jpg','86eb0040a5660c9521ea2d6dcc344da2':'anon-mfull.jpg','f19dd3d010331b01636842fcd573bddb':'tno-full.jpg','639e1a8e058a5da586dd1354ffbc91fe':'tno-mfull.jpg','05ae1f1ea83498f8cf99d9f03b08c58d':'demo-shop-desk.jpg','3ebf2eb1741220d1c4c6e2ed9ae12929':'demo-shop-mob.jpg','c96da20a7351ce7971a387be4d758819':'demo-cafe-desk.jpg','bf254643b719b10f312aafe4fe921ac5':'demo-cafe-mob.jpg','fa3925a2595738e27ac536018d6dd8bc':'osthir-desk.jpg','d0a107f4ffcc403f0dbcdec7f69d4947':'osthir-mob.jpg','f2324d4f890b744d8c10facab54aa06b':'kaash-desk.jpg','3f376d709391fa95a6cd4b04b15f91b5':'kaash-mob.jpg','1f4bf8d4d5b5906ff1874154d27d4513':'tno-tix-full.jpg','1d42e4f18814eea136f5252c93d65936':'tno-tix-mfull.jpg','85c3e979412b89184e4ba9a3b971f28d':'nasta-desk.jpg','5f5747450c71a234f23e564e700709cc':'nasta-mob.jpg'}
 def load(name, prefix):
     s=open(SRC+name).read()
     for k,v in BLOB.items(): s=s.replace('/_blob/'+k, prefix+'assets/img/'+v)
@@ -46,15 +46,16 @@ def page(path, title, desc, variants, prefix):
     open(OUT+path,'w').write(html)
     print(path, len(html))
 
-page('index.html','Webbo · Websites for Dhaka businesses','Webbo builds websites for shops, restaurants, events and creators in Dhaka. Free first mockup, 10–15 days on average, Bangla and English.',
+page('index.html','Webbo · Websites for Dhaka businesses','Webbo builds websites for shops, cafés, restaurants, events and creators in Dhaka. Free first mockup, 10–15 days on average, Bangla and English.',
      [('HomePhone.dc.html',PH,'HomeComp',False),('Main.dc.html',None,'HomeComp',True)],'')
 # the two demo sites are plain hand-built pages (React Bits style), kept in _source/demos
 import shutil
 DEMOS='/home/claude/demos/'
-for d in ['osthir','kaash']:
-    os.makedirs(OUT+d, exist_ok=True); shutil.copy(DEMOS+d+'/index.html', OUT+d+'/index.html'); print(d+'/index.html', os.path.getsize(OUT+d+'/index.html'))
-for f in ['osthir-desk.jpg','osthir-mob.jpg','kaash-desk.jpg','kaash-mob.jpg','tno-tix-full.jpg','tno-tix-mfull.jpg']:
+for d in ['osthir','nasta']:
+    shutil.rmtree(OUT+d, ignore_errors=True); shutil.copytree(DEMOS+d, OUT+d); print(d+'/index.html', os.path.getsize(OUT+d+'/index.html'))
+for f in ['osthir-desk.jpg','osthir-mob.jpg','nasta-desk.jpg','nasta-mob.jpg','tno-tix-full.jpg','tno-tix-mfull.jpg']:
     shutil.copy(DEMOS+f, OUT+'assets/img/'+f)
-# the old cafe demo moved: keep the address working
-os.makedirs(OUT+'moyna', exist_ok=True)
-open(OUT+'moyna/index.html','w').write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved · Webbo</title><meta http-equiv="refresh" content="0; url=../kaash/"><link rel="canonical" href="https://webbostudioz.github.io/kaash/"></head><body style="background:#0C110F;color:#EFE6D3;font-family:sans-serif"><p>This demo moved to <a style="color:#E6B04A" href="../kaash/">Kaash</a>.</p></body></html>\n')
+# older demo addresses send people to the current cafe demo
+for old in ['moyna','kaash']:
+    shutil.rmtree(OUT+old, ignore_errors=True); os.makedirs(OUT+old)
+    open(OUT+old+'/index.html','w').write('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved · Webbo</title><meta http-equiv="refresh" content="0; url=../nasta/"><link rel="canonical" href="https://webbostudioz.github.io/nasta/"></head><body style="background:#C8577A;color:#fff;font-family:sans-serif"><p>This demo moved to <a style="color:#fff" href="../nasta/">Nasta Bowls</a>.</p></body></html>\n')

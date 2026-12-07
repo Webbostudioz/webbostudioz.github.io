@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nasta Bowls — Fruit Bowls (Webbo concept demo)</title>
+<meta name="description" content="A concept site by Webbo for Nasta Bowls, a made-up Dhaka fruit bowl café: a three-bowl product slider with ordering.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C8577A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/bowls.webp" as="image" type="image/webp">
+<style>
+@font-face{font-family:"League Gothic";src:url(assets/league-gothic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Manrope";src:url(assets/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Kaushan Script";src:url(assets/kaushan-script-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Taka";src:url(assets/taka.woff2) format("woff2");font-weight:400 800;unicode-range:U+09F3;font-display:swap}
+
+:root{
+  --c:#C8577A;--accent:#FFD3DF;--ink:#fff;--sheet:url(assets/bowls.webp);
+  --u:min(100vw / 1440, 100svh / 900);--f:var(--u);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--c);color:#fff;font-family:"Manrope","Taka",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0}
+
+.hero{position:relative;width:100vw;height:100svh;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bg{position:absolute;inset:0;background:var(--bc)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse calc(760 * var(--f)) calc(620 * var(--f)) at calc(50% - 40 * var(--f)) calc(50% - 10 * var(--f)),color-mix(in srgb,var(--bc),#fff 16%) 0%,color-mix(in srgb,var(--bc),#fff 7%) 38%,transparent 72%)}
+#bgB{opacity:0}
+
+.logo{position:absolute;z-index:5;left:calc(58 * var(--u));top:calc(26 * var(--u));width:calc(170 * var(--u));height:calc(82 * var(--u));display:block}
+.logo svg{width:100%;height:100%;overflow:visible;display:block}
+
+.links{position:absolute;z-index:5;left:calc(50% - 3 * var(--u));top:calc(63 * var(--u));transform:translate(-50%,-50%);display:flex;gap:calc(46 * var(--u));font-weight:500;font-size:max(12px,calc(17.5 * var(--u)));letter-spacing:-.01em;white-space:nowrap}
+.links a{display:block;padding:4px 0;min-width:24px;min-height:24px;text-align:center}
+
+.icons{position:absolute;z-index:5;right:calc(65 * var(--u));top:calc(43 * var(--u));display:flex;gap:calc(15 * var(--u))}
+.ic{position:relative;width:max(28px,calc(42 * var(--u)));height:max(28px,calc(42 * var(--u)));border-radius:50%;display:grid;place-items:center}
+.ic svg{width:44%;height:44%}
+.ic.user{background:color-mix(in srgb,var(--c),#3a0a1c 42%);color:#fff}
+.ic.cart{background:#fff;color:color-mix(in srgb,var(--c),#000 12%)}
+.ic .badge{position:absolute;right:-2%;top:-2%;min-width:max(15px,calc(15 * var(--u)));height:max(15px,calc(15 * var(--u)));padding:0 3px;border-radius:99px;background:#E8333F;color:#fff;font-weight:700;font-size:max(11px,calc(10 * var(--u)));display:grid;place-items:center;line-height:1}
+
+.stage{display:contents}
+.bloom{position:absolute;z-index:0;left:calc(50% - 43 * var(--f) - 420 * var(--f));top:calc(50% - 5 * var(--f) - 420 * var(--f));width:calc(840 * var(--f));height:calc(840 * var(--f));border-radius:50%;
+  background:radial-gradient(circle closest-side,color-mix(in srgb,var(--c),#fff 32%) 0%,color-mix(in srgb,var(--c),#fff 22%) 45%,transparent 70%);filter:blur(calc(30 * var(--f)));opacity:0;pointer-events:none}
+.frame{position:absolute;z-index:1;left:calc(50% - 720 * var(--f));top:calc(50% - 450 * var(--f));width:calc(1440 * var(--f));height:calc(900 * var(--f));pointer-events:none}
+.w{position:absolute;font-family:"League Gothic","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;color:#fff;line-height:.78;white-space:nowrap;letter-spacing:calc(-3 * var(--f))}
+.w i{display:inline-block;font-style:normal;transform-origin:0 50%;transform:scaleX(.835)}
+.w1{font-size:calc(276 * var(--f));left:calc(301 * var(--f));top:calc(150 * var(--f));z-index:1}
+.w2{font-size:calc(303 * var(--f));left:calc(733 * var(--f));top:calc(392 * var(--f));z-index:3}
+.prods{position:absolute;inset:0;z-index:2}
+.bowl{position:absolute;background-image:var(--sheet);background-repeat:no-repeat;background-size:389.33% auto;visibility:hidden;will-change:transform;filter:drop-shadow(0 calc(22 * var(--f)) calc(26 * var(--f)) rgba(40,10,30,.26))}
+.bowl.on{visibility:visible}
+.bowl.big{left:calc(318 * var(--f));top:calc(282 * var(--f));width:calc(455 * var(--f));height:calc(445 * var(--f));z-index:2;transform:rotate(-12deg)}
+.bowl.small{left:calc(641 * var(--f));top:calc(185 * var(--f));width:calc(358 * var(--f));height:calc(350 * var(--f));z-index:1;transform:rotate(-8deg)}
+.bowl.big.s0{background-position:6.30% 13.19%}.bowl.big.s1{background-position:49.62% 13.32%}.bowl.big.s2{background-position:93.09% 13.32%}
+.bowl.small.s0{background-position:6.68% 87.50%}.bowl.small.s1{background-position:49.46% 87.50%}.bowl.small.s2{background-position:93.01% 87.77%}
+
+.lower{display:contents}
+.para{position:absolute;z-index:5;left:calc(58 * var(--u));top:calc(156 * var(--u));width:calc(226 * var(--u));margin:0;font-weight:500;font-size:max(11px,calc(14 * var(--u)));line-height:1.33;color:var(--accent)}
+.info{position:absolute;z-index:5;left:calc(100vw - 320 * var(--u));bottom:calc(68 * var(--u));width:calc(290 * var(--u))}
+.back{display:inline-flex;align-items:center;justify-content:center;min-height:24px;min-width:32px;font-weight:500;font-size:max(11px,calc(11 * var(--u)));opacity:.92;margin-top:-6px;margin-bottom:calc(12 * var(--u) - 6px)}
+.name{margin:0;font-weight:500;font-size:max(20px,calc(38 * var(--u)));line-height:1.13;letter-spacing:-.02em}
+.name span{display:block}
+.spec{margin:calc(12 * var(--u)) 0 0;font-weight:500;font-size:max(11px,calc(15.3 * var(--u)));white-space:nowrap}
+.pills{display:flex;gap:calc(11 * var(--u));margin-top:calc(14 * var(--u))}
+.pill{display:inline-flex;align-items:center;min-height:24px;padding:calc(6 * var(--u)) calc(16 * var(--u));border:1px solid rgba(255,255,255,.75);border-radius:99px;font-weight:500;font-size:max(11px,calc(14 * var(--u)))}
+.buy{position:absolute;z-index:5;left:calc(64 * var(--u));bottom:calc(73 * var(--u));display:flex;align-items:center}
+.price{font-weight:600;font-size:max(22px,calc(45 * var(--u)));letter-spacing:-.02em;width:calc(188 * var(--u));white-space:nowrap}
+.step{display:flex;align-items:center;gap:calc(27 * var(--u))}
+.sb{width:max(24px,calc(27 * var(--u)));height:max(24px,calc(27 * var(--u)));border:1.5px solid rgba(255,255,255,.8);border-radius:calc(6 * var(--u));display:grid;place-items:center}
+.sb svg{width:58%;height:58%}
+.qty{font-weight:500;font-size:max(14px,calc(24 * var(--u)));min-width:1ch;text-align:center}
+.cta{margin-left:calc(51 * var(--u));background:#fff;border-radius:99px;height:max(36px,calc(47 * var(--u)));padding:0 calc(41 * var(--u));font-weight:600;font-size:max(13px,calc(17 * var(--u)));color:color-mix(in srgb,var(--c),#000 14%);transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.cta:hover{transform:scale(1.04)}
+.webbo{position:absolute;z-index:5;left:50%;bottom:calc(20 * var(--u));transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:28px;padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.16);font-weight:600;font-size:max(11px,calc(11.5 * var(--u)));white-space:nowrap}
+.webbo i{width:7px;height:7px;border-radius:50%;background:#C8FF3D}
+.toast{position:fixed;z-index:20;left:50%;top:20px;max-width:calc(100vw - 32px);visibility:hidden;transform:translate(-50%,calc(-100% - 40px));padding:12px 16px;border-radius:14px;background:#fff;color:color-mix(in srgb,var(--c),#000 30%);font-weight:600;font-size:14px;box-shadow:0 14px 40px rgba(40,10,30,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+
+/* entrance guard */
+html.pre .logo,html.pre .links a,html.pre .ic,html.pre .para,html.pre .w,html.pre .bowl,html.pre .info>*,html.pre .buy>*,html.pre .webbo{opacity:0}
+
+/* phones, portrait tablets and short landscape: stacked */
+@media (max-width: 820px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 500px){
+  :root{--m:min(100vw / 430, 100svh / 760);--u:var(--m);--f:min(100vw * .92 / 885, 100svh * .5 / 540)}
+  body{overflow-x:hidden;overflow-y:auto}
+  .hero{display:flex;flex-direction:column;height:auto;min-height:100svh;padding:0 calc(22 * var(--m)) calc(28 * var(--m));overflow:hidden}
+  .logo{left:calc(18 * var(--m));top:calc(12 * var(--m));width:calc(118 * var(--m));height:calc(58 * var(--m))}
+  .icons{right:calc(18 * var(--m));top:calc(22 * var(--m));gap:calc(10 * var(--m))}
+  .ic{width:max(32px,calc(38 * var(--m)));height:max(32px,calc(38 * var(--m)))}
+  .links{position:relative;left:auto;top:auto;transform:none;align-self:center;margin-top:calc(80 * var(--m));gap:calc(20 * var(--m));font-size:max(12px,calc(14 * var(--m)))}
+  .stage{display:block;position:relative;height:calc(595 * var(--f));margin:calc(8 * var(--m)) calc(-22 * var(--m)) 0}
+  .stage .frame{left:calc(50% - 745 * var(--f));top:calc(-150 * var(--f))}
+  .stage .bloom{left:calc(50% - 68 * var(--f) - 420 * var(--f));top:calc(295 * var(--f) - 420 * var(--f))}
+  .lower{display:flex;flex-direction:column}
+  .info{position:relative;left:auto;bottom:auto;width:auto;order:1}
+  .name{font-size:max(22px,calc(32 * var(--m)))}
+  .name span{display:inline}
+  .spec{white-space:normal}
+  .buy{position:relative;left:auto;bottom:auto;order:2;flex-wrap:wrap;row-gap:12px;margin-top:calc(20 * var(--m))}
+  .price{width:auto;margin-right:calc(26 * var(--m));font-size:max(22px,calc(34 * var(--m)))}
+  .cta{margin-left:auto}
+  .para{position:relative;left:auto;top:auto;width:auto;order:3;margin-top:calc(16 * var(--m));font-size:max(12px,calc(13.5 * var(--m)));max-width:34em}
+  .webbo{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin-top:calc(22 * var(--m))}
+}
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--m:min(100vw / 900, 100svh / 400);--f:min(100vw * .62 / 885, 100svh * .78 / 540)}
+  .links{margin-top:calc(22 * var(--m))}
+  .stage{height:calc(590 * var(--f))}
+  .lower{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end}
+  .info{grid-column:1;grid-row:1}
+  .buy{grid-column:2;grid-row:1;margin-top:0}
+  .para{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion: reduce){
+  html.pre .logo,html.pre .links a,html.pre .ic,html.pre .para,html.pre .w,html.pre .bowl,html.pre .info>*,html.pre .buy>*,html.pre .webbo{opacity:1}
+  .cta{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="hero" id="hero">
+  <div class="bg" id="bgA" style="--bc:#C8577A"></div>
+  <div class="bg" id="bgB" style="--bc:#C8577A"></div>
+
+  <a class="logo" href="#" aria-label="Nasta Bowls home">
+    <svg viewBox="0 0 170 82" aria-hidden="true">
+      <g stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none">
+        <path d="M18 22 L11 15"/><path d="M33 13 L31 4"/><path d="M52 12 L56 3"/><path d="M70 17 L78 10"/>
+        <path d="M108 72 L101 79"/><path d="M128 70 L131 79"/><path d="M147 64 L155 70"/>
+      </g>
+      <text x="14" y="58" transform="rotate(-5 80 50)" font-family="Kaushan Script, cursive" font-size="46" fill="#fff">Nasta</text>
+    </svg>
+  </a>
+
+  <nav class="links" aria-label="Main"><a href="#">Home</a><a href="#">Bowls</a><a href="#">Story</a><a href="#">Visit</a><a href="#">Build</a></nav>
+
+  <div class="icons">
+    <button class="ic user" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></button>
+    <button class="ic cart" aria-label="Basket, 2 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9h17l-1.6 10.2a1.5 1.5 0 0 1-1.5 1.3H6.6a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/></svg><span class="badge">2</span></button>
+  </div>
+
+  <div class="stage">
+    <div class="bloom" id="bloom" aria-hidden="true"></div>
+    <div class="frame" id="frame">
+      <div class="w w1" id="w1" aria-hidden="true"><i>Fruit</i></div>
+      <div class="prods" id="prods">
+        <div class="bowl small s0 on" role="img" aria-label="Raspberry acai bowl"></div>
+        <div class="bowl big s0 on" role="img" aria-label="Raspberry acai bowl"></div>
+        <div class="bowl small s1" role="img" aria-label="Peach mango bowl"></div>
+        <div class="bowl big s1" role="img" aria-label="Peach mango bowl"></div>
+        <div class="bowl small s2" role="img" aria-label="Ube taro bowl"></div>
+        <div class="bowl big s2" role="img" aria-label="Ube taro bowl"></div>
+      </div>
+      <div class="w w2" id="w2" aria-hidden="true"><i>Bowl</i></div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <p class="para">Fresh fruit bowls made every morning in Dhanmondi, with real fruit, crunchy granola and nothing fake. Good energy, one spoon at a time.</p>
+    <div class="info">
+      <a class="back" href="#">Back</a>
+      <h1 class="name"><span>Fruit Bowl /</span> <span id="pName">Ruby</span></h1>
+      <p class="spec" id="pSpec">Raspberry + Acai + Banana + Granola</p>
+      <div class="pills"><span class="pill">Vegan</span><span class="pill">Fresh fruit</span></div>
+    </div>
+    <div class="buy">
+      <span class="price" id="price">৳450</span>
+      <div class="step">
+        <button class="sb" id="minus" aria-label="Fewer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h8"/></svg></button>
+        <span class="qty" id="qty" aria-live="polite">2</span>
+        <button class="sb" id="plus" aria-label="More"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h8M8 4v8"/></svg></button>
+      </div>
+      <button class="cta" id="buy">Buy Now</button>
+    </div>
+  </div>
+
+  <a class="webbo" href="https://webbostudioz.github.io/">Concept demo by Webbo <i></i></a>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const root = document.documentElement, hero = $('#hero'), frame = $('#frame'), bgA = $('#bgA'), bgB = $('#bgB');
+  const SLIDES = [
+    { c: '#C8577A', accent: '#FFD3DF', name: 'Ruby', spec: 'Raspberry + Acai + Banana + Granola', price: 450 },
+    { c: '#E8A07A', accent: '#FFF4EA', name: 'Peach', spec: 'Peach + Mango + Passion fruit + Coconut', price: 420 },
+    { c: '#9C84C8', accent: '#F3ECFF', name: 'Ube', spec: 'Ube + Blackberry + Banana + Granola', price: 480 },
+  ];
+  const bowls = $$('.bowl'), pair = (i) => [bowls[i * 2], bowls[i * 2 + 1]];
+  const REST = { small: -8, big: -12 };
+  let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  const stackedMQ = matchMedia('(max-width: 820px), (orientation: portrait) and (max-aspect-ratio: 100/115), (orientation: landscape) and (max-height: 500px)');
+  const fpx = () => frame.getBoundingClientRect().width / 1440;
+  const kind = (el) => el.classList.contains('big') ? 'big' : 'small';
+
+  // ---------- motion engine: sampled curves, linear between samples
+  const decay = (k, T) => (t) => (Math.exp(-k * t) - Math.exp(-k * T)) / (1 - Math.exp(-k * T));
+  const sample = (ms, fn) => { const n = Math.max(2, Math.round(ms / 20)), out = [];
+    for (let i = 0; i <= n; i++) { const o = i / n; out.push(Object.assign(fn(o * ms / 1000, o), { offset: o })); } return out; };
+  const tf = (x, y, r) => `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${r.toFixed(3)}deg)`;
+  const fade = (el, delay, duration, y) => el.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], { delay, duration, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'both' });
+
+  const setTheme = (i) => { root.style.setProperty('--c', SLIDES[i].c); root.style.setProperty('--accent', SLIDES[i].accent); document.querySelector('meta[name="theme-color"]').content = SLIDES[i].c; };
+  const setInfo = (i, anim) => { const s = SLIDES[i]; $('#pName').textContent = s.name; $('#pSpec').textContent = s.spec; $('#price').textContent = '৳' + s.price;
+    if (anim) [$('#pName'), $('#pSpec'), $('#price')].forEach((el, k) => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: k * 40, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' })); };
+
+  // ---------- load
+  let cur = 0, busy = null, auto = 0;
+  const intro = () => {
+    const f = fpx(), vw = innerWidth, vh = innerHeight;
+    const w1 = $('#w1 i'), w2 = $('#w2 i'); const r1 = w1.getBoundingClientRect(), r2 = w2.getBoundingClientRect();
+    const all = [];
+    all.push($('#bloom').animate([{ opacity: 1, transform: 'scale(1.06)' }, { opacity: 0, transform: 'scale(.86)' }], { duration: 260, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'both' }));
+    all.push($('.logo').animate([{ opacity: 0 }, { opacity: 1 }], { delay: 167, duration: 300, easing: 'ease-out', fill: 'both' }));
+    $$('.links a').forEach((a, i) => all.push(fade(a, 233 + 67 * i, 350, 6)));
+    const slide = decay(5.5, 1.0);
+    const x1 = -(r1.right) - 4, x2 = vw - r2.left + 4;
+    all.push($('#w1').animate(sample(1000, (t) => ({ transform: `translateX(${(x1 * slide(t)).toFixed(2)}px)` })), { delay: 233, duration: 1000, easing: 'linear', fill: 'both' }));
+    all.push($('#w2').animate(sample(1000, (t) => ({ transform: `translateX(${(x2 * slide(t)).toFixed(2)}px)` })), { delay: 300, duration: 1000, easing: 'linear', fill: 'both' }));
+    const [sm, bg] = pair(0), slow = decay(4.6, 0.9);
+    [[sm, 400, 160, 53, -8, 6], [bg, 430, 60, -25, -12, -8]].forEach(([el, delay, L, x0, rest, tilt]) => {
+      const r = el.getBoundingClientRect(), y0 = vh - r.top + 10, Lp = L * f;
+      all.push(el.animate(sample(900, (t, o) => { const s = o === 1 ? 0 : slow(t); const y = o === 1 ? 0 : (y0 - Lp) * Math.exp(-14 * t) + Lp * s; return { opacity: 1, transform: tf(x0 * f * s, y, rest + tilt * s) }; }), { delay, duration: 900, easing: 'linear', fill: 'both' }));
+    });
+    all.push(fade($('.para'), 567, 420, 8));
+    $$('.ic').forEach((b, i) => all.push(fade(b, 700 + 67 * i, 320, 6)));
+    all.push(fade($('.back'), 733, 420, 14), fade($('.name'), 733, 420, 14), fade($('.spec'), 867, 420, 14), fade($('.price'), 933, 420, 14), fade($('.pills'), 967, 420, 14), fade($('.step'), 1033, 420, 14), fade($('.cta'), 1100, 420, 14), fade($('.webbo'), 1200, 420, 8));
+    root.classList.remove('pre');
+    // when everything has landed, hand back to the plain CSS resting state (identical to the last frames)
+    Promise.all(all.map((a) => a.finished.catch(() => {}))).then(() => { all.forEach((a) => a.cancel()); if (!busy) schedule(); });
+  };
+
+  // ---------- slide change
+  const go = (dir) => {
+    if (busy) busy.finishNow();
+    clearTimeout(auto);
+    const from = cur, to = (cur + dir + 3) % 3, vh = innerHeight, f = fpx();
+    const [os, ob] = pair(from), [ns, nb] = pair(to), anims = [];
+    // old pair leaves (through the top for next, the bottom for previous)
+    [[os, 0, -50, -8], [ob, 15, 15, 10]].forEach(([el, delay, side, tilt]) => {
+      const r = el.getBoundingClientRect(), rest = REST[kind(el)], out = dir > 0 ? -(r.bottom + 40) : vh - r.top + 40;
+      anims.push(el.animate(sample(280, (t, p) => { const q = Math.pow(p, 1.5); return { transform: tf(side * q, out * q, rest + tilt * p) }; }), { delay, duration: 280, easing: 'linear', fill: 'both' }));
+    });
+    // new pair arrives (from below for next, from above for previous)
+    const e = decay(7.5, 0.75);
+    ns.classList.add('on'); nb.classList.add('on');
+    [[ns, 120, 53, 6], [nb, 150, -25, -8]].forEach(([el, delay, x0, tilt]) => {
+      const r = el.getBoundingClientRect(), rest = REST[kind(el)], start = dir > 0 ? vh - r.top + 10 : -(r.bottom + 10);
+      anims.push(el.animate(sample(750, (t, o) => { const k = o === 1 ? 0 : e(t); return { transform: tf(x0 * f * k, start * k, rest + tilt * k) }; }), { delay, duration: 750, easing: 'linear', fill: 'both' }));
+    });
+    // background crossfade as the new bowls land
+    bgB.style.setProperty('--bc', SLIDES[to].c);
+    const bgAnim = bgB.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 470, duration: 230, easing: 'ease-in-out', fill: 'both' }); anims.push(bgAnim);
+    let themed = false; const theme = () => { if (themed) return; themed = true; setTheme(to); setInfo(to, true); };
+    const tt = setTimeout(theme, 470);
+    let done = false;
+    const cleanup = () => { if (done) return; done = true; clearTimeout(tt); theme();
+      bgA.style.setProperty('--bc', SLIDES[to].c); bgAnim.cancel();
+      os.classList.remove('on'); ob.classList.remove('on'); anims.forEach((a) => a.cancel());
+      cur = to; busy = null; schedule(); };
+    busy = { finishNow: () => { anims.forEach((a) => { try { a.finish(); } catch (x) {} }); cleanup(); } };
+    Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(cleanup);
+  };
+
+  // ---------- autoplay
+  const schedule = () => { clearTimeout(auto); if (reduce || document.hidden) return; auto = setTimeout(() => go(1), 1030 + 2000); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(auto); else if (!busy) schedule(); });
+
+  // ---------- drag / swipe
+  let down = null;
+  hero.addEventListener('pointerdown', (ev) => { if (ev.target.closest('a,button')) return; down = { x: ev.clientX, y: ev.clientY }; clearTimeout(auto); });
+  addEventListener('pointerup', (ev) => { if (!down) return; const dx = ev.clientX - down.x, dy = ev.clientY - down.y; down = null;
+    if (Math.hypot(dx, dy) > 40) { const next = Math.abs(dx) > Math.abs(dy) ? dx < 0 : dy < 0; go(next ? 1 : -1); } else if (!busy) schedule(); });
+  addEventListener('pointercancel', () => { down = null; if (!busy) schedule(); });
+
+  // ---------- wheel: one slide per gesture (desktop only)
+  let lastWheel = 0, lastStep = 0;
+  hero.addEventListener('wheel', (ev) => {
+    if (stackedMQ.matches) return;
+    ev.preventDefault();
+    const d = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY, now = performance.now();
+    if (Math.abs(d) < 6) { lastWheel = now; return; }
+    const quiet = now - lastWheel > 380, longScroll = now - lastStep > 520; lastWheel = now;
+    if (quiet || longScroll) { lastStep = now; go(d > 0 ? 1 : -1); }
+  }, { passive: false });
+
+  // ---------- stepper + buy
+  let qty = 2; const q = $('#qty');
+  $('#minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); q.textContent = qty; });
+  $('#plus').addEventListener('click', () => { qty = Math.min(9, qty + 1); q.textContent = qty; });
+  const toast = $('#toast');
+  $('#buy').addEventListener('click', () => { toast.textContent = `Demo only: ${qty} × ${SLIDES[cur].name} bowl. A real site would open checkout with bKash, Nagad or card here.`; toast.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => toast.classList.remove('on'), 3200); });
+  $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+
+  // ---------- start
+  setTheme(0); setInfo(0, false);
+  if (reduce) { root.classList.remove('pre'); return; }
+  setTimeout(() => root.classList.remove('pre'), 5000);
+  let started = false; const start = () => { if (started) return; started = true; intro(); };
+  const img = new Image(); img.src = 'assets/bowls.webp';
+  Promise.all([document.fonts ? document.fonts.load('400 100px "League Gothic"').then(() => document.fonts.ready) : Promise.resolve(), img.decode ? img.decode().catch(() => {}) : Promise.resolve()]).then(start);
+  setTimeout(start, 2500);
+})();
+</script>
+</body>
+</html>

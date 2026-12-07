@@ -263,13 +263,13 @@ JS = r'''
     const D = this.hhD, X = this.hhText(L), T = __T__;
     let n = 0; const w = (t, c) => ({ t, c: c || 'inherit', d: (T + .62 + (n++) * 0.09).toFixed(2) + 's' });
     const pi = this.state.pi || 0, bn = L(0, 1) === 1;
-    const WORDS = bn ? ['দোকান', 'রেস্টুরেন্ট', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a restaurant', 'an event', 'a channel'];
+    const WORDS = bn ? ['দোকান', 'ক্যাফে', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a café', 'an event', 'a channel'];
     const d0 = w('').d, d1 = w('').d, d2 = w('').d;
     // Bangla letters join into one shape, so Bangla rolls in as a whole word; English rolls letter by letter
     const word = bn ? [{ t: WORDS[pi % 4], d: '0s' }] : Array.from(WORDS[pi % 4]).map((t, i) => ({ t, d: (i * 0.022).toFixed(3) + 's' }));
     const p2 = L("We'll show you its website.", 'আমরা দেখাব তার ওয়েবসাইট।').split(' ');
     const l2 = p2.map((t, i) => w(t, i === p2.length - 1 ? '#C8FF3D' : ''));
-    const CL = [[L('Online shop', 'অনলাইন শপ'), L('bKash checkout', 'বিকাশ চেকআউট')], [L('Restaurant', 'রেস্টুরেন্ট'), L('Bookings + orders', 'বুকিং + অর্ডার')], [L('Creator', 'ক্রিয়েটর'), L('Reels + stats', 'রিলস + স্ট্যাটস')], [L('Event', 'ইভেন্ট'), L('Tickets + QR', 'টিকিট + QR')]];
+    const CL = [[L('Online shop', 'অনলাইন শপ'), L('bKash checkout', 'বিকাশ চেকআউট')], [L('Café', 'ক্যাফে'), L('Order + pay', 'অর্ডার + পেমেন্ট')], [L('Creator', 'ক্রিয়েটর'), L('Reels + stats', 'রিলস + স্ট্যাটস')], [L('Event', 'ইভেন্ট'), L('Tickets + QR', 'টিকিট + QR')]];
     const chipT = [L('New order · ৳1,450', 'নতুন অর্ডার · ৳১,৪৫০'), L('Table booked', 'টেবিল বুকড'), L('1.7M views', '১৭ লাখ ভিউ'), L('QR check-in', 'QR চেক-ইন')];
     return {
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
