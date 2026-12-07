@@ -24,6 +24,10 @@
   {
    "id": "demos",
    "name": "Demo sites"
+  },
+  {
+   "id": "logos",
+   "name": "Logo ideas"
   }
  ],
  "boards": {
@@ -263,6 +267,62 @@
    "title": "Phone homepage with the calm mix",
    "is_interactive": true,
    "page": "bgs"
+  },
+  "LogoL0.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 1 · Refined dot",
+   "page": "logos"
+  },
+  "LogoL1.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 2 · Cursor",
+   "page": "logos"
+  },
+  "LogoL2.dc.html": {
+   "x": 0,
+   "y": 1060,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 3 · Orbit (my pick)",
+   "page": "logos"
+  },
+  "LogoL3.dc.html": {
+   "x": 1520,
+   "y": 1060,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 4 · Growth w",
+   "page": "logos"
+  },
+  "LogoL4.dc.html": {
+   "x": 0,
+   "y": 2120,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 5 · Window",
+   "page": "logos"
+  },
+  "LogoL5.dc.html": {
+   "x": 1520,
+   "y": 2120,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 6 · Layers",
+   "page": "logos"
+  },
+  "LogoL6.dc.html": {
+   "x": 0,
+   "y": 3180,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo 7 · Seal",
+   "page": "logos"
   }
  },
  "order": [

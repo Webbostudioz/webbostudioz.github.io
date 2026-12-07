@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSTHIR · Streetwear shop (Webbo concept demo)</title>
+<meta name="description" content="A concept shop site by Webbo: product drop, quick view, fit finder and checkout with bKash, Nagad, card or cash on delivery.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0B;--ink:#F3EEE6;--mute:#9C978F;--line:rgba(243,238,230,.10);--card:#151413;--or:#FF5B1F;--or2:#FF8A4C;--cream:#EDE6DA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:"Space Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.9}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ticker */
+.ticker{height:34px;overflow:hidden;background:var(--or);color:#140A05;display:flex;align-items:center;font-size:11.5px;font-weight:700}
+.ticker .trk{display:flex;flex-shrink:0;width:max-content;white-space:nowrap;animation:tick 32s linear infinite}
+.ticker span{flex-shrink:0;padding:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:40;background:rgba(11,11,11,.72);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+nav.top .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.04em}
+.logo i{font-style:normal;color:var(--or)}
+.pill{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.pill a{position:relative;z-index:1;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);transition:color .3s}
+.pill a:hover,.pill a.on{color:#120905}
+.pill .blob{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:999px;background:var(--ink);opacity:0;transition:left .45s cubic-bezier(.34,1.4,.64,1),width .45s cubic-bezier(.34,1.4,.64,1),opacity .25s}
+.navr{display:flex;align-items:center;gap:10px}
+.bagbtn{display:flex;align-items:center;gap:9px;height:42px;padding:0 8px 0 16px;border-radius:999px;border:0;background:var(--ink);color:#120905;font-weight:600;font-size:14px}
+.bagbtn b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--or);color:#140A05;font-size:12.5px;transition:transform .4s cubic-bezier(.34,1.8,.64,1)}
+.bagbtn b.bump{transform:scale(1.35)}
+.menubtn{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero .glow{position:absolute;z-index:-1;inset:0;background:radial-gradient(60% 70% at 78% 40%,rgba(255,91,31,.38),rgba(255,91,31,0) 70%),radial-gradient(40% 50% at 10% 90%,rgba(255,138,76,.12),rgba(255,138,76,0) 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;min-height:min(820px,calc(100vh - 102px));padding-top:40px;padding-bottom:56px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:11.5px}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1.hh{margin:22px 0 0;font-size:clamp(64px,10.4vw,152px)}
+h1.hh .ln{display:block;overflow:hidden;padding-bottom:.04em}
+h1.hh .ln span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.16,1,.3,1) forwards}
+h1.hh .ln:nth-child(2) span{animation-delay:.08s}h1.hh .ln:nth-child(3) span{animation-delay:.16s}
+h1.hh .o{color:var(--or)}
+h1.hh .st{color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes up{to{transform:none}}
+.lede{max-width:470px;margin:22px 0 0;color:#C9C3BA;font-size:17px;line-height:1.6;opacity:0;animation:fade .9s .45s ease forwards}
+@keyframes fade{to{opacity:1}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;opacity:0;animation:fade .9s .6s ease forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;border:0;font-weight:600;font-size:15.5px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .3s}
+.btn.or{background:var(--or);color:#160A04;box-shadow:0 14px 40px rgba(255,91,31,.28)}
+.btn.gh{background:transparent;border:1px solid rgba(243,238,230,.22)}
+.btn.gh:hover{background:rgba(255,255,255,.06)}
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;opacity:0;animation:fade .9s .75s ease forwards}
+.pays span{font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#C9C3BA}
+
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;perspective:1000px}
+.ring{position:absolute;inset:0;animation:spin 26s linear infinite}
+.ring text{font-family:"Space Mono",monospace;font-size:13.4px;letter-spacing:4.2px;fill:rgba(243,238,230,.55);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tcard{position:relative;width:72%;aspect-ratio:4/5;border-radius:30px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform;
+  background:linear-gradient(160deg,#2A1A12,#120C09 70%);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.tcard .gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .3s}
+.tcard:hover .gl{opacity:1}
+.tcard .art{position:absolute;inset:8% 6% 14%;transform:translateZ(40px)}
+.tcard .art svg{width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+.tcard .nm{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:baseline;transform:translateZ(30px)}
+.tcard .nm b{font-family:Anton,sans-serif;font-weight:400;font-size:26px;letter-spacing:.02em}
+.tcard .nm span{font-weight:700}
+.float{position:absolute;padding:12px 14px;border-radius:18px;background:rgba(20,19,18,.78);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.45);font-size:12.5px;animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.float.left{left:-2%;top:22%}.float.right{right:-1%;bottom:20%;animation-delay:-2.5s}
+.counter{display:inline-flex;font:700 24px/1 "Space Mono",monospace;height:24px;overflow:hidden;color:var(--or)}
+.counter .dg{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.counter .dg span{height:24px;display:block}
+.bar{margin-top:9px;height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;width:150px}
+.bar i{display:block;height:100%;width:19%;background:linear-gradient(90deg,var(--or),var(--or2));border-radius:9px}
+.sw{display:flex;gap:7px;margin-top:9px}
+.sw button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;outline:1px solid rgba(255,255,255,.2);padding:0;transition:transform .2s}
+.sw button.on{border-color:var(--bg);outline:2px solid var(--or);transform:scale(1.1)}
+
+/* velocity band */
+.band{overflow:hidden;padding:26px 0;border-bottom:1px solid var(--line)}
+.band .row{display:flex;width:max-content;white-space:nowrap;will-change:transform;font-size:clamp(44px,6vw,86px)}
+.band .row span{flex-shrink:0;padding-right:34px}
+.band .row .s{color:var(--or);font-size:.5em;vertical-align:.32em}
+.band .row.o{color:transparent;-webkit-text-stroke:1.4px rgba(243,238,230,.45)}
+.band .row.o .s{-webkit-text-stroke:0;color:rgba(255,91,31,.7)}
+
+/* sections */
+section.sec{padding:110px 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{margin:10px 0 0;font-size:clamp(52px,7vw,104px)}
+.sh .mono{font-size:12px;color:var(--or)}
+.sh p{margin:0;max-width:380px;color:var(--mute);line-height:1.6}
+
+.filters{position:relative;display:inline-flex;gap:2px;padding:5px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.filters button{position:relative;z-index:1;border:0;background:transparent;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:color .3s}
+.filters button.on{color:#120905}
+.filters .th{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:var(--ink);transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{position:relative;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;isolation:isolate}
+.pc:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.pc:hover:before{opacity:1}
+.pc .im{position:relative;aspect-ratio:1/1.02;display:grid;place-items:center;overflow:hidden}
+.pc .im svg{width:78%;height:78%;transition:transform .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 22px 26px rgba(0,0,0,.35))}
+.pc:hover .im svg{transform:scale(1.06) rotate(-2deg)}
+.pc .tag{position:absolute;left:14px;top:14px;z-index:3;padding:6px 10px;border-radius:999px;background:#0B0B0B;color:var(--ink);font-size:11px}
+.pc .tag.or{background:var(--or);color:#140A05}
+.pc .qa{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;display:flex;gap:6px;transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .qa,.pc:focus-within .qa{transform:none}
+.pc .qa button{flex:1;height:40px;border-radius:12px;border:0;background:rgba(11,11,11,.86);color:var(--ink);font-weight:700;font-size:13px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.pc .qa button:hover{background:var(--or);color:#140A05}
+.pc .meta{display:flex;justify-content:space-between;gap:10px;padding:16px 18px 18px}
+.pc .meta b{display:block;font-size:16px}
+.pc .meta small{display:block;margin-top:3px;color:var(--mute);font-size:13px}
+.pc .meta .pr{font:700 16px "Space Mono",monospace}
+.pc.hide{display:none}
+
+/* lookbook card swap */
+.look{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.look p{color:var(--mute);line-height:1.7;max-width:420px}
+.deck{position:relative;height:520px;perspective:1400px}
+.lk{position:absolute;right:10%;top:12%;width:min(440px,78%);aspect-ratio:4/4.6;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5);transform-origin:50% 100%}
+.lk .bgp{position:absolute;inset:0}
+.lk svg{position:absolute;left:12%;top:10%;width:76%;height:70%;filter:drop-shadow(0 20px 26px rgba(0,0,0,.35))}
+.lk .cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.lk .cap b{font-family:Anton,sans-serif;font-weight:400;font-size:34px;line-height:.95}
+.lk .cap small{font-size:11px}
+.lk .shade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .6s;pointer-events:none}
+
+/* fit finder */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border-radius:28px;background:var(--card);border:1px solid var(--line);padding:34px}
+.slider{position:relative;height:64px;margin-top:26px;touch-action:none;cursor:grab}
+.slider .tr{position:absolute;left:0;right:0;top:28px;height:8px;border-radius:9px;background:rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.34,1.6,.64,1)}
+.slider .fl{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--or2),var(--or))}
+.slider .kn{position:absolute;top:18px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 6px rgba(255,91,31,.2)}
+.slider .lb{display:flex;justify-content:space-between;position:absolute;left:0;right:0;top:50px;font-size:12px;color:var(--mute)}
+.big{display:flex;align-items:baseline;gap:16px;margin-top:8px}
+.big .sz{font-family:Anton,sans-serif;font-size:140px;line-height:.9;color:var(--or);display:inline-block;min-width:1.2em;transition:transform .5s cubic-bezier(.34,1.8,.64,1)}
+.big .sz.pop{transform:scale(1.12) rotate(-4deg)}
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mute);font-weight:600;font-size:12px}
+.tbl tr.on td{background:rgba(255,91,31,.12);color:var(--ink)}
+.tbl tr.on td:first-child{box-shadow:inset 3px 0 0 var(--or)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,auto);gap:16px}
+.bx{position:relative;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:26px;overflow:hidden;isolation:isolate}
+.bx:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(255,91,31,.9),transparent 55%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .3s;pointer-events:none}
+.bento:hover .bx:after{opacity:1}
+.bx .n{font:700 13px "Space Mono",monospace;color:var(--or)}
+.bx h3{margin:12px 0 8px;font-size:22px;letter-spacing:-.01em}
+.bx p{margin:0;color:var(--mute);line-height:1.55;font-size:14.5px}
+.bx.w2{grid-column:span 2}.bx.h2{grid-row:span 2}
+.bx.or{background:var(--or);color:#160A04}.bx.or p{color:rgba(22,10,4,.72)}.bx.or .n{color:#160A04}
+.paychips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.paychips span{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:600;font-size:13px}
+.track{margin-top:20px;display:grid;gap:10px}
+.track div{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#C9C3BA}
+.track i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15);flex-shrink:0}
+.track .dn i{background:var(--or);box-shadow:0 0 10px var(--or)}
+
+footer{padding:90px 0 40px;border-top:1px solid var(--line);overflow:hidden}
+.giant{font-family:Anton,sans-serif;font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:.01em;text-align:center;background:linear-gradient(180deg,rgba(243,238,230,.16),rgba(243,238,230,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px;color:var(--mute);font-size:13px}
+.webbo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--ink);color:#120905;font-weight:700;font-size:13px}
+.webbo i{width:7px;height:7px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 2px #120905}
+
+/* modal + drawer */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;top:0;right:0;bottom:0;width:min(440px,100%);background:#121110;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh b{font-family:Anton,sans-serif;font-weight:400;font-size:28px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:18px}
+.items{flex:1;overflow:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);animation:fade .4s ease}
+.it .th{width:74px;height:74px;border-radius:16px;display:grid;place-items:center}
+.it .th svg{width:84%;height:84%}
+.it small{color:var(--mute)}
+.q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.q button{width:30px;height:30px;border:0;background:transparent}
+.q span{min-width:20px;text-align:center;font-weight:700;font-size:13px}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.df{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.rowx{display:flex;justify-content:space-between;font-size:14px;color:#C9C3BA}
+.rowx.tot{font-size:18px;color:var(--ink);font-weight:700}
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zone button,.payg button{height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13px;color:#C9C3BA;transition:all .2s}
+.zone button.on,.payg button.on{border-color:var(--or);background:rgba(255,91,31,.12);color:var(--ink)}
+.payg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.place{height:54px;border-radius:16px;border:0;background:var(--or);color:#160A04;font-weight:700;font-size:16px}
+.place:disabled{opacity:.4;cursor:not-allowed}
+.done{display:none;padding:40px 24px;text-align:center}
+.done.on{display:block}
+.done .tick{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#160A04;font-size:34px;animation:popin .6s cubic-bezier(.34,1.8,.64,1)}
+@keyframes popin{from{transform:scale(0)}}
+.modal{position:fixed;z-index:70;left:50%;top:50%;width:min(880px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .45s cubic-bezier(.2,.8,.2,1);
+  border-radius:30px;background:#121110;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .mi{display:grid;place-items:center;min-height:380px}
+.modal .mi svg{width:80%;height:80%}
+.modal .mb{padding:34px;position:relative}
+.modal .mb .x{position:absolute;right:18px;top:18px}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.sizes button{height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700}
+.sizes button.on{background:var(--ink);color:#120905;border-color:var(--ink)}
+.sizes button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.toast{position:fixed;z-index:80;left:50%;bottom:26px;visibility:hidden;transform:translate(-50%,calc(100% + 60px));padding:14px 18px;border-radius:16px;background:var(--ink);color:#120905;font-weight:600;font-size:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.34,1.5,.64,1)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+.demo{position:fixed;z-index:30;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(18,17,16,.9);border:1px solid var(--line);font-size:12px;color:#C9C3BA;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.demo i{width:7px;height:7px;border-radius:50%;background:#C8FF3D}
+
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width: 960px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:28px;gap:10px}
+  .stage{max-width:430px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .look,.fit{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 767px){
+  .wrap{padding:0 18px}
+  .pill{display:none}
+  .menubtn{display:grid;place-items:center}
+  nav.top .wrap{height:60px}
+  .logo{font-size:26px}
+  .bagbtn{height:40px;padding:0 6px 0 13px;font-size:13px}
+  h1.hh{font-size:clamp(58px,18vw,92px)}
+  .lede{font-size:16px}
+  .btn{height:52px;padding:0 22px;font-size:15px}
+  .float{font-size:11.5px;padding:10px 12px}
+  .stage{aspect-ratio:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+  .stage .ring{display:none}
+  .tcard{flex:0 0 86%;width:86%;margin-bottom:6px}
+  .tcard .nm b{font-size:22px}
+  .float{position:static;animation:none}
+  section.sec{padding:76px 0}
+  .grid{gap:10px}
+  .pc{border-radius:20px}
+  .pc .meta{padding:12px 12px 14px;flex-direction:column;gap:4px}
+  .pc .meta b{font-size:14px}
+  .pc{display:flex;flex-direction:column}
+  .pc .qa{position:static;order:3;transform:none;padding:0 10px 10px}
+  .pc .qa button{height:36px;font-size:12.5px;background:rgba(255,255,255,.07)}
+  .pc .qa button+button{display:none}
+  .deck{height:420px}
+  .lk{right:4%}
+  .panel{padding:24px}
+  .big .sz{font-size:110px}
+  .bento{grid-template-columns:1fr}
+  .bx.w2,.bx.h2{grid-column:auto;grid-row:auto}
+  .modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;width:100%;max-height:92%;border-radius:26px 26px 0 0;transform:translateY(100%)}
+  .modal.on{transform:none}
+  .modal .mi{min-height:240px}
+  .demo{display:none}
+}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="ticker mono" aria-hidden="true"><div class="trk"></div></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="OSTHIR home">OSTHIR<i>.</i></a>
+    <div class="pill" id="pill"><span class="blob"></span><a href="#drop">Shop</a><a href="#look">Lookbook</a><a href="#fit">Fit finder</a><a href="#how">Delivery</a></div>
+    <div class="navr">
+      <button class="bagbtn" id="openBag" aria-label="Open bag">Bag <b id="bagN">0</b></button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="rain" aria-hidden="true"></canvas><div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="chip mono">Drop 07 · Monsoon · live now</span>
+      <h1 class="hh disp" aria-label="Made for Dhaka rain."><span class="ln"><span>Made for</span></span><span class="ln"><span class="o">Dhaka</span></span><span class="ln"><span class="st">Rain.</span></span></h1>
+      <p class="lede">Heavyweight cotton tees and hoodies, printed in small batches in Dhaka. 120 pieces, then it's gone.</p>
+      <div class="ctas"><a class="btn or" href="#drop" id="magnet">Shop the drop <span aria-hidden="true">→</span></a><button class="btn gh" data-quick="0">Quick buy</button></div>
+      <div class="pays"><span>bKash</span><span>Nagad</span><span>Visa / Mastercard</span><span>Cash on delivery</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="ring" viewBox="0 0 500 500" aria-hidden="true"><defs><path id="cp" d="M250 250 m-226 0 a226 226 0 1 1 452 0 a226 226 0 1 1 -452 0"/></defs><text><textPath href="#cp">Drop 07 ✦ Limited run ✦ 120 pieces ✦ 240 gsm cotton ✦ Printed in Dhaka ✦ </textPath></text></svg>
+      <div class="tcard" id="tcard"><div class="art" id="heroArt"></div><div class="nm"><b>Monsoon Tee</b><span class="mono">৳1,450</span></div><span class="gl" id="glare"></span></div>
+      <div class="float left"><div class="mono" style="font-size:10.5px;color:var(--mute)">Left in this drop</div><div style="display:flex;align-items:baseline;gap:6px;margin-top:4px"><span class="counter" id="counter"></span><span style="color:var(--mute)">/ 120</span></div><div class="bar"><i id="stockBar"></i></div></div>
+      <div class="float right"><div class="mono" style="font-size:10.5px;color:var(--mute)">Colour</div><div class="sw" id="heroSw"></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true"><div class="row disp f" id="v1"></div><div class="row disp o" id="v2"></div></div>
+
+<section class="sec" id="drop">
+  <div class="wrap">
+    <div class="sh rv"><div><div class="mono">06 pieces · Drop 07</div><h2 class="disp">The drop</h2></div>
+      <div class="filters" id="filters"><span class="th"></span><button class="on" data-f="all">All</button><button data-f="tee">Tees</button><button data-f="hoodie">Hoodies</button><button data-f="extra">Extras</button></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="look" style="padding-top:20px">
+  <div class="wrap look">
+    <div class="rv"><div class="mono" style="font-size:12px;color:var(--or)">Lookbook</div><h2 class="disp" style="font-size:clamp(52px,7vw,104px);margin:10px 0 18px">Wear it<br>wet.</h2>
+      <p>Four looks for a Dhaka monsoon: the commute, the tong, the late shift and the long weekend. Every piece is cut boxy, washed soft and made to dry fast.</p>
+      <button class="btn gh" id="nextLook" style="margin-top:14px">Next look <span aria-hidden="true">↻</span></button></div>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<section class="sec" id="fit">
+  <div class="wrap">
+    <div class="sh rv"><div><div class="mono">Fit finder</div><h2 class="disp">Find your size</h2></div><p>Drag to your chest size. Our fit is boxy with dropped shoulders, so most people take their usual size.</p></div>
+    <div class="fit rv">
+      <div class="panel">
+        <div class="mono" style="font-size:12px;color:var(--mute)">Your chest</div>
+        <div style="font:700 44px 'Space Mono',monospace;margin-top:6px"><span id="chestV">40</span><span style="font-size:20px;color:var(--mute)"> in</span></div>
+        <div class="slider" id="slider" role="slider" tabindex="0" aria-label="Chest size in inches" aria-valuemin="34" aria-valuemax="50" aria-valuenow="40"><div class="tr" id="sTr"><div class="fl" id="sFl"></div></div><div class="kn" id="sKn"></div><div class="lb"><span>34</span><span>50</span></div></div>
+        <div class="big" style="margin-top:46px"><span class="sz" id="sizeV">M</span><span style="color:var(--mute);line-height:1.5">is your size<br><span id="fitNote">Most people</span></span></div>
+      </div>
+      <div class="panel">
+        <div class="mono" style="font-size:12px;color:var(--mute)">Size guide · inches</div>
+        <table class="tbl" id="tbl"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Fits</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><div><div class="mono">Checkout in 3 taps</div><h2 class="disp">Order, pay, wear</h2></div><p>No account needed. Pay online or when it arrives, and get updates by SMS.</p></div>
+    <div class="bento rv" id="bento">
+      <div class="bx w2 or"><div class="n">01</div><h3>Add to bag</h3><p>Pick your size and colour. Your bag keeps a running total, delivery included.</p></div>
+      <div class="bx"><div class="n">02</div><h3>Pay your way</h3><p>Pay now or pay the rider. Delivery is worked out for you.</p><div class="paychips"><span>bKash</span><span>Nagad</span><span>Card</span><span>Cash on delivery</span></div></div>
+      <div class="bx"><div class="n">03</div><h3>Get it in 1–3 days</h3><p>1–2 days inside Dhaka, 2–3 days everywhere else.</p></div>
+      <div class="bx"><div class="n">✦</div><h3>Free delivery</h3><p>Inside Dhaka on orders over ৳3,000.</p></div>
+      <div class="bx w2"><div class="n">Live</div><h3>Track it by SMS</h3><div class="track"><div class="dn"><i></i>Order placed · OS-2417</div><div class="dn"><i></i>Packed in Mirpur</div><div><i></i>With the rider</div><div><i></i>Delivered</div></div></div>
+      <div class="bx"><div class="n">7 days</div><h3>Easy exchange</h3><p>Wrong size? Swap it within 7 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="giant" aria-hidden="true">OSTHIR</div>
+    <div class="fr"><span>OSTHIR · Dhaka · bKash · Nagad · Visa / Mastercard · Cash on delivery</span><a class="webbo" href="https://webbostudioz.github.io/">Concept site by Webbo <i></i></a></div>
+    <p style="margin:22px 0 0;color:#6E6A64;font-size:12px">OSTHIR is a made-up brand. This is a demo shop to show what Webbo can build: nothing here is for sale and no payment is taken.</p>
+  </div>
+</footer>
+
+<div class="demo"><i></i>Concept demo by Webbo · nothing here is for sale</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mi" id="mImg"></div>
+  <div class="mb">
+    <button class="x" data-close aria-label="Close">✕</button>
+    <div class="mono" style="font-size:11px;color:var(--or)" id="mTag"></div>
+    <h3 id="mTitle" class="disp" style="font-size:46px;margin:10px 0 6px"></h3>
+    <div class="mono" style="font-size:20px" id="mPrice"></div>
+    <p id="mDesc" style="color:var(--mute);line-height:1.6"></p>
+    <div class="mono" style="font-size:11px;color:var(--mute);margin-top:18px">Size</div>
+    <div class="sizes" id="mSizes"></div>
+    <button class="btn or" id="mAdd" style="width:100%;justify-content:center;margin-top:20px">Add to bag</button>
+  </div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dh"><b>Your bag</b><button class="x" data-close aria-label="Close bag">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df">
+    <div class="mono" style="font-size:11px;color:var(--mute)">Deliver to</div>
+    <div class="zone" id="zone"><button class="on" data-z="dhaka">Inside Dhaka</button><button data-z="out">Outside Dhaka</button></div>
+    <div class="mono" style="font-size:11px;color:var(--mute)">Pay with</div>
+    <div class="payg" id="payg"><button class="on">bKash</button><button>Nagad</button><button>Card</button><button>COD</button></div>
+    <div class="rowx"><span>Subtotal</span><span id="sub">৳0</span></div>
+    <div class="rowx"><span>Delivery</span><span id="del">৳0</span></div>
+    <div class="rowx tot"><span>Total</span><span id="tot">৳0</span></div>
+    <button class="place" id="place" disabled>Place order</button>
+  </div>
+  <div class="done" id="done"><div class="tick">✓</div><div class="disp" style="font-size:40px">Order placed</div><p style="color:var(--mute);line-height:1.6">Order <b id="oid" style="color:var(--ink)">OS-2417</b>. In a real shop you'd get an SMS now. This is a demo, so nothing was charged.</p><button class="btn gh" data-close style="margin-top:10px">Keep shopping</button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  const tk = (n) => '৳' + n.toLocaleString('en-US');
+
+  // ---------- garments (SVG drawings)
+  const shade = (id, c) => `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>`;
+  let gid = 0;
+  const TEE = (c, print, ink) => { const id = ++gid; return `<svg viewBox="0 0 300 300" aria-hidden="true">${shade(id)}
+    <path d="M96 52 L56 68 L20 116 L54 146 L80 128 L80 262 Q150 274 220 262 L220 128 L246 146 L280 116 L244 68 L204 52 Q188 80 150 82 Q112 80 96 52Z" fill="${c}"/>
+    <path d="M96 52 L56 68 L20 116 L54 146 L80 128 L80 262 Q150 274 220 262 L220 128 L246 146 L280 116 L244 68 L204 52 Q188 80 150 82 Q112 80 96 52Z" fill="url(#g${id})"/>
+    <path d="M96 52 Q150 96 204 52" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="7"/><path d="M80 128 L80 160 M220 128 L220 160" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+    <path d="M120 250 Q150 256 180 250" stroke="#000" stroke-opacity=".1" stroke-width="3" fill="none"/>${print ? print(ink || '#111') : ''}</svg>`; };
+  const HOOD = (c, print, ink) => { const id = ++gid; return `<svg viewBox="0 0 300 300" aria-hidden="true">${shade(id)}
+    <path d="M102 70 Q104 26 150 22 Q196 26 198 70 L238 86 L266 196 L268 262 L238 264 L224 168 L222 270 Q150 282 78 270 L76 168 L62 264 L32 262 L34 196 L62 86Z" fill="${c}"/>
+    <path d="M102 70 Q104 26 150 22 Q196 26 198 70 L238 86 L266 196 L268 262 L238 264 L224 168 L222 270 Q150 282 78 270 L76 168 L62 264 L32 262 L34 196 L62 86Z" fill="url(#g${id})"/>
+    <path d="M118 74 Q150 50 182 74 Q172 104 150 108 Q128 104 118 74Z" fill="#000" fill-opacity=".32"/>
+    <path d="M140 104 L136 150 M160 104 L164 150" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M104 200 L196 200 L206 250 L94 250Z" fill="#000" fill-opacity=".14"/><path d="M78 262 Q150 272 222 262" stroke="#000" stroke-opacity=".2" stroke-width="8" fill="none"/>${print ? print(ink || '#111') : ''}</svg>`; };
+  const CAP = (c) => `<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M62 186 Q60 92 150 84 Q240 92 238 186Z" fill="${c}"/><path d="M62 186 Q60 92 150 84 Q240 92 238 186Z" fill="#000" fill-opacity=".1"/>
+    <path d="M150 84 L150 186 M104 96 Q112 140 110 186 M196 96 Q188 140 190 186" stroke="#000" stroke-opacity=".18" stroke-width="3" fill="none"/><circle cx="150" cy="86" r="7" fill="${c}" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+    <path d="M60 184 Q150 170 250 184 Q290 192 280 206 Q240 216 150 206 Q80 202 60 196Z" fill="${c}"/><path d="M60 184 Q150 170 250 184 Q290 192 280 206 Q240 216 150 206 Q80 202 60 196Z" fill="#000" fill-opacity=".22"/>
+    <text x="150" y="150" text-anchor="middle" font-family="Anton" font-size="26" fill="#F3EEE6" fill-opacity=".9" letter-spacing="2">OSTHIR</text></svg>`;
+  const TOTE = (c) => `<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M110 104 Q110 40 150 40 Q190 40 190 104" fill="none" stroke="#2B2118" stroke-width="10" stroke-linecap="round"/>
+    <path d="M70 100 L230 100 L244 270 L56 270Z" fill="${c}"/><path d="M70 100 L230 100 L244 270 L56 270Z" fill="#000" fill-opacity=".06"/><path d="M70 100 L230 100 L232 118 L68 118Z" fill="#000" fill-opacity=".1"/>
+    <text x="150" y="196" text-anchor="middle" font-family="Anton" font-size="40" fill="#2B2118" letter-spacing="3">OSTHIR</text><text x="150" y="224" text-anchor="middle" font-family="Space Mono" font-size="11" fill="#2B2118" letter-spacing="3">MARKET TOTE · DHAKA</text></svg>`;
+  const P_WORD = (ink) => `<text x="150" y="150" text-anchor="middle" font-family="Anton" font-size="34" fill="${ink}" letter-spacing="2">OSTHIR</text><text x="150" y="170" text-anchor="middle" font-family="Space Mono" font-size="9" fill="${ink}" letter-spacing="3">DROP 07 · MONSOON</text>`;
+  const P_RAIN = (ink) => `<g fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${118 + i * 12} ${120 + (i % 2) * 8} l-8 22"/>`).join('')}</g><text x="150" y="182" text-anchor="middle" font-family="Anton" font-size="22" fill="${ink}" letter-spacing="2">DHAKA RAIN</text>`;
+  const P_RICK = (ink) => `<g transform="translate(150 150)"><circle r="30" fill="none" stroke="${ink}" stroke-width="4"/><circle r="18" fill="none" stroke="#FF5B1F" stroke-width="4"/>${[...Array(12)].map((_, i) => `<path d="M0 -18 L0 -30" stroke="${ink}" stroke-width="3" transform="rotate(${i * 30})"/>`).join('')}<circle r="6" fill="${ink}"/></g><text x="150" y="204" text-anchor="middle" font-family="Anton" font-size="16" fill="${ink}" letter-spacing="2">RICKSHAW ART</text>`;
+  const P_NIGHT = (ink) => `<path d="M136 136 a20 20 0 1 0 26 26 a24 24 0 0 1 -26 -26Z" fill="${ink}"/><text x="150" y="196" text-anchor="middle" font-family="Anton" font-size="18" fill="${ink}" letter-spacing="2">NIGHT SHIFT</text>`;
+
+  const COLORS = [{ n: 'Ink black', c: '#1B1B1D', ink: '#F3EEE6' }, { n: 'Rust', c: '#C2410C', ink: '#F3EEE6' }, { n: 'Bone', c: '#E9E2D4', ink: '#151515' }, { n: 'Moss', c: '#5D6B3A', ink: '#F3EEE6' }];
+  const P = [
+    { id: 0, name: 'Monsoon Tee', cat: 'tee', price: 1450, tag: 'New', or: true, bg: '#2A1D16', desc: 'Heavyweight 240 gsm cotton, boxy fit, screen-printed in Dhaka.', art: (c) => TEE(c.c, P_WORD, c.ink), out: ['XXL'] },
+    { id: 1, name: 'Rickshaw Art Tee', cat: 'tee', price: 1550, tag: 'Bestseller', bg: '#E8D2BE', desc: 'A hand-drawn rickshaw wheel print on soft washed cotton.', art: () => TEE('#F1EBDF', P_RICK, '#151515'), out: [] },
+    { id: 2, name: 'Block Hoodie', cat: 'hoodie', price: 2850, tag: 'Low stock', bg: '#BFC79E', desc: 'Brushed fleece, double-lined hood and a deep front pocket.', art: () => HOOD('#5D6B3A', null), out: ['S'] },
+    { id: 3, name: 'Night Shift Hoodie', cat: 'hoodie', price: 2950, tag: 'New', or: true, bg: '#1E1E21', desc: 'Oversized hoodie with a reflective moon print for late rides.', art: () => HOOD('#161618', P_NIGHT, '#E9E2D4'), out: [] },
+    { id: 4, name: 'Six-Panel Cap', cat: 'extra', price: 890, tag: 'Restocked', bg: '#E9E2D4', desc: 'Washed cotton twill with an embroidered OSTHIR logo.', art: () => CAP('#C2410C'), out: [], one: true },
+    { id: 5, name: 'Market Tote', cat: 'extra', price: 650, tag: 'New', bg: '#FF8A4C', desc: 'Heavy canvas tote for the bazaar, the gym or the laptop.', art: () => TOTE('#EFE6D4'), out: [], one: true },
+  ];
+  const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+
+  // ---------- ticker + velocity band
+  const tick = ['Drop 07 is live', 'Free delivery in Dhaka over ৳3,000', 'bKash · Nagad · Card · Cash on delivery', '120 pieces only', 'Printed in Dhaka'];
+  $('.ticker .trk').innerHTML = [...tick, ...tick, ...tick, ...tick].map((t) => `<span>${t}</span><span>✦</span>`).join('');
+  const line = (a) => { const one = a.map((t) => `<span>${t}</span><span class="s">✦</span>`).join(''); return one + one + one + one; };
+  $('#v1').innerHTML = line(['Monsoon Tee', 'Rickshaw Art', 'Block Hoodie', 'Night Shift']); $('#v2').innerHTML = line(['Printed in Dhaka', '240 gsm cotton', 'Boxy fit', 'Limited run']);
+  { const rows = [$('#v1'), $('#v2')]; let x = [0, -400], boost = 0, lastY = scrollY, last = performance.now();
+    const step = (now) => { const dt = Math.min(.05, (now - last) / 1000); last = now; const dy = scrollY - lastY; lastY = scrollY;
+      boost += (Math.min(60, Math.abs(dy)) * 2 - boost) * .1; const v = (50 + boost * 10) * dt, dir = dy < 0 ? -1 : 1;
+      rows.forEach((r, i) => { const half = r.scrollWidth / 2; if (!half) return; x[i] += (i ? v : -v) * dir; if (x[i] <= -half) x[i] += half; if (x[i] > 0) x[i] -= half; r.style.transform = `translateX(${x[i].toFixed(1)}px)`; });
+      requestAnimationFrame(step); };
+    if (!reduce) requestAnimationFrame(step); }
+
+  // ---------- pill nav blob
+  { const pill = $('#pill'), blob = pill.querySelector('.blob');
+    $$('a', pill).forEach((a) => { a.addEventListener('mouseenter', () => { blob.style.left = a.offsetLeft + 'px'; blob.style.width = a.offsetWidth + 'px'; blob.style.opacity = 1; }); });
+    pill.addEventListener('mouseleave', () => { blob.style.opacity = 0; }); }
+
+  // ---------- hero: rain, tilt card, counter, colours
+  { const cv = $('#rain'), ctx = cv.getContext('2d'); let W, H, drops = [];
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = cv.width = r.width * d; H = cv.height = r.height * d; drops = [...Array(Math.round(r.width / 7))].map(() => ({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 26, s: 7 + Math.random() * 9, o: .05 + Math.random() * .14 })); };
+    size(); addEventListener('resize', size);
+    let vis = true; new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(cv);
+    const d = Math.min(devicePixelRatio || 1, 2);
+    const loop = () => { if (vis && !document.hidden) { ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineWidth = 1.2 * d;
+        for (const p of drops) { p.y += p.s * d; p.x -= p.s * .22 * d; if (p.y > H) { p.y = -p.l; p.x = Math.random() * W * 1.2; }
+          ctx.strokeStyle = `rgba(243,238,230,${p.o})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.l * .22, p.y - p.l); ctx.stroke(); } }
+      requestAnimationFrame(loop); };
+    if (!reduce) requestAnimationFrame(loop); }
+  let heroColor = 0;
+  const paintHero = () => { $('#heroArt').innerHTML = P[0].art(COLORS[heroColor]); };
+  $('#heroSw').innerHTML = COLORS.map((c, i) => `<button aria-label="${c.n}" class="${i ? '' : 'on'}" style="background:${c.c}"></button>`).join('');
+  $$('#heroSw button').forEach((b, i) => b.addEventListener('click', () => { heroColor = i; $$('#heroSw button').forEach((x, j) => x.classList.toggle('on', i === j)); paintHero(); }));
+  paintHero();
+  { const st = $('#stage'), card = $('#tcard'), gl = $('#glare');
+    st.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = card.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+      card.style.transform = `rotateX(${((.5 - py) * 18).toFixed(1)}deg) rotateY(${((px - .5) * 20).toFixed(1)}deg)`;
+      gl.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,.22), transparent 55%)`; });
+    st.addEventListener('pointerleave', () => { card.style.transform = ''; }); }
+  { const el = $('#counter'), target = 23, digits = String(target).split('');
+    el.innerHTML = digits.map(() => `<span class="dg">${[...Array(10)].map((_, i) => `<span>${i}</span>`).join('')}</span>`).join('');
+    requestAnimationFrame(() => setTimeout(() => { $$('.dg', el).forEach((d, i) => { d.style.transform = `translateY(-${digits[i] * 24}px)`; }); }, 500));
+    $('#stockBar').style.width = (target / 120 * 100) + '%'; }
+  { const m = $('#magnet'); m.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - b.left - b.width / 2) * .25}px,${(e.clientY - b.top - b.height / 2) * .35}px)`; });
+    m.addEventListener('pointerleave', () => { m.style.transform = ''; }); }
+
+  // ---------- product grid
+  const grid = $('#grid');
+  grid.innerHTML = P.map((p) => `<article class="pc rv" data-cat="${p.cat}" data-id="${p.id}"><div class="im" style="background:${p.bg}">${p.art(COLORS[0])}</div>
+      <span class="tag mono ${p.or ? 'or' : ''}">${p.tag}</span>
+      <div class="qa"><button data-quick="${p.id}">Quick view</button><button data-add="${p.id}">+ Add ${p.one ? '' : 'M'}</button></div>
+      <div class="meta"><div><b>${p.name}</b><small>${p.desc.split(',')[0]}</small></div><span class="pr">${tk(p.price)}</span></div></article>`).join('');
+  $$('.pc').forEach((c) => c.addEventListener('pointermove', (e) => { const b = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - b.left) + 'px'); c.style.setProperty('--y', (e.clientY - b.top) + 'px'); }));
+  { const f = $('#filters'), th = f.querySelector('.th'), bs = $$('button', f);
+    const place = () => { const on = f.querySelector('.on'); th.style.left = on.offsetLeft + 'px'; th.style.width = on.offsetWidth + 'px'; };
+    bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((x) => x.classList.toggle('on', x === b)); place();
+      $$('.pc').forEach((c) => { const show = b.dataset.f === 'all' || c.dataset.cat === b.dataset.f; c.classList.toggle('hide', !show); if (show) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); } }); }));
+    place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place); }
+
+  // ---------- bag
+  const bag = []; let zone = 'dhaka';
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+  const add = (id, size) => { const p = P[id], s = p.one ? 'One size' : size; const ex = bag.find((b) => b.id === id && b.s === s); if (ex) ex.q++; else bag.push({ id, s, q: 1 });
+    renderBag(); const n = $('#bagN'); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); setTimeout(() => n.classList.remove('bump'), 400); toast(`${p.name}${p.one ? '' : ' · ' + s} added to your bag`); };
+  const renderBag = () => {
+    const n = bag.reduce((a, b) => a + b.q, 0), sub = bag.reduce((a, b) => a + P[b.id].price * b.q, 0);
+    const del = !n ? 0 : zone === 'dhaka' ? (sub >= 3000 ? 0 : 80) : 150;
+    $('#bagN').textContent = n; $('#sub').textContent = tk(sub); $('#del').textContent = n ? (del ? tk(del) : 'Free') : '৳0'; $('#tot').textContent = tk(sub + del); $('#place').disabled = !n;
+    $('#items').innerHTML = n ? bag.map((b, i) => { const p = P[b.id]; return `<div class="it"><div class="th" style="background:${p.bg}">${p.art(COLORS[0])}</div><div><b>${p.name}</b><br><small>${b.s} · ${tk(p.price)}</small><br>
+      <span class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${b.q}</span><button data-inc="${i}" aria-label="One more">+</button></span></div><b class="mono">${tk(p.price * b.q)}</b></div>`; }).join('')
+      : '<div class="empty">Your bag is empty.<br>Add something from the drop.</div>';
+  };
+  renderBag();
+  const scrim = $('#scrim'), drawer = $('#drawer'), modal = $('#modal');
+  const openBag = () => { closeAll(); scrim.classList.add('on'); drawer.classList.add('on'); $('#done').classList.remove('on'); $('#df').style.display = ''; $('#items').style.display = ''; };
+  const closeAll = () => { scrim.classList.remove('on'); drawer.classList.remove('on'); modal.classList.remove('on'); };
+  let mid = 0, msize = 'M';
+  const quick = (id) => { const p = P[id]; mid = id; msize = p.one ? 'One size' : 'M';
+    $('#mImg').innerHTML = p.art(COLORS[0]); $('#mImg').style.background = p.bg; $('#mTag').textContent = p.tag; $('#mTitle').textContent = p.name; $('#mPrice').textContent = tk(p.price); $('#mDesc').textContent = p.desc;
+    $('#mSizes').innerHTML = p.one ? '<button class="on" style="grid-column:span 5">One size</button>' : SIZES.map((s) => `<button ${p.out.includes(s) ? 'disabled' : ''} class="${s === 'M' ? 'on' : ''}">${s}</button>`).join('');
+    $$('#mSizes button').forEach((b) => b.addEventListener('click', () => { if (p.one) return; msize = b.textContent; $$('#mSizes button').forEach((x) => x.classList.toggle('on', x === b)); }));
+    closeAll(); scrim.classList.add('on'); modal.classList.add('on'); };
+  document.addEventListener('click', (e) => { const t = e.target.closest('button,a'); if (!t) return;
+    if (t.dataset.quick !== undefined) { e.preventDefault(); quick(+t.dataset.quick); }
+    else if (t.dataset.add !== undefined) add(+t.dataset.add, 'M');
+    else if (t.dataset.inc !== undefined) { bag[+t.dataset.inc].q++; renderBag(); }
+    else if (t.dataset.dec !== undefined) { const i = +t.dataset.dec; if (--bag[i].q <= 0) bag.splice(i, 1); renderBag(); }
+    else if (t.hasAttribute('data-close')) closeAll(); });
+  $('#mAdd').addEventListener('click', () => { add(mid, msize); closeAll(); });
+  $('#openBag').addEventListener('click', openBag); scrim.addEventListener('click', closeAll);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  $$('#zone button').forEach((b) => b.addEventListener('click', () => { zone = b.dataset.z; $$('#zone button').forEach((x) => x.classList.toggle('on', x === b)); renderBag(); }));
+  $$('#payg button').forEach((b) => b.addEventListener('click', () => $$('#payg button').forEach((x) => x.classList.toggle('on', x === b))));
+  $('#place').addEventListener('click', () => { $('#oid').textContent = 'OS-' + (2400 + Math.floor(Math.random() * 500)); bag.length = 0; renderBag(); $('#df').style.display = 'none'; $('#items').style.display = 'none'; $('#done').classList.add('on'); });
+  $('#menuBtn').addEventListener('click', () => { document.getElementById('drop').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // ---------- lookbook (card swap)
+  { const deck = $('#deck'), LOOKS = [
+      { t: 'Look 01', s: 'The commute', bg: 'linear-gradient(160deg,#FF8A4C,#C2410C)', art: () => TEE('#1B1B1D', P_WORD, '#F3EEE6') },
+      { t: 'Look 02', s: 'The tong', bg: 'linear-gradient(160deg,#E9E2D4,#C9BBA3)', art: () => TEE('#F1EBDF', P_RICK, '#151515') },
+      { t: 'Look 03', s: 'The late shift', bg: 'linear-gradient(160deg,#2B2B30,#111113)', art: () => HOOD('#161618', P_NIGHT, '#E9E2D4') },
+      { t: 'Look 04', s: 'The long weekend', bg: 'linear-gradient(160deg,#BFC79E,#7C8A52)', art: () => HOOD('#5D6B3A', null) }];
+    const cards = LOOKS.map((l, i) => { const d = document.createElement('div'); d.className = 'lk'; d.innerHTML = `<div class="bgp" style="background:${l.bg}"></div>${l.art()}<div class="cap" style="color:${i === 1 || i === 3 ? '#151515' : '#F3EEE6'}"><b>${l.t}<br>${l.s}</b><small class="mono">Drop 07</small></div><span class="shade"></span>`; deck.appendChild(d); return d; });
+    let order = [0, 1, 2, 3];
+    const pose = (k) => `translate3d(${-k * 34}px,${-k * 30}px,${-k * 70}px) rotate(${k * -2.5}deg)`;
+    const place = (anim) => order.forEach((c, k) => { const el = cards[c]; el.style.transition = anim ? `transform .9s cubic-bezier(.34,1.3,.64,1) ${k * .05}s` : 'none'; el.style.transform = pose(k); el.style.zIndex = 10 - k; el.querySelector('.shade').style.opacity = (k * .18).toFixed(2); });
+    place(false); let busy = false;
+    const swap = () => { if (busy) return; busy = true; const f = cards[order[0]];
+      f.style.transition = 'transform .6s cubic-bezier(.55,0,.8,.45)'; f.style.transform = 'translate3d(40px,560px,60px) rotate(8deg)';
+      setTimeout(() => { order = [...order.slice(1), order[0]]; f.style.transition = 'none'; f.style.zIndex = 1; f.style.transform = `translate3d(${-4 * 34}px,${-4 * 30}px,-300px)`; void f.offsetWidth; place(true); setTimeout(() => { busy = false; }, 500); }, 620); };
+    let timer = reduce ? 0 : setInterval(swap, 3800);
+    $('#nextLook').addEventListener('click', () => { clearInterval(timer); swap(); timer = reduce ? 0 : setInterval(swap, 5200); });
+    deck.addEventListener('click', () => { clearInterval(timer); swap(); timer = reduce ? 0 : setInterval(swap, 5200); }); }
+
+  // ---------- fit finder (elastic slider)
+  { const SZ = [['S', 38, 27, 'Slim builds'], ['M', 42, 28, 'Most people'], ['L', 44, 29, 'Roomy, boxy fit'], ['XL', 46, 30, 'Extra room'], ['XXL', 48, 31, 'Oversized']];
+    $('#tbl tbody').innerHTML = SZ.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+    const sl = $('#slider'), tr = $('#sTr'), fl = $('#sFl'), kn = $('#sKn'), MIN = 34, MAX = 50; let v = 40, last = '';
+    const pick = (c) => c <= 38 ? 0 : c <= 42 ? 1 : c <= 44 ? 2 : c <= 46 ? 3 : 4;
+    const set = (nv) => { v = Math.max(MIN, Math.min(MAX, Math.round(nv))); const p = (v - MIN) / (MAX - MIN) * 100; fl.style.width = p + '%'; kn.style.left = p + '%'; $('#chestV').textContent = v; sl.setAttribute('aria-valuenow', v);
+      const i = pick(v), s = SZ[i][0]; $('#fitNote').textContent = SZ[i][3]; $$('#tbl tbody tr').forEach((r, j) => r.classList.toggle('on', i === j));
+      if (s !== last) { const el = $('#sizeV'); el.textContent = s; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 420); last = s; } };
+    let drag = false;
+    const from = (e) => { const b = tr.getBoundingClientRect(), raw = (e.clientX - b.left) / b.width; const over = raw < 0 ? raw : raw > 1 ? raw - 1 : 0;
+      tr.style.transform = over ? `scaleX(${1 + Math.min(.08, Math.abs(over) * .5)})` : ''; tr.style.transformOrigin = raw < 0 ? '100% 50%' : '0 50%'; set(MIN + Math.max(0, Math.min(1, raw)) * (MAX - MIN)); };
+    sl.addEventListener('pointerdown', (e) => { drag = true; sl.setPointerCapture(e.pointerId); sl.style.cursor = 'grabbing'; from(e); });
+    sl.addEventListener('pointermove', (e) => { if (drag) from(e); });
+    const up = () => { drag = false; sl.style.cursor = ''; tr.style.transform = ''; }; sl.addEventListener('pointerup', up); sl.addEventListener('pointercancel', up);
+    sl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(v + 1); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(v - 1); e.preventDefault(); } });
+    set(40); }
+
+  // ---------- bento spotlight edge
+  { const b = $('#bento'); b.addEventListener('pointermove', (e) => $$('.bx', b).forEach((x) => { const r = x.getBoundingClientRect(); x.style.setProperty('--x', (e.clientX - r.left) + 'px'); x.style.setProperty('--y', (e.clientY - r.top) + 'px'); })); }
+
+  // ---------- reveal on scroll
+  { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    $$('.rv').forEach((el, i) => { el.style.transitionDelay = (el.classList.contains('pc') ? (i % 3) * .08 : 0) + 's'; io.observe(el); }); }
+})();
+</script>
+</body>
+</html>

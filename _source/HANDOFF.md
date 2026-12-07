@@ -63,7 +63,10 @@ To change a normal section, edit the files in `orig/` and rerun 1–2. The intro
 
 ## Current status (7 December 2026)
 
-- Live: homepage (desktop + phone, EN/BN) with the black hole intro (first visit only; a click, scroll or key skips it), the calm Grainient + Dark Veil background with device tiers, OSTHIR and Moyna demos, Terms / Privacy / Copyright, mockup form that opens WhatsApp prefilled.
-- Hero touches (from React Bits ideas, rebuilt by hand in `hero_live.py`): Rotating Text (the lime word box in "Run [a shop]?", follows the business picker; Bangla rolls as a whole word because its letters join), Rubber Segment (the picker's thumb stretches toward the new choice, then catches up), Star Border (light travelling round the main button), Click Spark (lime sparks when the main button is pressed).
-- Every in-page link (`#mockup`, `#work`, `#services`, `#process`, `#faq`, `#top`) glides there with an eased scroll, a thin lime progress line at the top, and a landing touch (the heading settles; the mockup form glows once). Reduce motion jumps instantly. Code: `hhGo` in `hero_live.py`.
-- Waiting on the owner: registered business name / trade licence for the legal pages; maybe a client agreement template.
+- Live: homepage (desktop + phone, EN/BN) with the black hole intro (first visit only), calm Grainient + Dark Veil background with device tiers, demos, Terms / Privacy / Copyright, mockup form that opens WhatsApp prefilled.
+- Hero: rotating business word (shop / restaurant / event / channel), Rubber Segment picker, Star Border + Click Spark on the main button, smooth animated jumps for every in-page link.
+- Hero corner cards use the "Spotlight Card" design (C4): dark frame, live scrolling screenshot, name built in, lime edge that follows the mouse (drifts on its own on phones). The event card shows The No Outsiders ticket page (main.html) with the bKash / Nagad numbers masked in the screenshot.
+- The strip under the hero is a Logo Loop (React Bits): lime icons + labels, pauses on hover.
+- Demos are plain hand-built pages, not canvas boards: `_source/demos/osthir/` (streetwear shop: rain hero, tilt card, drop grid with quick view, card-swap lookbook, fit finder slider, bag + checkout) and `_source/demos/kaash/` (restaurant, EN/BN: menu, tasting menu stepper, table booking, online order, private dining). `build.py` copies them into the site. `/moyna/` now redirects to `/kaash/`. The screenshots used on the homepage are `assets/img/{osthir,kaash}-{desk,mob}.jpg` and `tno-tix-*.jpg`.
+- Logo ideas: canvas page "Logo ideas" (7 options, outlined from Space Grotesk Bold by `logos.py`); plain SVGs in `_source/logos/`. Not chosen yet.
+- Waiting on the owner: logo pick; registered business name / trade licence for the legal pages; maybe a client agreement template.

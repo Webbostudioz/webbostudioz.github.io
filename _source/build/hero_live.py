@@ -57,6 +57,17 @@ def css():
     # returning visitors, a click / scroll / key during the intro, or reduce motion: jump straight to the end
     s += ''.join('.hh-skip .%s%s,.hh-skip.%s%s{animation-delay:-60s !important}' % (P, k, P, k) for k in ONCE)
     s += '.hh-skip .hh-intro{display:none}'
+    s += ('.hh-c4{position:relative;box-sizing:border-box;padding:6px 6px 0;border-radius:18px;background:#101013;box-shadow:0 30px 70px rgba(0,0,0,.6)}'
+          '.hh-c4:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;'
+          'background:radial-gradient(circle 190px at var(--gx,50%) var(--gy,50%),rgba(200,255,61,.95),rgba(200,255,61,.14) 58%,rgba(255,255,255,.09));'
+          '-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}'
+          '.hh-c4:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 160px at var(--gx,50%) var(--gy,50%),rgba(200,255,61,.09),rgba(200,255,61,0) 70%)}'
+          '.hh-c4i{height:calc(100% - 30px);border-radius:12px}'
+          '.hh-c4l{display:flex;align-items:center;gap:7px;height:30px;padding:0 6px;font:600 12.5px "Space Grotesk","Hind Siliguri",sans-serif;color:#F4F4F0;white-space:nowrap;overflow:hidden}'
+          '.hh-c4l:before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 8px #C8FF3D}'
+          '.hh-c4l small{margin-left:auto;font:500 10.5px Inter,"Hind Siliguri",sans-serif;color:#8A8A93}'
+          '.hh-tix{background-image:url(/_blob/1f4bf8d4d5b5906ff1874154d27d4513)}'
+          '@media (max-width: 767px){.hh-c4{padding:4px 4px 0;border-radius:13px}.hh-c4i{height:calc(100% - 22px);border-radius:9px}.hh-c4l{height:22px;gap:5px;padding:0 4px;font-size:9.5px}.hh-c4l small{display:none}.hh-c4l:before{width:5px;height:5px}}')
     s += ('@media (max-width: 767px){@keyframes hh-slam{0%{opacity:0;transform:scale(1.8)}55%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}'
           '.hh-slam,.hh-up,.hh-sh,.hh-spk{backface-visibility:hidden}.hh-flash,.hh-ring{will-change:transform,opacity}}')
     s += ('.hh-rbox{display:inline-block;box-sizing:border-box;vertical-align:baseline;padding:0 .2em .04em;margin:0 .03em;border-radius:.16em;background:#C8FF3D;color:#0B0B0E;overflow:hidden;overflow:clip;white-space:nowrap;line-height:1.02;'
@@ -123,7 +134,7 @@ def intro(cy, hole_scale, cap_size):
       <sc-for list="{{ hh.rings }}" as="r" hint-placeholder-count="3"><div class="hh-ring hh-intro" style="position: absolute; left: 50%; top: ''' + c + '''; width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 1px solid {{r.c}}; animation-delay: {{r.d}}"></div></sc-for>
       <sc-for list="{{ hh.embers }}" as="e" hint-placeholder-count="16"><i class="hh-emb" style="position: absolute; left: {{e.x}}; top: {{e.y}}; width: {{e.z}}; height: {{e.z}}; border-radius: 50%; background: {{e.c}}; box-shadow: 0 0 10px {{e.c}}; --o: {{e.o}}; --de: {{e.t}}; --du: {{e.du}}"></i></sc-for>
       <div style="position: absolute; left: 50%; top: ''' + c + '''; width: 0; height: 0; transform: scale(var(--hk, 1))">
-        <sc-for list="{{ hh.cards }}" as="c" hint-placeholder-count="4"><div class="hh-sh" style="left: 0; top: 0; --dx: {{c.dx}}; --dy: {{c.dy}}; --r: {{c.r}}; animation-delay: {{c.d}}"><div class="hh-dr" style="--fx: {{c.fx}}; --fy: {{c.fy}}; --fd: 7s"><div style="width: {{c.w}}; height: {{c.h}}; border-radius: 14px; overflow: hidden; background: #141419; border: 1px solid #2E2E36; box-shadow: 0 30px 70px rgba(0,0,0,.6)"><div style="height: 20px; display: flex; align-items: center; gap: 5px; padding: 0 9px; background: #1C1C22"><i style="width: 6px; height: 6px; border-radius: 50%; background: #FF5F57"></i><i style="width: 6px; height: 6px; border-radius: 50%; background: #FEBC2E"></i><i style="width: 6px; height: 6px; border-radius: 50%; background: #28C840"></i></div><div class="hh-full {{c.cls}}" style="height: calc(100% - 20px)"></div></div></div></div></sc-for>
+        <sc-for list="{{ hh.cards }}" as="c" hint-placeholder-count="4"><div class="hh-sh" style="left: 0; top: 0; --dx: {{c.dx}}; --dy: {{c.dy}}; --r: {{c.r}}; animation-delay: {{c.d}}"><div class="hh-dr" style="--fx: {{c.fx}}; --fy: {{c.fy}}; --fd: 7s"><div class="hh-c4" style="width: {{c.w}}; height: {{c.h}}"><div class="hh-full hh-c4i {{c.cls}}"></div><span class="hh-c4l"><b>{{c.n}}</b><small>{{c.s}}</small></span></div></div></div></sc-for>
         <sc-for list="{{ hh.sparks }}" as="p" hint-placeholder-count="30"><i class="hh-spk hh-intro" style="left: 0; top: 0; width: {{p.w}}; height: {{p.h}}; margin-top: -1px; border-radius: 2px; background: {{p.c}}; --a: {{p.a}}; --d: {{p.d}}; animation-delay: {{p.t}}; animation-duration: {{p.du}}"></i></sc-for>
         <sc-for list="{{ hh.chips }}" as="c" hint-placeholder-count="4"><div class="hh-sh" style="left: 0; top: 0; --dx: {{c.dx}}; --dy: {{c.dy}}; --r: 0deg; animation-delay: {{c.d}}"><div class="hh-dr" style="--fx: {{c.fx}}; --fy: {{c.fy}}; --fd: 7s"><span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 14px 8px 11px; border-radius: 999px; background: rgba(18,18,23,.9); border: 1px solid #30303A; font: 600 13px Inter, 'Hind Siliguri', sans-serif; color: #EDEDE8; box-shadow: 0 14px 34px rgba(0,0,0,.5)"><i style="width: 7px; height: 7px; border-radius: 50%; background: #C8FF3D; box-shadow: 0 0 8px rgba(200,255,61,.8)"></i>{{c.t}}</span></div></div></sc-for>
       </div>
@@ -196,8 +207,8 @@ JS = r'''
     const stars = Array.from({ length: ph ? 40 : 70 }, () => ({ x: (rnd() * W).toFixed(0) + 'px', y: (rnd() * (ph ? 900 : 760)).toFixed(0) + 'px', z: rnd() < .2 ? '2px' : '1px', o: (.08 + rnd() * .28).toFixed(2) }));
     const cd = (T + .4).toFixed(2) + 's';
     const cards = ph
-      ? [['f3', -88, 300, -7, 150, 100], ['f4', 92, 292, 6, 150, 100], ['f1', -84, 405, 5, 150, 100], ['f2', 90, 412, -5, 150, 100]]
-      : [['f3', -540, -232, -9, 250, 168], ['f4', 545, -226, 8, 250, 168], ['f1', -548, 262, 7, 250, 168], ['f2', 552, 268, -7, 250, 168]];
+      ? [['f3', -88, 296, -7, 150, 118], ['f4', 92, 288, 6, 150, 118], ['f1', -84, 410, 5, 150, 118], ['hh-tix', 90, 418, -5, 150, 118]]
+      : [['f3', -540, -236, -9, 250, 196], ['f4', 545, -230, 8, 250, 196], ['f1', -548, 262, 7, 250, 196], ['hh-tix', 552, 268, -7, 250, 196]];
     // the mess: [kind, x, y, depth, tilt]; text comes from hhText() so it follows the language switch
     const D = ph
       ? [['price', 92, 110, 'n', -4], ['sticky1', 300, 118, 'm', -7], ['tee', 306, 262, 'n', 6], ['book', 84, 292, 'm', 2], ['bkash', 112, 630, 'n', 3], ['note', 284, 640, 'n', -3], ['msgr', 300, 520, 'm', -3], ['missed', 92, 500, 'f', 2], ['stock', 196, 770, 'f', -2]]
@@ -210,7 +221,7 @@ JS = r'''
       rings: [{ d: (T).toFixed(2) + 's', c: '#C8FF3D' }, { d: (T + .1).toFixed(2) + 's', c: 'rgba(244,244,240,.7)' }, { d: (T + .24).toFixed(2) + 's', c: 'rgba(200,255,61,.5)' }],
       cy: cy + 'px',
       cards: cards.map(([cls, dx, dy, r, w, h], i) => ({ cls, dx: dx + 'px', dy: (dy + base - cy) + 'px', r: r + 'deg', w: w + 'px', h: h + 'px', d: cd, fx: (i % 2 ? 10 : -8) + 'px', fy: (i % 2 ? -8 : 10) + 'px' })),
-      chipPos: ph ? [] : [[-432, -322, -8, 10], [446, -314, 10, -8], [-452, 352, 8, -10], [456, 358, -10, 8]],
+      chipPos: [],
       clutter: D.map(([k, x, y, dp, tl], i) => { const dx = (x - CX) * scaleR, dy = (y - CY) * scaleR * vk, r0 = Math.hypot(dx, dy), t0 = Math.atan2(dy, dx) * 180 / Math.PI;
         return { k, t0: t0.toFixed(1) + 'deg', r0: r0.toFixed(0) + 'px', tl: tl + 'deg', s: DEP[dp][0], o: DEP[dp][1], dt: (150 + rnd() * 70).toFixed(0) + 'deg',
           d: (1.38 + (r0 / (ph ? 420 : 720)) * .62 + rnd() * .05).toFixed(2) + 's', du: (1.15 + rnd() * .18).toFixed(2) + 's', fi: (0.05 + i * 0.045).toFixed(2) + 's', bd: (3.6 + rnd() * 2).toFixed(1) + 's' }; })
@@ -252,17 +263,19 @@ JS = r'''
     const D = this.hhD, X = this.hhText(L), T = __T__;
     let n = 0; const w = (t, c) => ({ t, c: c || 'inherit', d: (T + .62 + (n++) * 0.09).toFixed(2) + 's' });
     const pi = this.state.pi || 0, bn = L(0, 1) === 1;
-    const WORDS = bn ? ['দোকান', 'ক্যাফে', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a café', 'an event', 'a channel'];
+    const WORDS = bn ? ['দোকান', 'রেস্টুরেন্ট', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a restaurant', 'an event', 'a channel'];
     const d0 = w('').d, d1 = w('').d, d2 = w('').d;
     // Bangla letters join into one shape, so Bangla rolls in as a whole word; English rolls letter by letter
     const word = bn ? [{ t: WORDS[pi % 4], d: '0s' }] : Array.from(WORDS[pi % 4]).map((t, i) => ({ t, d: (i * 0.022).toFixed(3) + 's' }));
     const p2 = L("We'll show you its website.", 'আমরা দেখাব তার ওয়েবসাইট।').split(' ');
     const l2 = p2.map((t, i) => w(t, i === p2.length - 1 ? '#C8FF3D' : ''));
+    const CL = [[L('Online shop', 'অনলাইন শপ'), L('bKash checkout', 'বিকাশ চেকআউট')], [L('Restaurant', 'রেস্টুরেন্ট'), L('Bookings + orders', 'বুকিং + অর্ডার')], [L('Creator', 'ক্রিয়েটর'), L('Reels + stats', 'রিলস + স্ট্যাটস')], [L('Event', 'ইভেন্ট'), L('Tickets + QR', 'টিকিট + QR')]];
     const chipT = [L('New order · ৳1,450', 'নতুন অর্ডার · ৳১,৪৫০'), L('Table booked', 'টেবিল বুকড'), L('1.7M views', '১৭ লাখ ভিউ'), L('QR check-in', 'QR চেক-ইন')];
     return {
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
-      stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, cards: D.cards, l2,
-      pre: L('Run', 'আপনার'), post: L('?', 'আছে?'), postGap: bn ? '.22em' : '.02em', preD: bn && ph ? 'block' : 'inline', d0, d1, d2, word, rcls: (this.state.pk || 0) % 2 ? 'hh-rin2' : 'hh-rin1',
+      stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, l2,
+      cards: D.cards.map((c, i) => ({ ...c, n: CL[i][0], s: CL[i][1] })),
+      pre: L('Run', 'আপনার'), post: L('?', 'আছে?'), postGap: bn ? '.22em' : '.02em', preD: ph ? 'block' : 'inline', d0, d1, d2, word, rcls: (this.state.pk || 0) % 2 ? 'hh-rin2' : 'hh-rin1',
       cy: D.cy,
       chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: (dy + 380 - parseInt(D.cy, 10)) + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
       clutter: D.clutter.map((c) => Object.assign({}, X[c.k], c)),
@@ -292,6 +305,7 @@ JS = r'''
       if (this.hhGo(href.slice(1), href)) ev.preventDefault();
     };
     document.addEventListener('click', this.hhClick);
+    this.hhGlow();
     if (!this.hhSeen && !this.state.hhSkip) {
       try { window.__webboHold = true; } catch (e) {}
       // the business word holds still while the hero lands, then starts rotating 4.5 s later
@@ -379,11 +393,32 @@ JS = r'''
     this.hhGlide = requestAnimationFrame(step);
     return true;
   }
+  hhGlow() {
+    const top = document.getElementById('top'); if (!top) return;
+    let mx = null, my = null, tx = 0, ty = 0, last = performance.now(), t = 0, seen = true, fine = false;
+    try { fine = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) {}
+    let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.hhGlowMove = (e) => { tx = e.clientX; ty = e.clientY; this.hhGlowAt = performance.now(); };
+    if (fine) top.addEventListener('pointermove', this.hhGlowMove, { passive: true });
+    try { this.hhGlowIO = new IntersectionObserver((es) => { seen = es[0].isIntersecting; }); this.hhGlowIO.observe(top); } catch (e) {}
+    const step = (now) => {
+      this.hhGlowRaf = requestAnimationFrame(step);
+      if (!seen || document.hidden || now - last < 30) return;
+      const dt = Math.min(.1, (now - last) / 1000); last = now; t += dt;
+      const b = top.getBoundingClientRect();
+      if (!fine || !this.hhGlowAt || now - this.hhGlowAt > 2500) { if (reduce) return; tx = b.left + b.width * (.5 + Math.cos(t * .45) * .5); ty = b.top + b.height * (.45 + Math.sin(t * .8) * .38); }
+      if (mx === null) { mx = tx; my = ty; }
+      mx += (tx - mx) * Math.min(1, dt * 6); my += (ty - my) * Math.min(1, dt * 6);
+      top.querySelectorAll('.hh-c4').forEach((c) => { const r = c.getBoundingClientRect(), k = c.offsetWidth ? r.width / c.offsetWidth : 1;
+        c.style.setProperty('--gx', ((mx - r.left) / k).toFixed(0) + 'px'); c.style.setProperty('--gy', ((my - r.top) / k).toFixed(0) + 'px'); });
+    };
+    this.hhGlowRaf = requestAnimationFrame(step);
+  }
   hhStop() {
     if (this.hhSkipFn) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
     this.hhSkipFn = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
   }
-  hhUnmount() { try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
+  hhUnmount() { try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); cancelAnimationFrame(this.hhGlowRaf); if (this.hhGlowIO) this.hhGlowIO.disconnect(); try { const tp = document.getElementById('top'); if (tp && this.hhGlowMove) tp.removeEventListener('pointermove', this.hhGlowMove); } catch (e) {} this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
   hhStreams() {
     // the disk's gas: thin streams that wave and ripple where each piece falls in
     const NS = 'http://www.w3.org/2000/svg', T = __T__;

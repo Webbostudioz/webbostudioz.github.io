@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaash · Restaurant site (Webbo concept demo)</title>
+<meta name="description" content="A concept restaurant site by Webbo: menu, tasting menu, table booking, online ordering and private dining, in English and Bangla.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C110F;--bg2:#111815;--ink:#EFE6D3;--mute:#9EA79F;--line:rgba(239,230,211,.11);--gold:#E6B04A;--chili:#C8462F;--leaf:#6F8F4E;--card:#141C18}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang="bn"] body{font-family:"Hind Siliguri",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:Fraunces,"Tiro Bangla",Georgia,serif;font-optical-sizing:auto;letter-spacing:-.02em}
+html[lang="bn"] .serif{font-family:"Tiro Bangla",Fraunces,serif;letter-spacing:0}
+.cap{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+html[lang="bn"] .cap{letter-spacing:.04em;font-size:13.5px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+nav.top{position:fixed;left:0;right:0;top:0;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(12,17,15,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+nav.top .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:32px;letter-spacing:-.03em}
+.brand span{font-family:"Tiro Bangla",serif;color:var(--gold);font-size:18px}
+.links{display:flex;gap:28px;font-size:14.5px;color:#C9C4B7}
+.links a{position:relative;padding:6px 0}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.nr{display:flex;align-items:center;gap:10px}
+.lang{position:relative;display:flex;padding:3px;border-radius:999px;border:1px solid var(--line)}
+.lang button{position:relative;z-index:1;width:42px;height:32px;border:0;border-radius:999px;background:transparent;font-size:12.5px;font-weight:700;color:var(--mute);transition:color .3s}
+.lang button.on{color:#10150F}
+.lang i{position:absolute;top:3px;bottom:3px;width:42px;border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.34,1.4,.64,1)}
+.star{position:relative;display:inline-flex;padding:1.5px;border-radius:999px;overflow:hidden;isolation:isolate}
+.star:before{content:"";position:absolute;left:50%;top:50%;width:180%;aspect-ratio:1;translate:-50% -50%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 250deg,rgba(230,176,74,.7) 310deg,#FFF3D6 340deg,transparent 355deg);animation:orb 3.4s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;border:0;font-weight:600;font-size:15px;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .3s}
+.btn.gold{background:var(--gold);color:#1A1306}
+.btn.dark{background:#141B17;color:var(--ink)}
+.btn.line{background:transparent;border:1px solid rgba(239,230,211,.24);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.menubtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;isolation:isolate;padding:110px 0 70px}
+.rays{position:absolute;inset:-20% -10% auto;height:120%;z-index:-2;background:conic-gradient(from 200deg at 70% -10%,transparent 0deg,rgba(230,176,74,.16) 12deg,transparent 22deg,rgba(230,176,74,.1) 34deg,transparent 46deg,rgba(230,176,74,.14) 60deg,transparent 74deg);filter:blur(18px);animation:sway 14s ease-in-out infinite alternate;transform-origin:70% 0}
+@keyframes sway{to{transform:rotate(6deg) scale(1.05)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 72% 46%,rgba(230,176,74,.12),transparent 70%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%}
+h1{margin:18px 0 0;font-size:clamp(52px,6.8vw,104px);line-height:.98;font-weight:400}
+h1 em{font-style:italic;color:var(--gold)}
+h1 .w{display:inline-block;filter:blur(14px);opacity:0;transform:translateY(18px);animation:blurin 1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes blurin{to{filter:blur(0);opacity:1;transform:none}}
+.lede{margin:24px 0 0;max-width:470px;color:#C9C4B7;font-size:17px;line-height:1.65}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.open{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;font-size:13px;color:#C9C4B7}
+.open span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.open .live:before{content:"";width:7px;height:7px;border-radius:50%;background:#7BD88F;box-shadow:0 0 10px #7BD88F}
+.plate-stage{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:center}
+.plate-stage .ringt{position:absolute;inset:0;animation:spin 36s linear infinite}
+.ringt text{font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;letter-spacing:5px;fill:rgba(239,230,211,.55)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.plate-stage .pl{position:absolute;inset:13%;animation:spin 90s linear infinite reverse;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+.special{position:absolute;right:-2%;bottom:10%;width:230px;padding:16px;border-radius:20px;background:rgba(20,28,24,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px)}}
+.special b{display:block;margin:6px 0 4px;font-family:Fraunces,"Tiro Bangla",serif;font-size:20px;font-weight:600}
+.special small{color:var(--mute);line-height:1.5;display:block}
+.special .pr{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.special .pr button{width:34px;height:34px;border-radius:50%;border:0;background:var(--gold);color:#1A1306;font-size:18px}
+
+/* story: words light up */
+.story{padding:120px 0}
+.story p{margin:0;font-size:clamp(30px,3.8vw,54px);line-height:1.2;font-weight:400;max-width:1100px}
+.story .wd{color:rgba(239,230,211,.16);transition:color .4s}
+.story .wd.on{color:var(--ink)}
+.story .wd.g.on{color:var(--gold);font-style:italic}
+
+section.sec{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sh h2{margin:12px 0 0;font-size:clamp(44px,5.6vw,80px);line-height:1;font-weight:400}
+.sh h2 em{font-style:italic;color:var(--gold)}
+.sh p{margin:0;max-width:400px;color:var(--mute);line-height:1.65}
+
+/* flowing menu */
+.fm{border-top:1px solid var(--line)}
+.fr{position:relative;overflow:hidden;border-bottom:1px solid var(--line);cursor:pointer}
+.fr .lab{display:flex;justify-content:space-between;align-items:center;padding:30px 6px;font-size:clamp(34px,4.6vw,64px);line-height:1;transition:opacity .3s}
+.fr .lab small{font-family:Inter,"Hind Siliguri",sans-serif;font-size:14px;color:var(--mute);letter-spacing:0}
+.fr .mq{position:absolute;inset:0;background:var(--gold);color:#1A1306;display:flex;align-items:center;transform:translateY(101%);transition:transform .55s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.fr .mq .trk{display:flex;width:max-content;white-space:nowrap;animation:mq 18s linear infinite}
+.fr .mq span{flex-shrink:0;font-size:clamp(28px,3.4vw,46px);padding:0 22px;font-style:italic}
+.fr .mq i{flex-shrink:0;width:54px;height:54px;border-radius:50%;margin:0 10px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (hover:hover){.fr:hover .mq{transform:none}.fr.from-top:hover .mq{transform:none}}
+.fr.tap .mq{transform:none}
+.fr.from-top .mq{transform:translateY(-101%)}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:6px 48px;max-height:0;overflow:hidden;transition:max-height .7s cubic-bezier(.16,1,.3,1)}
+.dishes.on{max-height:900px}
+.dishes .inner{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 48px;padding:26px 6px 40px}
+.dsh{display:grid;grid-template-columns:62px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.dsh svg{width:62px;height:62px}
+.dsh b{font-family:Fraunces,"Tiro Bangla",serif;font-weight:600;font-size:19px}
+.dsh small{display:block;margin-top:4px;color:var(--mute);line-height:1.45}
+.dsh .tg{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);font:600 10.5px Inter,sans-serif;color:var(--gold);vertical-align:3px}
+.dsh .pr{display:flex;align-items:center;gap:10px;font-weight:700}
+.add{width:34px;height:34px;border-radius:50%;border:1px solid rgba(230,176,74,.5);background:transparent;color:var(--gold);font-size:18px;transition:all .2s}
+.add:hover{background:var(--gold);color:#1A1306}
+
+/* tasting stepper */
+.tasting{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tplate{position:relative;aspect-ratio:1;max-width:500px;width:100%;justify-self:center}
+.tplate .pl{position:absolute;inset:0;transition:opacity .5s,transform .8s cubic-bezier(.34,1.3,.64,1)}
+.tplate .pl.out{opacity:0;transform:rotate(-40deg) scale(.85)}
+.steps{display:flex;gap:6px;margin:24px 0}
+.steps button{flex:1;height:6px;border:0;border-radius:9px;background:rgba(239,230,211,.12);padding:0;position:relative;overflow:hidden}
+.steps button i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.steps button.on i{transform:scaleX(1)}
+.course{min-height:170px}
+.course .n{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.14em}
+.course h3{margin:10px 0 10px;font-size:40px;font-weight:400;line-height:1.05}
+.course p{margin:0;color:var(--mute);line-height:1.65;max-width:460px}
+.course .anim{animation:cin .6s cubic-bezier(.16,1,.3,1)}
+@keyframes cin{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+/* reserve */
+.res{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.panel{border-radius:30px;background:var(--card);border:1px solid var(--line);padding:32px}
+.lbl{display:block;margin:22px 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+html[lang="bn"] .lbl{letter-spacing:0;font-size:13.5px}
+.lbl:first-child{margin-top:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.days button,.times button,.occ button{border:1px solid var(--line);background:transparent;border-radius:14px;color:#D6D0C3;transition:all .2s}
+.days button{padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.days button b{font-size:20px;font-family:Fraunces,serif;font-weight:600}
+.days button.on,.times button.on,.occ button.on{background:var(--gold);border-color:var(--gold);color:#1A1306}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.times button{height:44px;font-weight:600;font-size:13.5px}
+.times button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.guests{display:flex;align-items:center;gap:18px}
+.guests output{font-family:Fraunces,serif;font-size:44px;min-width:2ch;text-align:center;display:inline-block;transition:transform .4s cubic-bezier(.34,1.8,.64,1)}
+.guests output.pop{transform:scale(1.18)}
+.es{position:relative;flex:1;height:44px;touch-action:none;cursor:grab}
+.es .tr{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:9px;background:rgba(239,230,211,.12);transition:transform .35s cubic-bezier(.34,1.6,.64,1)}
+.es .fl{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--gold)}
+.es .kn{position:absolute;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(230,176,74,.2)}
+.occ{display:flex;flex-wrap:wrap;gap:8px}
+.occ button{height:40px;padding:0 14px;font-weight:600;font-size:13.5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:#0E1512;color:var(--ink);padding:0 16px;font:inherit;outline:none;transition:border-color .2s}
+.fields input:focus{border-color:var(--gold)}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.sum span{color:#C9C4B7;font-size:14px;line-height:1.5}
+.ok{display:none;text-align:center;padding:40px 10px}
+.ok.on{display:block;animation:cin .6s cubic-bezier(.16,1,.3,1)}
+.ok .t{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--gold);color:#1A1306;display:grid;place-items:center;font-size:34px}
+.err{color:#F08A74;font-size:13px;margin-top:10px;min-height:18px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bx{position:relative;border-radius:28px;background:var(--card);border:1px solid var(--line);padding:28px;overflow:hidden;min-height:230px;isolation:isolate}
+.bx:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(320px circle at var(--x,50%) var(--y,50%),rgba(230,176,74,.9),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .3s;pointer-events:none}
+.bento:hover .bx:after{opacity:1}
+.bx.w2{grid-column:span 2}
+.bx .k{font-family:Fraunces,serif;font-size:56px;color:var(--gold);line-height:1}
+.bx h3{margin:14px 0 8px;font-size:24px;font-weight:400}
+.bx p{margin:0;color:var(--mute);line-height:1.6}
+.bx.gold{background:var(--gold);color:#1A1306}.bx.gold p{color:rgba(26,19,6,.72)}.bx.gold .k{color:#1A1306}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.map{position:relative;border-radius:30px;overflow:hidden;min-height:380px;background:#16201B;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:56%;top:44%;transform:translate(-50%,-100%)}
+.pin b{display:block;padding:8px 12px;border-radius:12px;background:var(--gold);color:#1A1306;font-family:Fraunces,serif;font-style:italic;font-weight:600;white-space:nowrap}
+.pin:after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border-radius:50%;background:var(--gold);box-shadow:0 0 0 8px rgba(230,176,74,.25),0 0 0 18px rgba(230,176,74,.1);animation:ping 2s ease-out infinite}
+@keyframes ping{50%{box-shadow:0 0 0 12px rgba(230,176,74,.15),0 0 0 26px rgba(230,176,74,0)}}
+.hours{width:100%;border-collapse:collapse;margin-top:10px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line);color:#D6D0C3}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--gold);font-weight:600}
+
+footer{padding:90px 0 40px;border-top:1px solid var(--line);overflow:hidden}
+.giant{font-family:Fraunces,serif;font-style:italic;font-size:clamp(120px,22vw,320px);line-height:.85;letter-spacing:-.05em;text-align:center;background:linear-gradient(180deg,rgba(230,176,74,.42),rgba(230,176,74,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.fr2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:26px;color:var(--mute);font-size:13px}
+.webbo{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--ink);color:#10150F;font-weight:700;font-size:13px}
+.webbo i{width:7px;height:7px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 2px #10150F}
+
+/* order sheet */
+.ordbtn{position:fixed;z-index:35;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;height:54px;padding:0 10px 0 20px;border-radius:999px;border:0;background:var(--gold);color:#1A1306;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.4);visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .5s cubic-bezier(.34,1.5,.64,1),visibility .5s}
+.ordbtn.on{visibility:visible;transform:none}
+.ordbtn b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#1A1306;color:var(--gold)}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:70;right:0;top:0;bottom:0;width:min(420px,100%);background:#101713;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.sheet .hd b{font-family:Fraunces,"Tiro Bangla",serif;font-size:28px;font-weight:400}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:16px}
+.oi{flex:1;overflow:auto;padding:6px 24px}
+.ol{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ol .q{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.ol .q button{width:30px;height:30px;border:0;background:transparent}
+.of{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.seg button{height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:#D6D0C3;font-weight:600;font-size:13px}
+.seg button.on{border-color:var(--gold);background:rgba(230,176,74,.14);color:var(--ink)}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700}
+.demo{position:fixed;z-index:30;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(16,23,19,.9);border:1px solid var(--line);font-size:12px;color:#C9C4B7}
+.demo i{width:7px;height:7px;border-radius:50%;background:#C8FF3D}
+.toast{position:fixed;z-index:80;left:50%;top:86px;visibility:hidden;transform:translate(-50%,30px);opacity:0;padding:13px 18px;border-radius:14px;background:var(--ink);color:#10150F;font-weight:600;font-size:14px;transition:all .4s cubic-bezier(.34,1.5,.64,1)}
+.toast.on{visibility:visible;opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width: 960px){
+  .hero .wrap,.tasting,.res,.visit{grid-template-columns:1fr}
+  .plate-stage{max-width:440px}
+  .bento{grid-template-columns:1fr 1fr}
+  .dishes .inner{grid-template-columns:1fr}
+}
+@media (max-width: 767px){
+  .wrap{padding:0 18px}
+  .links{display:none}
+  .menubtn{display:grid;place-items:center}
+  nav.top .wrap{height:64px}
+  .brand b{font-size:26px}.brand span{font-size:15px}
+  .nr .star{display:none}
+  .lang button{width:38px}.lang i{width:38px}
+  .hero{padding:96px 0 50px;min-height:0}
+  h1{font-size:clamp(44px,13vw,64px)}
+  .lede{font-size:16px}
+  .plate-stage{margin-bottom:26%}
+  .special{left:7%;right:7%;bottom:-24%;width:auto;animation:none}
+  .story{padding:70px 0}
+  .story p{font-size:28px}
+  section.sec{padding:70px 0}
+  .fr .lab{padding:22px 2px}
+  .fr .lab small{display:none}
+  .dsh{grid-template-columns:52px 1fr auto;gap:12px}.dsh svg{width:52px;height:52px}
+  .dsh b{font-size:17px}
+  .panel{padding:20px;border-radius:24px}
+  .days{gap:5px}.days button{padding:8px 0;font-size:10.5px}.days button b{font-size:17px}
+  .times{grid-template-columns:repeat(3,1fr)}
+  .fields{grid-template-columns:1fr}
+  .sum{flex-direction:column;align-items:stretch}
+  .bento{grid-template-columns:1fr}.bx.w2{grid-column:auto}
+  .course h3{font-size:32px}
+  .demo{display:none}
+  .ordbtn{left:18px;right:18px;justify-content:space-between}
+}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}h1 .w{filter:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kaash home"><b>Kaash</b><span>কাশ</span></a>
+    <div class="links"><a href="#menu" data-t="nMenu">Menu</a><a href="#tasting" data-t="nTasting">Tasting menu</a><a href="#reserve" data-t="nReserve">Reserve</a><a href="#private" data-t="nPrivate">Private dining</a><a href="#visit" data-t="nVisit">Visit</a></div>
+    <div class="nr">
+      <div class="lang" role="group" aria-label="Language"><i id="langThumb"></i><button class="on" data-l="en">EN</button><button data-l="bn">বাং</button></div>
+      <span class="star"><a class="btn gold" href="#reserve" style="height:44px;padding:0 18px" data-t="bookBtn">Book a table</a></span>
+      <button class="menubtn" id="menuBtn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="cap" data-t="heroCap">Modern Bangladeshi kitchen · Gulshan 2</div>
+      <h1 class="serif" id="h1"></h1>
+      <p class="lede" data-t="heroLede">Hilsa in mustard, slow-cooked kala bhuna and bhorta made by hand, cooked with the care of a fine dining kitchen. Dinner every night.</p>
+      <div class="row"><span class="star"><a class="btn gold" href="#reserve" data-t="heroBook">Reserve a table →</a></span><a class="btn line" href="#menu" data-t="heroMenu">See the menu</a></div>
+      <div class="open"><span class="live" data-t="openNow">Open tonight · 6 pm – 11 pm</span><span data-t="heroArea">Road 00, Gulshan 2</span></div>
+    </div>
+    <div class="plate-stage" aria-hidden="true">
+      <svg class="ringt" viewBox="0 0 500 500"><defs><path id="rp" d="M250 250 m-232 0 a232 232 0 1 1 464 0 a232 232 0 1 1 -464 0"/></defs><text><textPath href="#rp">KAASH ✦ GULSHAN 2 ✦ DINNER FROM 6 PM ✦ RIVERS · FIRE · BHORTA ✦ </textPath></text></svg>
+      <div class="pl" id="heroPlate"></div>
+      <div class="special"><span class="cap" data-t="spCap">Tonight's special</span><b data-t="spName">Smoked hilsa in mustard</b><small data-t="spDesc">Padma hilsa, kasundi, green chilli, steamed rice</small><div class="pr"><span data-p="1850">৳1,850</span><button data-add="ilish" aria-label="Add to order">+</button></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="story" aria-label="About Kaash"><div class="wrap"><p class="serif" id="story"></p></div></section>
+
+<section class="sec" id="menu" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv"><div><div class="cap" data-t="mCap">The menu</div><h2 class="serif" data-t="mTitle" data-html="1">Four ways <em>in</em></h2></div><p data-t="mSub">Open a section to see the dishes. Order for pickup or delivery, and pay with bKash, Nagad or card.</p></div>
+    <div class="fm rv" id="fm"></div>
+  </div>
+</section>
+
+<section class="sec" id="tasting" style="background:var(--bg2)">
+  <div class="wrap tasting">
+    <div class="tplate" id="tplate"></div>
+    <div>
+      <div class="cap" data-t="tCap">Tasting menu · 7 courses</div>
+      <h2 class="serif" style="font-size:clamp(44px,5.6vw,80px);line-height:1;font-weight:400;margin:12px 0 0" data-t="tTitle" data-html="1">A river <em>to</em> the sea</h2>
+      <div class="steps" id="steps"></div>
+      <div class="course" id="course"></div>
+      <div class="row" style="margin-top:18px"><button class="btn gold" id="nextC" data-t="tNext">Next course →</button><span style="align-self:center;color:var(--mute)" data-t="tPrice">৳4,500 per person · Thursday to Saturday</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reserve">
+  <div class="wrap res">
+    <div class="rv">
+      <div class="cap" data-t="rCap">Reservations</div>
+      <h2 class="serif" style="font-size:clamp(44px,5.6vw,80px);line-height:1;font-weight:400;margin:12px 0 18px" data-t="rTitle" data-html="1">Book a <em>table</em></h2>
+      <p style="color:var(--mute);line-height:1.7;max-width:400px" data-t="rSub">Pick a night, a time and how many of you are coming. We hold the table and confirm on WhatsApp within the hour.</p>
+    </div>
+    <div class="panel rv" id="resPanel">
+      <div id="resForm">
+        <span class="lbl" data-t="rDay">Night</span><div class="days" id="days"></div>
+        <span class="lbl" data-t="rTime">Time</span><div class="times" id="times"></div>
+        <span class="lbl" data-t="rGuests">Guests</span><div class="guests"><output id="gOut">2</output><div class="es" id="es" role="slider" tabindex="0" aria-label="Guests" aria-valuemin="1" aria-valuemax="12" aria-valuenow="2"><div class="tr" id="esTr"><div class="fl" id="esFl"></div></div><div class="kn" id="esKn"></div></div></div>
+        <span class="lbl" data-t="rOcc">Occasion (optional)</span><div class="occ" id="occ"></div>
+        <span class="lbl" data-t="rYou">Your details</span><div class="fields"><input id="fName" autocomplete="name" data-ph="phName" placeholder="Name"><input id="fPhone" inputmode="tel" autocomplete="tel" data-ph="phPhone" placeholder="WhatsApp number (01XXXXXXXXX)"></div>
+        <div class="err" id="err" role="alert"></div>
+        <div class="sum"><span id="sumTxt"></span><span class="star"><button class="btn gold" id="confirm" data-t="rConfirm">Hold my table</button></span></div>
+      </div>
+      <div class="ok" id="ok"><div class="t">✓</div><div class="serif" style="font-size:36px" data-t="okT">Table held</div><p style="color:var(--mute);line-height:1.6" id="okTxt"></p><button class="btn line" id="again" data-t="okAgain">Book another</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="private" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><div><div class="cap" data-t="pCap">Private dining & events</div><h2 class="serif" data-t="pTitle" data-html="1">Bigger <em>tables</em></h2></div><p data-t="pSub">For birthdays, office dinners and family events. Tell us the date and we'll plan the menu with you.</p></div>
+    <div class="bento rv" id="bento">
+      <div class="bx w2 gold"><div class="k">20</div><h3 data-t="b1t">The private room</h3><p data-t="b1p">A room of its own for up to 20 guests, with a set menu and a host for the night.</p></div>
+      <div class="bx"><div class="k">8</div><h3 data-t="b2t">Chef's table</h3><p data-t="b2p">Eight seats at the kitchen pass, watching every course being made.</p></div>
+      <div class="bx"><div class="k">✦</div><h3 data-t="b3t">Office dinners</h3><p data-t="b3p">One bill, a fixed menu and an invoice for your company.</p></div>
+      <div class="bx w2"><div class="k">৳</div><h3 data-t="b4t">Holud & family events</h3><p data-t="b4p">Outside catering with our own team, from 50 to 300 guests, anywhere in Dhaka.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="visit" style="padding-top:20px">
+  <div class="wrap visit">
+    <div class="map rv" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><rect width="600" height="400" fill="#16201B"/><path d="M-20 300 C120 260 220 340 360 300 S560 250 640 280 L640 420 L-20 420Z" fill="#1E3A3A" opacity=".8"/>
+      <g stroke="#2A3630" stroke-width="16" fill="none"><path d="M0 120 H600"/><path d="M0 220 H600"/><path d="M140 0 V400"/><path d="M330 0 V400"/><path d="M470 0 V400"/></g><g stroke="#3A4A42" stroke-width="5" fill="none"><path d="M0 170 H600"/><path d="M240 0 V400"/><path d="M400 0 V400"/></g>
+      <rect x="160" y="30" width="60" height="70" rx="6" fill="#22302A"/><rect x="350" y="140" width="100" height="60" rx="6" fill="#22302A"/><rect x="490" y="30" width="80" height="70" rx="6" fill="#22302A"/><text x="40" y="350" fill="#5C7A70" font-family="Inter" font-size="14">Gulshan Lake</text></svg>
+      <div class="pin"><b>Kaash</b></div></div>
+    <div class="panel rv">
+      <div class="cap" data-t="vCap">Visit</div>
+      <h2 class="serif" style="font-size:44px;font-weight:400;margin:12px 0 6px" data-t="vTitle">Come hungry</h2>
+      <p style="color:var(--mute);line-height:1.6;margin:0" data-t="vAddr">House 00, Road 00, Gulshan 2, Dhaka · 3 minutes from the lake</p>
+      <table class="hours" id="hours"></table>
+      <div class="row" style="margin-top:20px"><a class="btn gold" href="#visit" data-t="vDir">Get directions</a><a class="btn line" href="#reserve" data-t="vCall">Book instead</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="giant" aria-hidden="true">Kaash</div>
+    <div class="fr2"><span data-t="fLine">Kaash · Gulshan 2, Dhaka · Dinner every night · bKash · Nagad · Card</span><a class="webbo" href="https://webbostudioz.github.io/" data-t="fWebbo">Concept site by Webbo <i></i></a></div>
+    <p style="margin:22px 0 0;color:#68716B;font-size:12px" data-t="fNote">Kaash is a made-up restaurant. This is a demo to show what Webbo can build: bookings and orders here are not real and nothing is charged.</p>
+  </div>
+</footer>
+
+<div class="demo"><i></i><span data-t="demoChip">Concept demo by Webbo</span></div>
+<button class="ordbtn" id="ordBtn"><span data-t="yourOrder">Your order</span><b id="ordN">0</b></button>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" aria-label="Your order">
+  <div class="hd"><b data-t="yourOrder">Your order</b><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="oi" id="oi"></div>
+  <div class="of" id="of">
+    <div class="seg" id="mode"><button class="on" data-m="pick" data-t="pickup">Pickup</button><button data-m="del" data-t="delivery">Delivery</button></div>
+    <div class="seg four" id="pay"><button class="on">bKash</button><button data-t="nagad">Nagad</button><button data-t="card">Card</button><button data-t="cod">Cash</button></div>
+    <div class="tot"><span data-t="total">Total</span><span id="oTot">৳0</span></div>
+    <button class="btn gold" id="oPlace" data-t="placeOrder">Place order</button>
+  </div>
+  <div class="ok" id="oDone"><div class="t">✓</div><div class="serif" style="font-size:32px" data-t="oDoneT">Order placed</div><p style="color:var(--mute);line-height:1.6" data-t="oDoneP">In a real restaurant site the kitchen would get it now. This is a demo, so nothing was charged.</p></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  let L = 'en'; try { L = localStorage.getItem('kaash-lang') === 'bn' ? 'bn' : 'en'; } catch (e) {}
+  const BN_D = '০১২৩৪৫৬৭৮৯';
+  const num = (n) => { const s = n.toLocaleString('en-US'); return L === 'bn' ? s.replace(/\d/g, (d) => BN_D[d]) : s; };
+  const tk = (n) => '৳' + num(n);
+  const T = (en, bn) => (L === 'bn' ? bn : en);
+
+  // ---------- plates (SVG, top-down)
+  let pid = 0;
+  const plate = (k) => { const id = ++pid;
+    const rim = `<defs><radialGradient id="pr${id}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#F7F1E6"/><stop offset=".78" stop-color="#E9E0CF"/><stop offset="1" stop-color="#B9AE98"/></radialGradient><radialGradient id="sh${id}" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="196" fill="url(#pr${id})"/><circle cx="200" cy="200" r="150" fill="#FBF7EF"/><circle cx="200" cy="200" r="150" fill="url(#sh${id})"/>`;
+    const dots = (c, pts) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+    const leaves = (pts) => pts.map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="4.5" fill="#4E7A35" transform="rotate(${a} ${x} ${y})"/>`).join('');
+    const F = {
+      ilish: `<path d="M106 204 C106 142 168 108 222 116 C284 126 304 184 292 230 C280 282 216 302 168 288 C124 276 106 246 106 204Z" fill="#DDA226"/><path d="M128 196 C138 156 188 136 232 146 C272 158 284 196 270 234" fill="none" stroke="#F2C95E" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+        ${[[166, 184, -14], [236, 176, 18], [204, 246, 4]].map(([x, y, a]) => `<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="40" ry="28" fill="#C7CED2"/><ellipse cx="${x}" cy="${y}" rx="33" ry="22" fill="#F0E2C8"/><path d="M${x - 30} ${y} H${x + 30}" stroke="#E3CFA8" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="#D9C7A4"/><circle cx="${x}" cy="${y}" r="2.5" fill="#B9A57E"/><path d="M${x - 33} ${y - 4} q33 -22 66 0" stroke="#E6A92E" stroke-width="5" fill="none" opacity=".55"/></g>`).join('')}
+        <path d="M150 232 q22 -6 40 6" stroke="#3F8A2C" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M250 214 q16 12 10 30" stroke="#3F8A2C" stroke-width="7" fill="none" stroke-linecap="round"/>${dots('#F7D774', [[140, 210, 5], [262, 150, 4], [190, 140, 4.5], [246, 266, 3.5]])}`,
+      bhuna: `<path d="M106 206 C104 146 164 108 220 116 C284 126 304 186 292 230 C280 282 214 300 166 286 C124 274 108 246 106 206Z" fill="#5A2E1B"/>${[[160, 180, 26], [214, 166, 24], [250, 210, 25], [196, 230, 27], [150, 236, 20], [234, 258, 18]].map(([x, y, r]) => `<rect x="${x - r}" y="${y - r * .8}" width="${r * 2}" height="${r * 1.6}" rx="${r * .5}" fill="#7A3E22"/><rect x="${x - r * .7}" y="${y - r * .6}" width="${r * 1.1}" height="${r * .5}" rx="${r * .25}" fill="#9A5530" opacity=".7"/>`).join('')}${dots('#E8C98A', [[180, 204, 4], [230, 190, 3.5], [206, 252, 4]])}${leaves([[170, 150, 30], [244, 238, -20], [200, 196, 70]])}`,
+      bhorta: `${[[150, 160, '#D9762B', '#E9954E'], [250, 160, '#6E8E3E', '#8FAE5A'], [200, 250, '#E7DCC3', '#F4ECDA']].map(([x, y, a, b]) => `<circle cx="${x}" cy="${y}" r="52" fill="${a}"/><path d="M${x - 30} ${y - 10} q30 -26 60 0" stroke="${b}" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}${dots('#C8462F', [[150, 160, 6], [262, 150, 4], [192, 246, 5]])}${leaves([[236, 176, 20], [212, 268, -30]])}`,
+      doi: `<circle cx="200" cy="200" r="120" fill="#A8552C"/><circle cx="200" cy="200" r="104" fill="#F2E6CF"/><circle cx="200" cy="200" r="104" fill="#E9D6AE" opacity=".5"/><path d="M128 210 q72 -40 144 0" stroke="#E3C789" stroke-width="10" fill="none" stroke-linecap="round"/>${dots('#7A4A1E', [[180, 182, 4], [224, 220, 3], [206, 170, 3]])}`,
+      shutki: `<path d="M120 200 C120 150 170 120 220 124 C276 130 296 176 286 220 C276 270 220 292 172 282 C132 274 120 242 120 200Z" fill="#B5652F"/>${[[160, 190], [210, 170], [244, 214], [190, 238]].map(([x, y]) => `<path d="M${x - 24} ${y} q24 -16 48 0 q-24 16 -48 0Z" fill="#D9A066"/>`).join('')}${dots('#C8462F', [[176, 214, 5], [236, 182, 5]])}${leaves([[200, 206, 10], [258, 240, -40]])}`,
+      pitha: `${[[160, 170], [240, 170], [200, 240]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="48" ry="34" fill="#F1E3C4"/><path d="M${x - 40} ${y} q40 -20 80 0" stroke="#E1C98E" stroke-width="5" fill="none"/>`).join('')}<path d="M118 120 q82 60 164 0" stroke="#7A4A1E" stroke-width="7" fill="none" stroke-linecap="round" opacity=".9"/>${dots('#7A4A1E', [[200, 200, 5], [176, 214, 3]])}`,
+      rice: `<ellipse cx="200" cy="206" rx="96" ry="84" fill="#F6F1E4"/>${[...Array(40)].map((_, i) => `<ellipse cx="${130 + (i * 37) % 140}" cy="${150 + (i * 53) % 110}" rx="7" ry="2.6" fill="#E6DDC8" transform="rotate(${(i * 47) % 180} ${130 + (i * 37) % 140} ${150 + (i * 53) % 110})"/>`).join('')}${leaves([[200, 160, 20], [222, 166, -30]])}<circle cx="244" cy="236" r="9" fill="#C8462F"/>`,
+    };
+    return `<svg viewBox="0 0 400 400" aria-hidden="true">${rim}${F[k] || F.rice}</svg>`; };
+
+  // ---------- words
+  const W = {
+    nMenu: ['Menu', 'মেনু'], nTasting: ['Tasting menu', 'টেস্টিং মেনু'], nReserve: ['Reserve', 'বুকিং'], nPrivate: ['Private dining', 'প্রাইভেট ডাইনিং'], nVisit: ['Visit', 'ঠিকানা'],
+    bookBtn: ['Book a table', 'টেবিল বুক করুন'], heroCap: ['Modern Bangladeshi kitchen · Gulshan 2', 'আধুনিক বাংলাদেশি রান্নাঘর · গুলশান ২'],
+    heroLede: ['Hilsa in mustard, slow-cooked kala bhuna and bhorta made by hand, cooked with the care of a fine dining kitchen. Dinner every night.', 'সর্ষে ইলিশ, ধীরে রান্না কালা ভুনা আর হাতে বানানো ভর্তা, ফাইন ডাইনিং রান্নাঘরের যত্নে। প্রতি রাতে ডিনার।'],
+    heroBook: ['Reserve a table →', 'টেবিল বুক করুন →'], heroMenu: ['See the menu', 'মেনু দেখুন'], openNow: ['Open tonight · 6 pm – 11 pm', 'আজ রাতে খোলা · সন্ধ্যা ৬টা – রাত ১১টা'], heroArea: ['Road 00, Gulshan 2', 'রোড ০০, গুলশান ২'],
+    spCap: ["Tonight's special", 'আজকের স্পেশাল'], spName: ['Smoked hilsa in mustard', 'স্মোকড সর্ষে ইলিশ'], spDesc: ['Padma hilsa, kasundi, green chilli, steamed rice', 'পদ্মার ইলিশ, কাসুন্দি, কাঁচা মরিচ, ভাত'],
+    mCap: ['The menu', 'মেনু'], mTitle: ['Four ways <em>in</em>', 'চার <em>রকম</em> স্বাদ'], mSub: ['Open a section to see the dishes. Order for pickup or delivery, and pay with bKash, Nagad or card.', 'খাবার দেখতে একটা ভাগ খুলুন। পিকআপ বা ডেলিভারির জন্য অর্ডার করুন, বিকাশ, নগদ বা কার্ডে পেমেন্ট দিন।'],
+    tCap: ['Tasting menu · 7 courses', 'টেস্টিং মেনু · ৭ পদ'], tTitle: ['A river <em>to</em> the sea', 'নদী <em>থেকে</em> সাগর'], tNext: ['Next course →', 'পরের পদ →'], tPrice: ['৳4,500 per person · Thursday to Saturday', 'জনপ্রতি ৳৪,৫০০ · বৃহস্পতি থেকে শনি'],
+    rCap: ['Reservations', 'বুকিং'], rTitle: ['Book a <em>table</em>', 'টেবিল <em>বুক</em> করুন'], rSub: ['Pick a night, a time and how many of you are coming. We hold the table and confirm on WhatsApp within the hour.', 'রাত, সময় আর কতজন আসছেন বেছে নিন। আমরা টেবিল রেখে দেব আর এক ঘণ্টার মধ্যে হোয়াটসঅ্যাপে কনফার্ম করব।'],
+    rDay: ['Night', 'রাত'], rTime: ['Time', 'সময়'], rGuests: ['Guests', 'অতিথি'], rOcc: ['Occasion (optional)', 'উপলক্ষ (ঐচ্ছিক)'], rYou: ['Your details', 'আপনার তথ্য'], rConfirm: ['Hold my table', 'টেবিল রাখুন'],
+    phName: ['Name', 'নাম'], phPhone: ['WhatsApp number (01XXXXXXXXX)', 'হোয়াটসঅ্যাপ নম্বর (01XXXXXXXXX)'], okT: ['Table held', 'টেবিল রাখা হয়েছে'], okAgain: ['Book another', 'আরেকটা বুক করুন'],
+    pCap: ['Private dining & events', 'প্রাইভেট ডাইনিং ও ইভেন্ট'], pTitle: ['Bigger <em>tables</em>', 'বড় <em>আয়োজন</em>'], pSub: ["For birthdays, office dinners and family events. Tell us the date and we'll plan the menu with you.", 'জন্মদিন, অফিস ডিনার আর পারিবারিক অনুষ্ঠানের জন্য। তারিখ জানান, মেনু আমরা একসাথে ঠিক করব।'],
+    b1t: ['The private room', 'প্রাইভেট রুম'], b1p: ['A room of its own for up to 20 guests, with a set menu and a host for the night.', '২০ জন পর্যন্ত অতিথির জন্য আলাদা রুম, সেট মেনু আর রাতভর একজন হোস্টসহ।'],
+    b2t: ["Chef's table", 'শেফস টেবিল'], b2p: ['Eight seats at the kitchen pass, watching every course being made.', 'রান্নাঘরের সামনে আটটা সিট, প্রতিটা পদ বানানো দেখতে দেখতে।'],
+    b3t: ['Office dinners', 'অফিস ডিনার'], b3p: ['One bill, a fixed menu and an invoice for your company.', 'একটা বিল, নির্দিষ্ট মেনু আর আপনার কোম্পানির জন্য ইনভয়েস।'],
+    b4t: ['Holud & family events', 'হলুদ ও পারিবারিক অনুষ্ঠান'], b4p: ['Outside catering with our own team, from 50 to 300 guests, anywhere in Dhaka.', 'নিজেদের টিম দিয়ে বাইরে ক্যাটারিং, ৫০ থেকে ৩০০ অতিথি, ঢাকার যেকোনো জায়গায়।'],
+    vCap: ['Visit', 'ঠিকানা'], vTitle: ['Come hungry', 'খিদে নিয়ে আসুন'], vAddr: ['House 00, Road 00, Gulshan 2, Dhaka · 3 minutes from the lake', 'বাড়ি ০০, রোড ০০, গুলশান ২, ঢাকা · লেক থেকে ৩ মিনিট'], vDir: ['Get directions', 'রাস্তা দেখুন'], vCall: ['Book instead', 'বরং বুক করুন'],
+    fLine: ['Kaash · Gulshan 2, Dhaka · Dinner every night · bKash · Nagad · Card', 'কাশ · গুলশান ২, ঢাকা · প্রতি রাতে ডিনার · বিকাশ · নগদ · কার্ড'], fWebbo: ['Concept site by Webbo <i></i>', 'Webbo-র কনসেপ্ট সাইট <i></i>'],
+    fNote: ['Kaash is a made-up restaurant. This is a demo to show what Webbo can build: bookings and orders here are not real and nothing is charged.', 'কাশ একটা কাল্পনিক রেস্টুরেন্ট। Webbo কী বানাতে পারে দেখানোর জন্য এটা ডেমো: এখানের বুকিং আর অর্ডার আসল নয়, কোনো টাকা কাটা হয় না।'],
+    demoChip: ['Concept demo by Webbo', 'Webbo-র কনসেপ্ট ডেমো'], yourOrder: ['Your order', 'আপনার অর্ডার'], pickup: ['Pickup', 'পিকআপ'], delivery: ['Delivery', 'ডেলিভারি'], nagad: ['Nagad', 'নগদ'], card: ['Card', 'কার্ড'], cod: ['Cash', 'ক্যাশ'],
+    total: ['Total', 'মোট'], placeOrder: ['Place order', 'অর্ডার দিন'], oDoneT: ['Order placed', 'অর্ডার হয়েছে'], oDoneP: ['In a real restaurant site the kitchen would get it now. This is a demo, so nothing was charged.', 'আসল রেস্টুরেন্ট সাইটে রান্নাঘর এখনই অর্ডারটা পেত। এটা ডেমো, তাই কোনো টাকা কাটা হয়নি।'],
+  };
+  const H1 = { en: [['Bangladeshi', 0], ['food,', 0], ['<em>slow', 1], ['cooked</em>', 1], ['for', 0], ['the', 0], ['city.', 0]], bn: [['বাংলাদেশি', 0], ['খাবার,', 0], ['<em>ধীরে', 1], ['রান্না,</em>', 1], ['শহরের', 0], ['জন্য।', 0]] };
+  const STORY = { en: 'We cook the food of Bangladesh’s *rivers* and *villages* — hilsa in mustard, beef kala bhuna, shutki and a dozen bhortas made by hand — with the patience of a *fine dining* kitchen.', bn: 'আমরা রান্না করি বাংলাদেশের *নদী* আর *গ্রামের* খাবার — সর্ষে ইলিশ, গরুর কালা ভুনা, শুঁটকি আর হাতে বানানো ডজনখানেক ভর্তা — *ফাইন ডাইনিং* রান্নাঘরের ধৈর্য নিয়ে।' };
+  const MENU = [
+    { k: ['Starters & bhorta', 'স্টার্টার ও ভর্তা'], n: ['5 dishes', '৫টি পদ'], c: '#D9762B', items: [
+      ['bhorta', ['Bhorta trio', 'ভর্তা ত্রয়ী'], ['Aloo, begun and shutki bhorta with puffed rice', 'আলু, বেগুন আর শুঁটকি ভর্তা, মুড়িসহ'], 650, ['Veg option', 'ভেজ অপশন']],
+      ['pitha', ['Chitoi pitha & duck', 'চিতই পিঠা ও হাঁস'], ['Rice cakes with spiced duck and coriander chutney', 'মসলাদার হাঁস আর ধনেপাতার চাটনির সাথে চিতই পিঠা'], 780, null],
+      ['shutki', ['Loitta fry', 'লইট্টা ফ্রাই'], ['Crisp Bombay duck, kasundi mayo', 'মচমচে লইট্টা, কাসুন্দি মেয়ো'], 720, null]] },
+    { k: ['Rivers & sea', 'নদী ও সাগর'], n: ['4 dishes', '৪টি পদ'], c: '#E1A92A', items: [
+      ['ilish', ['Smoked hilsa in mustard', 'স্মোকড সর্ষে ইলিশ'], ['Padma hilsa, kasundi, green chilli', 'পদ্মার ইলিশ, কাসুন্দি, কাঁচা মরিচ'], 1850, ["Chef's pick", 'শেফের পছন্দ']],
+      ['shutki', ['Chingri malai curry', 'চিংড়ি মালাইকারি'], ['Golda prawns in coconut milk', 'নারকেলের দুধে গলদা চিংড়ি'], 1650, null],
+      ['ilish', ['Rupchanda paturi', 'রূপচাঁদা পাতুরি'], ['Pomfret steamed in banana leaf', 'কলাপাতায় ভাপা রূপচাঁদা'], 1450, null]] },
+    { k: ['Fire & meat', 'আগুন ও মাংস'], n: ['4 dishes', '৪টি পদ'], c: '#7A3E22', items: [
+      ['bhuna', ['Beef kala bhuna', 'গরুর কালা ভুনা'], ['Chittagong style, slow cooked for six hours', 'চাটগাঁইয়া স্টাইলে ছয় ঘণ্টা ধরে রান্না'], 1350, ['Spicy', 'ঝাল']],
+      ['bhuna', ['Mutton rezala', 'খাসির রেজালা'], ['Old Dhaka style, yoghurt and white pepper', 'পুরান ঢাকার স্টাইলে, দই আর সাদা গোলমরিচ'], 1550, null],
+      ['rice', ['Kacchi for two', 'দুজনের কাচ্চি'], ['Basmati, mutton and potato, sealed and dum cooked', 'বাসমতি, খাসি আর আলু, দমে রান্না'], 1900, ['For 2', 'দুজনের']]] },
+    { k: ['Sweets', 'মিষ্টি'], n: ['3 dishes', '৩টি পদ'], c: '#A8552C', items: [
+      ['doi', ['Bogura mishti doi', 'বগুড়ার মিষ্টি দই'], ['Set in a clay pot, palm jaggery', 'মাটির হাঁড়িতে, খেজুরের গুড়'], 380, null],
+      ['pitha', ['Patishapta & kheer', 'পাটিসাপটা ও ক্ষীর'], ['Thin crêpes, coconut and date jaggery', 'পাতলা পাটিসাপটা, নারকেল আর খেজুরের গুড়'], 420, null],
+      ['doi', ['Gur ice cream', 'গুড়ের আইসক্রিম'], ['Made in house with nolen gur', 'নলেন গুড় দিয়ে নিজেরা বানানো'], 450, ['New', 'নতুন']]] },
+  ];
+  const DISHES = {}; MENU.forEach((m) => m.items.forEach((d) => { DISHES[d[1][0]] = d; })); DISHES.ilish = MENU[1].items[0];
+  const COURSES = [
+    ['bhorta', ['First', 'প্রথম'], ['Bhorta on the river bank', 'নদীর পাড়ে ভর্তা'], ['Three bhortas with puffed rice and green chilli oil, to start slow.', 'মুড়ি আর কাঁচা মরিচের তেলের সাথে তিন রকম ভর্তা, ধীরে শুরু করার জন্য।']],
+    ['pitha', ['Second', 'দ্বিতীয়'], ['Chitoi & duck', 'চিতই ও হাঁস'], ['A small rice cake with spiced duck from Sylhet.', 'সিলেটের মসলাদার হাঁসের সাথে ছোট্ট চিতই পিঠা।']],
+    ['shutki', ['Third', 'তৃতীয়'], ['From Cox’s Bazar', 'কক্সবাজার থেকে'], ['Loitta fry with kasundi, the sea in one bite.', 'কাসুন্দির সাথে লইট্টা ফ্রাই, এক কামড়ে সাগর।']],
+    ['ilish', ['Fourth', 'চতুর্থ'], ['Padma hilsa', 'পদ্মার ইলিশ'], ['Smoked hilsa in mustard, the heart of the meal.', 'স্মোকড সর্ষে ইলিশ, পুরো খাবারের মূল আকর্ষণ।']],
+    ['rice', ['Fifth', 'পঞ্চম'], ['Rice & ghee', 'ভাত ও ঘি'], ['Kalijira rice, ghee and a little dal to reset.', 'কালিজিরা চাল, ঘি আর একটু ডাল।']],
+    ['bhuna', ['Sixth', 'ষষ্ঠ'], ['Kala bhuna', 'কালা ভুনা'], ['Six-hour beef from Chittagong, dark and deep.', 'ছয় ঘণ্টার চাটগাঁইয়া গরুর মাংস, গাঢ় আর গভীর স্বাদের।']],
+    ['doi', ['Seventh', 'সপ্তম'], ['Clay pot doi', 'মাটির হাঁড়ির দই'], ['Mishti doi from Bogura with palm jaggery.', 'খেজুরের গুড়ে বগুড়ার মিষ্টি দই।']],
+  ];
+
+  // ---------- language
+  const applyLang = () => {
+    document.documentElement.lang = L;
+    $$('[data-t]').forEach((el) => { const w = W[el.dataset.t]; if (!w) return; const v = T(w[0], w[1]); if (el.dataset.html || /<\w/.test(v)) el.innerHTML = v; else el.textContent = v; });
+    $$('[data-ph]').forEach((el) => { const w = W[el.dataset.ph]; el.placeholder = T(w[0], w[1]); });
+    $$('[data-p]').forEach((el) => { el.textContent = tk(+el.dataset.p); });
+    $$('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.l === L)); $('#langThumb').style.transform = L === 'bn' ? 'translateX(100%)' : '';
+    // put the gold italic words inside one em
+    const words = H1[L]; $('#h1').innerHTML = words.map(([w, g], i) => `<span class="w" style="animation-delay:${(.1 + i * .09).toFixed(2)}s">${g ? '<em>' + w.replace(/<\/?em>/g, '') + '</em>' : w}</span>`).join(' ');
+    renderStory(); renderMenu(); renderCourse(cur, false); renderRes(); renderHours(); renderOrder();
+  };
+  $$('.lang button').forEach((b) => b.addEventListener('click', () => { L = b.dataset.l; try { localStorage.setItem('kaash-lang', L); } catch (e) {} applyLang(); }));
+
+  // ---------- hero plate + nav
+  $('#heroPlate').innerHTML = plate('ilish');
+  addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 30), { passive: true });
+  $('#menuBtn').addEventListener('click', () => $('#menu').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }));
+
+  // ---------- story (words light up while scrolling)
+  let storyWords = [];
+  const renderStory = () => { const el = $('#story'); el.innerHTML = STORY[L].split(' ').map((w) => { const g = /\*/.test(w); return `<span class="wd${g ? ' g' : ''}">${w.replace(/\*/g, '')}</span>`; }).join(' '); storyWords = $$('.wd', el); lightStory(); };
+  const lightStory = () => { const el = $('#story'); if (!el) return; const r = el.getBoundingClientRect(), vh = innerHeight; const p = Math.max(0, Math.min(1, (vh * .82 - r.top) / (r.height + vh * .3))); const n = Math.round(p * storyWords.length * 1.15);
+    storyWords.forEach((w, i) => w.classList.toggle('on', reduce || i < n)); };
+  addEventListener('scroll', lightStory, { passive: true });
+
+  // ---------- flowing menu
+  let openCat = -1;
+  const renderMenu = () => { const fm = $('#fm');
+    fm.innerHTML = MENU.map((m, i) => `<div class="fr${openCat === i ? ' open' : ''}" data-cat="${i}" tabindex="0" role="button" aria-expanded="${openCat === i}"><div class="lab serif"><span>${T(...m.k)}</span><small>${T(...m.n)} ${openCat === i ? '−' : '+'}</small></div>
+      <div class="mq serif" aria-hidden="true"><div class="trk">${[...m.items, ...m.items, ...m.items, ...m.items].map((d) => `<span>${T(...d[1])}</span><i style="background:${m.c}"></i>`).join('')}</div></div></div>
+      <div class="dishes${openCat === i ? ' on' : ''}"><div class="inner">${m.items.map((d) => `<div class="dsh">${plate(d[0])}<div><b>${T(...d[1])}</b>${d[4] ? `<span class="tg">${T(...d[4])}</span>` : ''}<small>${T(...d[2])}</small></div><div class="pr">${tk(d[3])}<button class="add" data-add="${d[1][0]}" aria-label="Add">+</button></div></div>`).join('')}</div></div>`).join('');
+    $$('.fr', fm).forEach((r) => { r.addEventListener('mouseenter', (e) => { const b = r.getBoundingClientRect(); r.classList.toggle('from-top', e.clientY - b.top < b.height / 2); });
+      const go = () => { const i = +r.dataset.cat; openCat = openCat === i ? -1 : i; renderMenu();
+        let hov = true; try { hov = matchMedia('(hover: hover)').matches; } catch (e) {}
+        if (!hov && openCat === i) { const nr = $(`.fr[data-cat="${i}"]`); nr.classList.add('tap'); setTimeout(() => nr.classList.remove('tap'), 1300); } };
+      r.addEventListener('click', go); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }); };
+
+  // ---------- tasting stepper
+  let cur = 0;
+  const tp = $('#tplate'); tp.innerHTML = `<div class="pl">${plate(COURSES[0][0])}</div>`;
+  $('#steps').innerHTML = COURSES.map((_, i) => `<button aria-label="Course ${i + 1}"><i></i></button>`).join('');
+  const renderCourse = (i, anim = true) => { cur = i; const c = COURSES[i];
+    $$('#steps button').forEach((b, j) => b.classList.toggle('on', j <= i));
+    $('#course').innerHTML = `<div class="${anim ? 'anim' : ''}"><div class="n">${T(...c[1]).toUpperCase()} · ${num(i + 1)}/${num(7)}</div><h3 class="serif">${T(...c[2])}</h3><p>${T(...c[3])}</p></div>`;
+    if (anim) { const old = tp.querySelector('.pl'); const nw = document.createElement('div'); nw.className = 'pl out'; nw.innerHTML = plate(c[0]); tp.appendChild(nw); old.classList.add('out'); requestAnimationFrame(() => requestAnimationFrame(() => nw.classList.remove('out'))); setTimeout(() => old.remove(), 700); }
+    $('#nextC').innerHTML = i === 6 ? T('Start again ↺', 'আবার শুরু ↺') : T(...W.tNext); };
+  $('#nextC').addEventListener('click', () => renderCourse((cur + 1) % 7));
+  $$('#steps button').forEach((b, i) => b.addEventListener('click', () => renderCourse(i)));
+
+  // ---------- reservation
+  const R = { day: 0, time: '8:00', guests: 2, occ: -1 };
+  const FULL = ['7:00', '8:30'];
+  const TIMES = ['6:00', '6:30', '7:00', '7:30', '8:00', '8:30', '9:00', '9:30', '10:00', '10:30'];
+  const OCC = [['Birthday', 'জন্মদিন'], ['Anniversary', 'বিবাহবার্ষিকী'], ['Business', 'ব্যবসায়িক'], ['Family', 'পারিবারিক']];
+  const DAYN = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], bn: ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'] };
+  const day = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return d; };
+  const fmtT = (t) => { const [h, m] = t.split(':'); return L === 'bn' ? `${+h < 7 ? 'সন্ধ্যা' : 'রাত'} ${num(+h)}:${m.replace(/\d/g, (x) => BN_D[x])}` : `${h}:${m} pm`; };
+  const renderRes = () => {
+    $('#days').innerHTML = [...Array(7)].map((_, k) => { const d = day(k); return `<button class="${R.day === k ? 'on' : ''}" data-d="${k}"><span>${k === 0 ? T('Tonight', 'আজ') : DAYN[L][d.getDay()]}</span><b>${num(d.getDate())}</b></button>`; }).join('');
+    $('#times').innerHTML = TIMES.map((t) => { const full = R.day === 0 && FULL.includes(t) || R.day === 1 && t === '9:00'; return `<button ${full ? 'disabled aria-label="Full"' : ''} class="${R.time === t && !full ? 'on' : ''}" data-tm="${t}">${fmtT(t)}</button>`; }).join('');
+    $('#occ').innerHTML = OCC.map((o, i) => `<button class="${R.occ === i ? 'on' : ''}" data-o="${i}">${T(...o)}</button>`).join('');
+    $$('#days button').forEach((b) => b.addEventListener('click', () => { R.day = +b.dataset.d; renderRes(); }));
+    $$('#times button').forEach((b) => b.addEventListener('click', () => { R.time = b.dataset.tm; renderRes(); }));
+    $$('#occ button').forEach((b) => b.addEventListener('click', () => { R.occ = R.occ === +b.dataset.o ? -1 : +b.dataset.o; renderRes(); }));
+    if (R.day === 0 && FULL.includes(R.time) || R.day === 1 && R.time === '9:00') { R.time = ''; }
+    const d = day(R.day);
+    $('#sumTxt').innerHTML = R.time ? T(`<b>${DAYN.en[d.getDay()]} ${d.getDate()}</b> at <b>${fmtT(R.time)}</b> · ${R.guests} ${R.guests === 1 ? 'guest' : 'guests'}`, `<b>${DAYN.bn[d.getDay()]} ${num(d.getDate())}</b>, <b>${fmtT(R.time)}</b> · ${num(R.guests)} জন`) : T('Pick a time to continue', 'চালিয়ে যেতে সময় বেছে নিন');
+    $('#gOut').textContent = num(R.guests);
+  };
+  { const es = $('#es'), tr = $('#esTr'), fl = $('#esFl'), kn = $('#esKn'); let drag = false;
+    const set = (g) => { g = Math.max(1, Math.min(12, Math.round(g))); const ch = g !== R.guests; R.guests = g; const p = (g - 1) / 11 * 100; fl.style.width = p + '%'; kn.style.left = p + '%'; es.setAttribute('aria-valuenow', g); if (ch) { const o = $('#gOut'); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); renderRes(); } };
+    const from = (e) => { const b = tr.getBoundingClientRect(), raw = (e.clientX - b.left) / b.width, over = raw < 0 ? raw : raw > 1 ? raw - 1 : 0; tr.style.transform = over ? `scaleX(${1 + Math.min(.08, Math.abs(over) * .5)})` : ''; tr.style.transformOrigin = raw < 0 ? '100% 50%' : '0 50%'; set(1 + Math.max(0, Math.min(1, raw)) * 11); };
+    es.addEventListener('pointerdown', (e) => { drag = true; es.setPointerCapture(e.pointerId); from(e); }); es.addEventListener('pointermove', (e) => { if (drag) from(e); });
+    const up = () => { drag = false; tr.style.transform = ''; }; es.addEventListener('pointerup', up); es.addEventListener('pointercancel', up);
+    es.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(R.guests + 1); e.preventDefault(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(R.guests - 1); e.preventDefault(); } });
+    R.guests = 0; set(2); }
+  $('#confirm').addEventListener('click', () => { const nm = $('#fName').value.trim(), ph = $('#fPhone').value.replace(/[\s-]/g, '');
+    const err = !R.time ? T('Pick a time first.', 'আগে সময় বেছে নিন।') : !nm ? T('Add your name.', 'আপনার নাম লিখুন।') : !/^(\+?88)?01[3-9]\d{8}$/.test(ph) ? T('Add a Bangladeshi mobile number, like 01712345678.', 'একটা বাংলাদেশি মোবাইল নম্বর দিন, যেমন 01712345678।') : '';
+    $('#err').textContent = err; if (err) return;
+    const d = day(R.day); $('#okTxt').innerHTML = T(`${nm}, your table for ${R.guests} on ${DAYN.en[d.getDay()]} ${d.getDate()} at ${fmtT(R.time)} is held. In a real site we'd confirm on WhatsApp now. This is a demo, so nothing was booked.`, `${nm}, ${DAYN.bn[d.getDay()]} ${num(d.getDate())} তারিখ ${fmtT(R.time)}-এ ${num(R.guests)} জনের টেবিল রাখা হয়েছে। আসল সাইটে আমরা এখনই হোয়াটসঅ্যাপে কনফার্ম করতাম। এটা ডেমো, তাই কিছু বুক হয়নি।`);
+    $('#resForm').style.display = 'none'; $('#ok').classList.add('on'); });
+  $('#again').addEventListener('click', () => { $('#ok').classList.remove('on'); $('#resForm').style.display = ''; });
+
+  // ---------- hours
+  const renderHours = () => { const today = new Date().getDay(); const rows = [[[0, 1, 2, 3], T('Sunday – Wednesday', 'রবি – বুধ'), T('6 pm – 11 pm', 'সন্ধ্যা ৬টা – রাত ১১টা')], [[4, 6], T('Thursday & Saturday', 'বৃহস্পতি ও শনি'), T('6 pm – 12 am', 'সন্ধ্যা ৬টা – রাত ১২টা')], [[5], T('Friday', 'শুক্র'), T('1 pm – 4 pm, 6 pm – 12 am', 'দুপুর ১টা – ৪টা, সন্ধ্যা ৬টা – রাত ১২টা')]];
+    $('#hours').innerHTML = rows.map(([d, a, b]) => `<tr class="${d.includes(today) ? 'today' : ''}"><td>${a}${d.includes(today) ? T(' · today', ' · আজ') : ''}</td><td>${b}</td></tr>`).join(''); };
+
+  // ---------- order
+  const order = {}; let mode = 'pick';
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); };
+  const renderOrder = () => { const keys = Object.keys(order).filter((k) => order[k] > 0), n = keys.reduce((a, k) => a + order[k], 0), sub = keys.reduce((a, k) => a + DISHES[k][3] * order[k], 0), del = n && mode === 'del' ? 80 : 0;
+    $('#ordN').textContent = num(n); $('#ordBtn').classList.toggle('on', n > 0);
+    $('#oi').innerHTML = keys.length ? keys.map((k) => `<div class="ol"><div><b class="serif" style="font-size:17px">${T(...DISHES[k][1])}</b><br><small style="color:var(--mute)">${tk(DISHES[k][3])}</small></div><span class="q"><button data-dec="${k}" aria-label="One less">−</button><span>${num(order[k])}</span><button data-inc="${k}" aria-label="One more">+</button></span></div>`).join('') + (del ? `<div class="ol"><span>${T('Delivery in Gulshan & Banani', 'গুলশান ও বনানীতে ডেলিভারি')}</span><b>${tk(del)}</b></div>` : '')
+      : `<p style="color:var(--mute);padding:40px 0;text-align:center">${T('Nothing here yet. Add dishes from the menu.', 'এখনো কিছু নেই। মেনু থেকে খাবার যোগ করুন।')}</p>`;
+    $('#oTot').textContent = tk(sub + del); $('#oPlace').disabled = !n; };
+  const sheet = $('#sheet'), scrim = $('#scrim');
+  const close = () => { sheet.classList.remove('on'); scrim.classList.remove('on'); };
+  $('#ordBtn').addEventListener('click', () => { $('#oDone').classList.remove('on'); $('#of').style.display = ''; $('#oi').style.display = ''; sheet.classList.add('on'); scrim.classList.add('on'); });
+  scrim.addEventListener('click', close); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.add) { e.stopPropagation(); const k = b.dataset.add === 'ilish' ? 'Smoked hilsa in mustard' : b.dataset.add; order[k] = (order[k] || 0) + 1; renderOrder(); toast(T(`${DISHES[k][1][0]} added`, `${DISHES[k][1][1]} যোগ হয়েছে`)); }
+    else if (b.dataset.inc) { order[b.dataset.inc]++; renderOrder(); } else if (b.dataset.dec) { order[b.dataset.dec]--; renderOrder(); } else if (b.hasAttribute('data-close')) close(); }, true);
+  $$('#mode button').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.m; $$('#mode button').forEach((x) => x.classList.toggle('on', x === b)); renderOrder(); }));
+  $$('#pay button').forEach((b) => b.addEventListener('click', () => $$('#pay button').forEach((x) => x.classList.toggle('on', x === b))));
+  $('#oPlace').addEventListener('click', () => { Object.keys(order).forEach((k) => delete order[k]); renderOrder(); $('#ordBtn').classList.remove('on'); $('#of').style.display = 'none'; $('#oi').style.display = 'none'; $('#oDone').classList.add('on'); });
+
+  // ---------- bento spotlight, reveals
+  $('#bento').addEventListener('pointermove', (e) => $$('#bento .bx').forEach((x) => { const r = x.getBoundingClientRect(); x.style.setProperty('--x', (e.clientX - r.left) + 'px'); x.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  $$('.rv').forEach((el) => io.observe(el));
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
