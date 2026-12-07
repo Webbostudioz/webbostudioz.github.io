@@ -554,8 +554,9 @@ class Component extends DCLogic {
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   }
   sizeCanvas(cv, res) {
+    res *= this.bgMul || 1;
     let w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
-    const k = Math.min(1, Math.sqrt(1300000 / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+    const k = Math.min(1, Math.sqrt((this.bgCap || 1300000) / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     return [w, h];
   }
@@ -599,14 +600,53 @@ class Component extends DCLogic {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }
+  pickTier() {
+    // background only: the page's own animations are never changed by this
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
+      const c = navigator.connection; if (c && c.saveData) return 'still';
+      const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+      const phone = window.matchMedia && matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+      if (phone && (cores <= 4 || mem <= 3)) return 'low';
+      if (!phone && cores <= 2) return 'low';
+      return phone ? 'mid' : 'high';
+    } catch (e) { return 'mid'; }
+  }
   startBackgrounds(list) {
+    const T = { high: { fps: 60, mul: 1, veil: true }, mid: { fps: 30, mul: 0.7, veil: true }, low: { fps: 24, mul: 0.5, veil: false }, still: { fps: 0, mul: 0.7, veil: true } };
+    let name = this.pickTier();
+    const small = window.matchMedia && matchMedia('(max-width: 767px)').matches;
+    this.bgMul = T[name].mul; this.bgCap = small ? 450000 : 1300000;
+    const mark = () => { try { document.documentElement.setAttribute('data-bg-tier', name); } catch (e) {} };
+    mark();
     this.draws = [];
     for (const [id, kind, o] of list) {
       const cv = document.getElementById(id); if (!cv) continue;
-      try { const d = kind === 'grain' ? this.grainient(cv, o) : this.veil(cv, o); if (d) this.draws.push(d); else cv.classList.add('nogl'); } catch (e) { cv.classList.add('nogl'); cv.setAttribute('data-err', String((e && e.message) || e).slice(0, 400)); }
+      if (kind === 'veil' && !T[name].veil) { cv.style.display = 'none'; continue; }
+      try { const d = kind === 'grain' ? this.grainient(cv, o) : this.veil(cv, o); if (d) this.draws.push({ kind, cv, d }); else cv.classList.add('nogl'); }
+      catch (e) { cv.classList.add('nogl'); cv.setAttribute('data-err', String((e && e.message) || e).slice(0, 400)); }
     }
-    let last = performance.now();
-    const loop = (now) => { this.raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; for (const d of this.draws) { try { d(dt); } catch (e) {} } };
+    let last = performance.now(), lastDraw = 0, frames = 0, slow = 0, win = performance.now();
+    const loop = (now) => {
+      this.raf = requestAnimationFrame(loop);
+      if (document.hidden) { last = now; lastDraw = 0; frames = 0; slow = 0; win = now; return; }
+      const t = T[name], gap = t.fps ? 1000 / t.fps : 0;
+      if (lastDraw && now - lastDraw < gap - 2) return;
+      // if the device keeps missing frames, step the background down (never the page's animations)
+      if (lastDraw && t.fps) {
+        frames++; if (now - lastDraw > gap * 1.7 + 8) slow++;
+        if (now - win > 2500 && frames >= 12) {
+          if (slow / frames > 0.45 && (name === 'high' || name === 'mid')) {
+            name = name === 'high' ? 'mid' : 'low'; this.bgMul = T[name].mul; mark();
+            if (!T[name].veil) this.draws = this.draws.filter((x) => { if (x.kind !== 'veil') return true; x.cv.style.display = 'none'; return false; });
+          }
+          frames = 0; slow = 0; win = now;
+        }
+      }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; lastDraw = now;
+      for (const x of this.draws) { try { x.d(dt); } catch (e) {} }
+      if (!t.fps) cancelAnimationFrame(this.raf);  // still: one frame, no motion
+    };
     this.raf = requestAnimationFrame(loop);
   }
   constructor(props) {

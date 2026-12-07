@@ -37,6 +37,11 @@ The owner wants React Bits (https://github.com/DavidHDev/react-bits, https://rea
 In a new chat, clone it read-only (`git clone --depth 1 https://github.com/DavidHDev/react-bits`); components are in `src/content/` (Animations, Backgrounds, Components, Micro, TextAnimations).
 This site is plain HTML/JS, not React, so effects are rebuilt in the DC / dc-lite setup rather than installed. License: MIT + Commons Clause (free to use in sites, including client sites; do not resell the components themselves).
 
+## Background (chosen direction: calm mix)
+
+`MainCalm.dc.html` / `PhoneCalm.dc.html` (made by `bgmock.py`): React Bits Grainient + Dark Veil, ported to plain WebGL2, fixed behind the whole page, no page-wide bands or lines.
+The background picks a level per device and never touches the page's own animations: high (desktop, both layers, 60fps), mid (phones, both layers, 0.7 resolution, 30fps), low (weak devices: only Grainient, 0.5 resolution, 24fps), still (reduce motion or data saver: one frame). It steps itself down every 2.5 s if frames are being missed, pauses while the tab is hidden, and falls back to a CSS gradient without WebGL2.
+
 ## Rules the owner set
 
 - Brand: dark `#09090B`, lime `#C8FF3D`, Space Grotesk + Inter (+ Hind Siliguri for Bangla). EN / বাংলা everywhere.

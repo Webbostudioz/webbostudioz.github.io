@@ -254,6 +254,15 @@
    "is_interactive": true,
    "page": "bgs",
    "expand": "fill"
+  },
+  "PhoneCalm.dc.html": {
+   "x": 1520,
+   "y": 1900,
+   "w": 390,
+   "h": 11540,
+   "title": "Phone homepage with the calm mix",
+   "is_interactive": true,
+   "page": "bgs"
   }
  },
  "order": [
@@ -282,7 +291,8 @@
   "BgBoth.dc.html",
   "BgMixed.dc.html",
   "BgCalm.dc.html",
-  "MainCalm.dc.html"
+  "MainCalm.dc.html",
+  "PhoneCalm.dc.html"
  ],
  "notes": {
   "t1": {

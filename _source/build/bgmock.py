@@ -85,8 +85,9 @@ ENGINE = '''
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   }
   sizeCanvas(cv, res) {
+    res *= this.bgMul || 1;
     let w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
-    const k = Math.min(1, Math.sqrt(1300000 / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+    const k = Math.min(1, Math.sqrt((this.bgCap || 1300000) / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     return [w, h];
   }
@@ -130,14 +131,53 @@ ENGINE = '''
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }
+  pickTier() {
+    // background only: the page's own animations are never changed by this
+    try {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
+      const c = navigator.connection; if (c && c.saveData) return 'still';
+      const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+      const phone = window.matchMedia && matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+      if (phone && (cores <= 4 || mem <= 3)) return 'low';
+      if (!phone && cores <= 2) return 'low';
+      return phone ? 'mid' : 'high';
+    } catch (e) { return 'mid'; }
+  }
   startBackgrounds(list) {
+    const T = { high: { fps: 60, mul: 1, veil: true }, mid: { fps: 30, mul: 0.7, veil: true }, low: { fps: 24, mul: 0.5, veil: false }, still: { fps: 0, mul: 0.7, veil: true } };
+    let name = this.pickTier();
+    const small = window.matchMedia && matchMedia('(max-width: 767px)').matches;
+    this.bgMul = T[name].mul; this.bgCap = small ? 450000 : 1300000;
+    const mark = () => { try { document.documentElement.setAttribute('data-bg-tier', name); } catch (e) {} };
+    mark();
     this.draws = [];
     for (const [id, kind, o] of list) {
       const cv = document.getElementById(id); if (!cv) continue;
-      try { const d = kind === 'grain' ? this.grainient(cv, o) : this.veil(cv, o); if (d) this.draws.push(d); else cv.classList.add('nogl'); } catch (e) { cv.classList.add('nogl'); cv.setAttribute('data-err', String((e && e.message) || e).slice(0, 400)); }
+      if (kind === 'veil' && !T[name].veil) { cv.style.display = 'none'; continue; }
+      try { const d = kind === 'grain' ? this.grainient(cv, o) : this.veil(cv, o); if (d) this.draws.push({ kind, cv, d }); else cv.classList.add('nogl'); }
+      catch (e) { cv.classList.add('nogl'); cv.setAttribute('data-err', String((e && e.message) || e).slice(0, 400)); }
     }
-    let last = performance.now();
-    const loop = (now) => { this.raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; for (const d of this.draws) { try { d(dt); } catch (e) {} } };
+    let last = performance.now(), lastDraw = 0, frames = 0, slow = 0, win = performance.now();
+    const loop = (now) => {
+      this.raf = requestAnimationFrame(loop);
+      if (document.hidden) { last = now; lastDraw = 0; frames = 0; slow = 0; win = now; return; }
+      const t = T[name], gap = t.fps ? 1000 / t.fps : 0;
+      if (lastDraw && now - lastDraw < gap - 2) return;
+      // if the device keeps missing frames, step the background down (never the page's animations)
+      if (lastDraw && t.fps) {
+        frames++; if (now - lastDraw > gap * 1.7 + 8) slow++;
+        if (now - win > 2500 && frames >= 12) {
+          if (slow / frames > 0.45 && (name === 'high' || name === 'mid')) {
+            name = name === 'high' ? 'mid' : 'low'; this.bgMul = T[name].mul; mark();
+            if (!T[name].veil) this.draws = this.draws.filter((x) => { if (x.kind !== 'veil') return true; x.cv.style.display = 'none'; return false; });
+          }
+          frames = 0; slow = 0; win = now;
+        }
+      }
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; lastDraw = now;
+      for (const x of this.draws) { try { x.d(dt); } catch (e) {} }
+      if (!t.fps) cancelAnimationFrame(this.raf);  // still: one frame, no motion
+    };
     this.raf = requestAnimationFrame(loop);
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); }
@@ -253,3 +293,23 @@ def main_calm():
     open(OUT + 'MainCalm.dc.html', 'w').write(s)
     print('MainCalm.dc.html', len(s))
 main_calm()
+
+def phone_calm():
+    src = open(OUT + 'HomePhone.dc.html').read()
+    lines = src.split('\n')
+    i = next(k for k, l in enumerate(lines) if l.startswith('  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">'))
+    lines[i] = ('  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none">'
+                '<canvas id="bgG" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%); mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%)"></canvas>'
+                '<canvas id="bgV" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%); mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%)"></canvas>'
+                '<div class="grain" style="position: absolute; inset: 0; opacity: .05"></div></div>')
+    s = '\n'.join(lines)
+    s = s.replace('</style>\n</helmet>', CSS + '\n</style>\n</helmet>', 1)
+    eng = ENGINE.replace('  componentWillUnmount() { cancelAnimationFrame(this.raf); }\n', '')
+    s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    ' + CONSTS + "\n    this.startBackgrounds([['bgG', 'grain', " + CALM_GRAIN + "], ['bgV', 'veil', " + CALM_VEIL + ']]);\n', 1)
+    s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { cancelAnimationFrame(this.raf); ', 1)
+    s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + eng, 1)
+    x = '<div aria-hidden="true" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); overflow: hidden;'
+    assert x in s; s = s.replace(x, '<div aria-hidden="true" style="overflow: hidden;')
+    open(OUT + 'PhoneCalm.dc.html', 'w').write(s)
+    print('PhoneCalm.dc.html', len(s))
+phone_calm()
