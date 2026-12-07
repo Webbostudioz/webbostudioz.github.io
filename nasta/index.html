@@ -242,7 +242,7 @@ html.pre .logo,html.pre .links a,html.pre .ic,html.pre .para,html.pre .w,html.pr
   const go = (dir) => {
     if (busy) busy.finishNow();
     clearTimeout(auto);
-    const from = cur, to = (cur + dir + 3) % 3, vh = innerHeight, f = fpx();
+    const from = cur, to = (cur + dir + 3) % 3, vh = innerHeight, f = fpx(); const started = performance.now();
     const [os, ob] = pair(from), [ns, nb] = pair(to), anims = [];
     // old pair leaves (through the top for next, the bottom for previous)
     [[os, 0, -50, -8], [ob, 15, 15, 10]].forEach(([el, delay, side, tilt]) => {
@@ -265,13 +265,15 @@ html.pre .logo,html.pre .links a,html.pre .ic,html.pre .para,html.pre .w,html.pr
     const cleanup = () => { if (done) return; done = true; clearTimeout(tt); theme();
       bgA.style.setProperty('--bc', SLIDES[to].c); bgAnim.cancel();
       os.classList.remove('on'); ob.classList.remove('on'); anims.forEach((a) => a.cancel());
-      cur = to; busy = null; schedule(); };
+      cur = to; busy = null; changeAt = started; schedule(); };
     busy = { finishNow: () => { anims.forEach((a) => { try { a.finish(); } catch (x) {} }); cleanup(); } };
     Promise.all(anims.map((a) => a.finished.catch(() => {}))).then(cleanup);
   };
 
   // ---------- autoplay
-  const schedule = () => { clearTimeout(auto); if (reduce || document.hidden) return; auto = setTimeout(() => go(1), 1030 + 2000); };
+  // the next change starts ~3 s after the previous one began (1.03 s transition + 2 s hold)
+  let changeAt = 0;
+  const schedule = () => { clearTimeout(auto); if (reduce || document.hidden) return; const wait = changeAt ? Math.max(600, 3030 - (performance.now() - changeAt)) : 3030; changeAt = 0; auto = setTimeout(() => go(1), wait); };
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(auto); else if (!busy) schedule(); });
 
   // ---------- drag / swipe

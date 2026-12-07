@@ -2,7 +2,7 @@ import re, os
 PH='(max-width: 767px)'; DK='(min-width: 768px)'
 SRC='/home/claude/webbo-canvas/project/'
 OUT='/home/claude/webbo-site/'
-BLOB={'cdec1e2e63cdb892a36d6d44623510f9':'anon-full.jpg','86eb0040a5660c9521ea2d6dcc344da2':'anon-mfull.jpg','f19dd3d010331b01636842fcd573bddb':'tno-full.jpg','639e1a8e058a5da586dd1354ffbc91fe':'tno-mfull.jpg','05ae1f1ea83498f8cf99d9f03b08c58d':'demo-shop-desk.jpg','3ebf2eb1741220d1c4c6e2ed9ae12929':'demo-shop-mob.jpg','c96da20a7351ce7971a387be4d758819':'demo-cafe-desk.jpg','bf254643b719b10f312aafe4fe921ac5':'demo-cafe-mob.jpg','fa3925a2595738e27ac536018d6dd8bc':'osthir-desk.jpg','d0a107f4ffcc403f0dbcdec7f69d4947':'osthir-mob.jpg','f2324d4f890b744d8c10facab54aa06b':'kaash-desk.jpg','3f376d709391fa95a6cd4b04b15f91b5':'kaash-mob.jpg','1f4bf8d4d5b5906ff1874154d27d4513':'tno-tix-full.jpg','1d42e4f18814eea136f5252c93d65936':'tno-tix-mfull.jpg','85c3e979412b89184e4ba9a3b971f28d':'nasta-desk.jpg','5f5747450c71a234f23e564e700709cc':'nasta-mob.jpg'}
+BLOB={'cdec1e2e63cdb892a36d6d44623510f9':'anon-full.jpg','86eb0040a5660c9521ea2d6dcc344da2':'anon-mfull.jpg','f19dd3d010331b01636842fcd573bddb':'tno-full.jpg','639e1a8e058a5da586dd1354ffbc91fe':'tno-mfull.jpg','05ae1f1ea83498f8cf99d9f03b08c58d':'demo-shop-desk.jpg','3ebf2eb1741220d1c4c6e2ed9ae12929':'demo-shop-mob.jpg','c96da20a7351ce7971a387be4d758819':'demo-cafe-desk.jpg','bf254643b719b10f312aafe4fe921ac5':'demo-cafe-mob.jpg','fa3925a2595738e27ac536018d6dd8bc':'osthir-desk.jpg','d0a107f4ffcc403f0dbcdec7f69d4947':'osthir-mob.jpg','f2324d4f890b744d8c10facab54aa06b':'kaash-desk.jpg','3f376d709391fa95a6cd4b04b15f91b5':'kaash-mob.jpg','1f4bf8d4d5b5906ff1874154d27d4513':'tno-tix-full.jpg','1d42e4f18814eea136f5252c93d65936':'tno-tix-mfull.jpg','85c3e979412b89184e4ba9a3b971f28d':'nasta-desk.jpg','5f5747450c71a234f23e564e700709cc':'nasta-mob.jpg','565f066e2bb5034791cb608ee63d477d':'nasta-desk.webp','9647ccfa05801a468208f5f1361c4b5d':'nasta-mob.webp'}
 def load(name, prefix):
     s=open(SRC+name).read()
     for k,v in BLOB.items(): s=s.replace('/_blob/'+k, prefix+'assets/img/'+v)
@@ -53,7 +53,7 @@ import shutil
 DEMOS='/home/claude/demos/'
 for d in ['osthir','nasta']:
     shutil.rmtree(OUT+d, ignore_errors=True); shutil.copytree(DEMOS+d, OUT+d); print(d+'/index.html', os.path.getsize(OUT+d+'/index.html'))
-for f in ['osthir-desk.jpg','osthir-mob.jpg','nasta-desk.jpg','nasta-mob.jpg','tno-tix-full.jpg','tno-tix-mfull.jpg']:
+for f in ['osthir-desk.jpg','osthir-mob.jpg','nasta-desk.webp','nasta-mob.webp','tno-tix-full.jpg','tno-tix-mfull.jpg']:
     shutil.copy(DEMOS+f, OUT+'assets/img/'+f)
 # older demo addresses send people to the current cafe demo
 for old in ['moyna','kaash']:
