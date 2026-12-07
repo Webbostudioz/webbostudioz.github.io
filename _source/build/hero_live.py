@@ -57,6 +57,8 @@ def css():
     # returning visitors, a click / scroll / key during the intro, or reduce motion: jump straight to the end
     s += ''.join('.hh-skip .%s%s,.hh-skip.%s%s{animation-delay:-60s !important}' % (P, k, P, k) for k in ONCE)
     s += '.hh-skip .hh-intro{display:none}'
+    s += ('@media (max-width: 767px){@keyframes hh-slam{0%{opacity:0;transform:scale(1.8)}55%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}'
+          '.hh-slam,.hh-up,.hh-sh,.hh-spk{backface-visibility:hidden}.hh-flash,.hh-ring{will-change:transform,opacity}}')
     s += ('.hh-rbox{display:inline-block;box-sizing:border-box;vertical-align:baseline;padding:0 .2em .04em;margin:0 .03em;border-radius:.16em;background:#C8FF3D;color:#0B0B0E;overflow:hidden;overflow:clip;white-space:nowrap;line-height:1.02;'
           'transition:width .6s cubic-bezier(.34,1.3,.64,1);box-shadow:0 10px 40px rgba(200,255,61,.18)}'
           '.hh-rtx{display:inline-block;white-space:nowrap}'
@@ -279,6 +281,8 @@ JS = r'''
     try { this.hhMo = new MutationObserver(lay); const top = document.getElementById('top'); if (top) this.hhMo.observe(top, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed'] }); } catch (e) {}
     try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay); } catch (e) {}
     setTimeout(lay, 60); setTimeout(lay, 1200);
+    this.hhAnimEnd = (ev) => { if (ev.target && ev.target.classList && ev.target.classList.contains('hh-slam')) lay(); };
+    try { const top = document.getElementById('top'); if (top) top.addEventListener('animationend', this.hhAnimEnd); } catch (e) {}
     // one listener for every in-page link, plus the sparks on the hero button
     this.hhClick = (ev) => {
       const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
@@ -289,7 +293,18 @@ JS = r'''
     };
     document.addEventListener('click', this.hhClick);
     if (!this.hhSeen && !this.state.hhSkip) {
-      const skip = () => { this.hhStop(); if (!this.state.hhSkip) this.setState({ hhSkip: true }); };
+      try { window.__webboHold = true; } catch (e) {}
+      // the business word holds still while the hero lands, then starts rotating 4.5 s later
+      if (this.state.auto) {
+        const pk0 = this.state.pk; this.setState({ auto: false });
+        this.hhAutoT = setTimeout(() => {
+          if (this.state.pk !== pk0) return;  // they already picked one
+          clearInterval(this.t); this.setState({ auto: true });
+          this.t = setInterval(() => { if (this.state.auto) this.setState({ pi: (this.state.pi + 1) % 4, pk: this.state.pk + 1 }); }, 4500);
+        }, (__T__ + 2.4) * 1000);
+      }
+      this.hhHoldT = setTimeout(() => { try { window.__webboHold = false; } catch (e) {} }, (__T__ + .2) * 1000);
+      const skip = () => { try { window.__webboHold = false; } catch (e) {} this.hhStop(); if (!this.state.hhSkip) this.setState({ hhSkip: true }); };
       this.hhSkipFn = skip;
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, skip, { passive: true }));
       this.hhOff = setTimeout(() => this.hhStop(), (__T__ + 3) * 1000);
@@ -314,7 +329,15 @@ JS = r'''
       }
       // Rotating Text: the lime box eases to the width of the new word
       const box = document.getElementById('hh-rbox'), tx = box && box.querySelector('.hh-rtx');
-      if (box && tx) { const cs = getComputedStyle(box); const wpx = Math.ceil(tx.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)); if (Math.abs((parseFloat(box.style.width) || 0) - wpx) > .5) box.style.width = wpx + 'px'; }
+      if (box && tx) {
+        // measured in layout pixels: the intro scales the headline up while it lands, so the on-screen size is not the real size
+        const cs = getComputedStyle(box), br = box.getBoundingClientRect().width, k = br > 0 && box.offsetWidth > 0 ? br / box.offsetWidth : 1;
+        const wpx = Math.ceil(tx.getBoundingClientRect().width / k + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + .5);
+        if (Math.abs((parseFloat(box.style.width) || 0) - wpx) > .5) {
+          if (!this.hhBoxSet) { box.style.transition = 'none'; box.style.width = wpx + 'px'; void box.offsetWidth; box.style.transition = ''; this.hhBoxSet = true; }
+          else box.style.width = wpx + 'px';
+        }
+      }
     } catch (e) {}
   }
   hhSpark(x, y) {
@@ -360,12 +383,12 @@ JS = r'''
     if (this.hhSkipFn) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
     this.hhSkipFn = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
   }
-  hhUnmount() { this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
+  hhUnmount() { try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
   hhStreams() {
     // the disk's gas: thin streams that wave and ripple where each piece falls in
     const NS = 'http://www.w3.org/2000/svg', T = __T__;
     const mk = () => { const v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '-400 -200 800 400'); v.setAttribute('width', '800'); v.setAttribute('height', '400'); v.setAttribute('aria-hidden', 'true');
-      v.style.cssText = 'position:absolute;left:-400px;top:-200px;overflow:visible;filter:drop-shadow(0 0 6px rgba(200,255,61,.8))'; return v; };
+      v.style.cssText = 'position:absolute;left:-400px;top:-200px;overflow:visible;' + (this.hhPhone ? '' : 'filter:drop-shadow(0 0 6px rgba(200,255,61,.8))'); return v; };
     const lite = this.hhPhone || (navigator.hardwareConcurrency || 4) <= 4;
     const R = []; for (let i = 0, n = lite ? 9 : 15; i < n; i++) R.push(88 + i * (lite ? 26 : 17) + (i % 2) * 4);
     const sv = [mk(), mk()], paths = [[], []];
@@ -376,7 +399,7 @@ JS = r'''
       sv[h].appendChild(p); paths[h].push(p);
     }
     const kicks = this.hhD.clutter.map((c) => { const a = (parseFloat(c.t0) + parseFloat(c.dt) + 8) * Math.PI / 180; return { ta: parseFloat(c.d) + parseFloat(c.du) * .9, ang: Math.atan2(Math.sin(a) / .2, Math.cos(a)) }; });
-    const t0 = performance.now(), N = lite ? 40 : 64, gap = lite ? 1000 / 30 : 0; let last = 0;
+    const t0 = performance.now(), N = this.hhPhone ? 30 : lite ? 40 : 64, gap = lite ? 1000 / 30 : 0; let last = 0;
     const loop = (now) => {
       this.hhRaf = requestAnimationFrame(loop);
       const t = (now - t0) / 1000;

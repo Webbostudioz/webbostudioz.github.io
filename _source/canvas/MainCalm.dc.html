@@ -630,6 +630,8 @@ class Component extends DCLogic {
     const loop = (now) => {
       this.raf = requestAnimationFrame(loop);
       if (document.hidden) { last = now; lastDraw = 0; frames = 0; slow = 0; win = now; return; }
+      // while the homepage intro covers the screen, the background rests (and the busy intro never counts as a slow device)
+      if (window.__webboHold && lastDraw) { last = now; frames = 0; slow = 0; win = now; return; }
       const t = T[name], gap = t.fps ? 1000 / t.fps : 0;
       if (lastDraw && now - lastDraw < gap - 2) return;
       // if the device keeps missing frames, step the background down (never the page's animations)
