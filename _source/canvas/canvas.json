@@ -22,6 +22,10 @@
    "name": "Background ideas"
   },
   {
+   "id": "logos2",
+   "name": "Logo ideas · round 2"
+  },
+  {
    "id": "logos",
    "name": "Logo ideas"
   },
@@ -333,6 +337,46 @@
    "h": 1080,
    "title": "Poster 3 · How it works · Square 1:1",
    "page": "posters"
+  },
+  "LogoN1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo N1 · Loop (my pick)",
+   "page": "logos2"
+  },
+  "LogoN2.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo N2 · Ligature",
+   "page": "logos2"
+  },
+  "LogoN3.dc.html": {
+   "x": 0,
+   "y": 1060,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo N3 · Fold",
+   "page": "logos2"
+  },
+  "LogoN4.dc.html": {
+   "x": 1520,
+   "y": 1060,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo N4 · Select",
+   "page": "logos2"
+  },
+  "LogoN5.dc.html": {
+   "x": 0,
+   "y": 2120,
+   "w": 1440,
+   "h": 980,
+   "title": "Logo N5 · Switch",
+   "page": "logos2"
   }
  },
  "order": [

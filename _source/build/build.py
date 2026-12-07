@@ -21,6 +21,16 @@ def split_props(css):
     props=re.findall(r'@property[^{]*\{[^}]*\}',css)
     for p in props: css=css.replace(p,'')
     return props, css
+SITE='https://webbostudioz.github.io/'
+OGT='Webbo — Web Design &amp; Development Studio'
+OGD='Fast, modern websites, designed and built to help businesses grow online.'
+OG=('<link rel="canonical" href="'+SITE+'">\n<link rel="apple-touch-icon" href="'+SITE+'assets/apple-touch-icon.png">\n'
+    '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Webbo">\n<meta property="og:url" content="'+SITE+'">\n'
+    '<meta property="og:title" content="'+OGT+'">\n<meta property="og:description" content="'+OGD+'">\n'
+    '<meta property="og:image" content="'+SITE+'assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+    '<meta property="og:image:alt" content="Webbo — Web design &amp; development studio">\n<meta property="og:locale" content="en_US">\n'
+    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+OGT+'">\n<meta name="twitter:description" content="'+OGD+'">\n'
+    '<meta name="twitter:image" content="'+SITE+'assets/og.png">\n').replace('%','%%')
 def page(path, title, desc, variants, prefix):
     links=[]; props=[]; csss=[]; tpls=[]; jss=[]; views=[]
     for i,(name,media,cls,share) in enumerate(variants):
@@ -39,20 +49,22 @@ def page(path, title, desc, variants, prefix):
             jss.append(j.replace('class Component extends DCLogic','class %s extends DCLogic'%cls,1))
         views.append('{ media: %s, tpl: %r, cls: %s }'%(repr(media) if media else 'null', tid, cls))
     html=('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-      '<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#09090B">\n<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<meta name="theme-color" content="#09090B">\n<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml">\n'+OG+
       '%s\n<style>\n%s\n%s\n</style>\n</head>\n<body>\n<div id="app"></div>\n%s\n<script src="%sassets/dc-lite.js"></script>\n<script>\n%s\ndcMount(document.getElementById("app"), [%s]);\n</script>\n</body>\n</html>\n')%(
       title, desc, prefix, '\n'.join(links), '\n'.join(props), '\n'.join(csss), '\n'.join(tpls), prefix, '\n'.join(jss), ', '.join(views))
     os.makedirs(os.path.dirname(OUT+path), exist_ok=True)
     open(OUT+path,'w').write(html)
     print(path, len(html))
 
-page('index.html','Webbo · Websites for Dhaka businesses','Webbo builds websites for shops, cafés, restaurants, events and creators in Dhaka. Free first mockup, 10–15 days on average, Bangla and English.',
+page('index.html','Webbo — Web Design &amp; Development Studio','Webbo is a web design and development studio. We design and build fast, modern websites that help businesses grow online.',
      [('HomePhone.dc.html',PH,'HomeComp',False),('Main.dc.html',None,'HomeComp',True)],'')
 # the two demo sites are plain hand-built pages (React Bits style), kept in _source/demos
 import shutil
 DEMOS='/home/claude/demos/'
 for d in ['osthir','nasta']:
     shutil.rmtree(OUT+d, ignore_errors=True); shutil.copytree(DEMOS+d, OUT+d); print(d+'/index.html', os.path.getsize(OUT+d+'/index.html'))
+for f in ['favicon.svg','og.png','apple-touch-icon.png']:
+    shutil.copy(DEMOS+f, OUT+'assets/'+f)
 for f in ['osthir-desk.webp','osthir-mob.webp','nasta-desk.webp','nasta-mob.webp','tno-tix-full.jpg','tno-tix-mfull.jpg']:
     shutil.copy(DEMOS+f, OUT+'assets/img/'+f)
 # older demo addresses send people to the current cafe demo

@@ -7,12 +7,13 @@ import logos
 OUT = '/home/claude/posters/'
 CANVAS = '/home/claude/webbo-canvas/project/'
 os.makedirs(OUT, exist_ok=True)
-IMG_LOCAL = {'shop': '/home/claude/webbo-site/assets/img/osthir-desk.jpg', 'rest': '/home/claude/webbo-site/assets/img/kaash-desk.jpg',
+IMG_LOCAL = {'shop': '/home/claude/demos/osthir-still.jpg', 'rest': '/home/claude/demos/nasta-desk.jpg',
              'event': '/home/claude/webbo-site/assets/img/tno-tix-full.jpg', 'creator': '/home/claude/webbo-site/assets/img/anon-full.jpg'}
-IMG_BLOB = {'shop': '/_blob/fa3925a2595738e27ac536018d6dd8bc', 'rest': '/_blob/f2324d4f890b744d8c10facab54aa06b',
+IMG_BLOB = {'shop': '/_blob/c5f5a432d18c2968c3f89c647409d766', 'rest': '/_blob/de05f3b5c8920ee2b7d9c162a1983a4b',
             'event': '/_blob/1f4bf8d4d5b5906ff1874154d27d4513', 'creator': '/_blob/cdec1e2e63cdb892a36d6d44623510f9'}
 
-inner, vb = logos.lockup('L0', '#F4F4F0', '#C8FF3D', False)
+import logos2
+inner, vb = logos2.N5('#F4F4F0', '#C8FF3D', False, '#09090B')
 LOGO = logos.svg(inner, vb, style='height:var(--logo);width:auto;display:block')
 
 ICON = {
@@ -131,7 +132,7 @@ def cta(f, line):
 
 def poster1(f, img):
     s = f == 'story'
-    cards = [('shop', 'Online shop', 0), ('rest', 'Restaurant', 90), ('event', 'Event', 180), ('creator', 'Creator', 270)]
+    cards = [('shop', 'Online shop', 0), ('rest', 'Café', 90), ('event', 'Event', 180), ('creator', 'Creator', 270)]
     import math
     cs = ''.join(f'<div class="card pop" style="left:{50 + 41 * math.cos(math.radians(a)):.1f}%;top:{50 + 41 * math.sin(math.radians(a)):.1f}%;{d(1.4 + i * .15)}"><div class="c" style="animation:counter 16s linear infinite"><div class="im" style="background-image:url({img[k]})"></div><div class="lb">{n}</div></div></div>'
                  for i, (k, n, a) in enumerate(cards))
