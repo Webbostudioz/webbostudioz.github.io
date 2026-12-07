@@ -596,12 +596,12 @@ hole_css = (dup(hole_kf) + burst_css[burst_css.index('.dr{'):] +
 RING = '-webkit-mask: radial-gradient(circle, transparent 21%, #000 23.5%, #000 34%, transparent 58%); mask: radial-gradient(circle, transparent 21%, #000 23.5%, #000 34%, transparent 58%)'
 def disk(extra=''):
     L = lambda cls, bg: '<div ' + cls + 'style="position: absolute; inset: 0; border-radius: 50%; background: ' + bg + '; ' + RING + '"></div>'
-    return ('<div style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px; transform: rotateX(79deg) rotateZ(-10deg)' + extra + '">'
+    return ('<div style="position: absolute; left: -340px; top: -340px; width: 680px; height: 680px; filter: url(#bhwarp)' + extra + '"><div style="position: absolute; left: 0; top: 0; width: 680px; height: 680px; transform: rotateX(79deg)">'
       + L('', 'radial-gradient(circle, rgba(255,255,240,1) 23%, rgba(232,255,165,.95) 26%, rgba(200,255,61,.62) 32%, rgba(200,255,61,.2) 44%, rgba(200,255,61,0) 57%)')
       + L('', 'repeating-radial-gradient(circle, rgba(9,9,11,0) 0 7px, rgba(9,9,11,.12) 7px 9px)')
       + L('class="dsk" ', 'conic-gradient(from 0deg, rgba(255,255,255,.4), rgba(255,255,255,0) 16%, rgba(255,255,255,0) 48%, rgba(255,255,255,.28) 60%, rgba(255,255,255,0) 78%)')
       + L('', 'conic-gradient(from 100deg, rgba(9,9,11,0), rgba(9,9,11,.55) 40%, rgba(9,9,11,.6) 55%, rgba(9,9,11,0) 90%)')
-      + '</div>')
+      + '</div></div>')
 
 CARD = ('<div style="position: absolute; left: 0; top: 0; box-sizing: border-box; transform: translate(-50%,-50%) rotate(calc({{c.tl}} - {{c.t0}})) scale({{c.s}}); width: {{c.w}}; min-height: {{c.h}}; padding: {{c.pad}}; '
         'background: {{c.bg}}; color: {{c.fg}}; border: {{c.bd2}}; border-radius: {{c.rad}}; box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3); font: 500 12px Inter, sans-serif; line-height: 1.4">'
@@ -613,13 +613,13 @@ hole_block = ('''  <div aria-hidden="true" class="cam" style="position: absolute
     <div class="sha" style="position: absolute; left: 50%; top: 447px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%; background: radial-gradient(circle, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,0) 60%)"></div>
     <sc-for list="{{ clutter }}" as="c" hint-placeholder-count="15"><div class="orb" style="position: absolute; left: 50%; top: 447px; width: 0; height: 0; --t0: {{c.t0}}; --dt: {{c.dt}}; animation-delay: {{c.d}}; animation-duration: {{c.du}}"><div class="inr" style="position: absolute; left: 0; top: 0; --r0: {{c.r0}}; animation-delay: {{c.d}}; animation-duration: {{c.du}}"><div class="cfi" style="position: absolute; left: 0; top: 0; --do: {{c.o}}; animation-delay: {{c.fi}}"><div class="bob" style="position: absolute; left: 0; top: 0; --bd: {{c.bd}}">''' + CARD + '''</div></div></div></div></sc-for>
     <span class="cap" style="position: absolute; left: 50%; top: 447px; white-space: nowrap; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -.035em; color: #F4F4F0">Your business is <span style="color: #C8FF3D">everywhere.</span></span>
-    <div class="bh" style="position: absolute; left: 50%; top: 447px; width: 0; height: 0">
+    <div class="bh" style="position: absolute; left: 50%; top: 447px; width: 0; height: 0"><div style="position: absolute; left: 0; top: 0; transform: rotate(-8deg)">
       <div style="position: absolute; left: -440px; top: -440px; width: 880px; height: 880px; border-radius: 50%; background: radial-gradient(circle, rgba(220,255,150,.18), rgba(200,255,61,.06) 32%, rgba(200,255,61,0) 62%)"></div>
       ''' + disk() + '''
       <div style="position: absolute; left: -116px; top: -116px; width: 232px; height: 232px; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,240,1) 0%, rgba(230,255,160,.85) 20%, rgba(200,255,61,.18) 48%, rgba(200,255,61,.22) 68%, rgba(240,255,200,.62) 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 62%, #000 64.5%, #000 72%, transparent 96%); mask: radial-gradient(circle closest-side, transparent 62%, #000 64.5%, #000 72%, transparent 96%); filter: blur(1.6px)"></div>
       <div style="position: absolute; left: -74px; top: -74px; width: 148px; height: 148px; border-radius: 50%; background: #000; box-shadow: 0 0 0 1.5px rgba(255,255,236,.95), 0 0 18px 3px rgba(220,255,140,.6), 0 0 70px 22px rgba(0,0,0,.9)"></div>
-      ''' + disk('; clip-path: inset(50% 0 0 0)') + '''
-    </div>
+      ''' + disk('; -webkit-mask-image: linear-gradient(to bottom, transparent 50.5%, #000 54%); mask-image: linear-gradient(to bottom, transparent 50.5%, #000 54%)') + '''
+    </div></div>
   </div>
 ''')
 hb = burst_body
@@ -663,12 +663,27 @@ CLUTTER_JS = r"""
     });
     this.stars = Array.from({ length: 70 }, () => ({ x: (rnd() * 1440).toFixed(0) + 'px', y: (rnd() * 860).toFixed(0) + 'px', z: rnd() < .2 ? '2px' : '1px', o: (.08 + rnd() * .28).toFixed(2) }));
 """
+WARP_JS = """  componentDidMount() {
+    try {
+      if (document.getElementById('bhwarp')) return;
+      const NS = 'http://www.w3.org/2000/svg', el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+      const svg = el('svg', { width: '0', height: '0', 'aria-hidden': 'true' }); svg.style.position = 'absolute';
+      const f = el('filter', { id: 'bhwarp', x: '-10%', y: '-10%', width: '120%', height: '120%' });
+      const t = el('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.004 0.022', numOctaves: '1', seed: '7', result: 'n' });
+      t.appendChild(el('animate', { attributeName: 'baseFrequency', dur: '6s', values: '0.004 0.022;0.0055 0.03;0.004 0.022', repeatCount: 'indefinite' }));
+      f.appendChild(t);
+      f.appendChild(el('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: '13', xChannelSelector: 'R', yChannelSelector: 'G' }));
+      svg.appendChild(f); document.body.appendChild(svg);
+    } catch (e) {}
+  }
+"""
 hj = burst_js
 for a, b in [("const T = 0.36;", "const T = %.2f;" % T2),
              ("d: (1.0 + (n++) * 0.09)", "d: (%.2f + (n++) * 0.09)" % (E2 + .98)),
              ("rings: [{ d: '.36s', c: '#C8FF3D' }, { d: '.46s', c: 'rgba(244,244,240,.7)' }, { d: '.6s', c: 'rgba(200,255,61,.5)' }],",
               "rings: [{ d: '%.2fs', c: '#C8FF3D' }, { d: '%.2fs', c: 'rgba(244,244,240,.7)' }, { d: '%.2fs', c: 'rgba(200,255,61,.5)' }]," % (E2 + .36, E2 + .46, E2 + .6)),
              ("    this.embers = EM;\n", "    this.embers = EM;\n" + CLUTTER_JS),
+             ("  renderVals() {", WARP_JS + "  renderVals() {"),
              ("      ph: st.ph, sparks: this.sparks,", "      ph: st.ph, sparks: this.sparks, clutter: this.clutter, stars: this.stars,")]:
     assert a in hj, a[:40]; hj = hj.replace(a, b)
 open(OUT + 'HeroHole.dc.html', 'w').write(page('Webbo hero · Black hole', hole_css, hb, hj))
