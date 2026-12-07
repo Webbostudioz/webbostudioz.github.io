@@ -71,3 +71,8 @@ To change a normal section, edit the files in `orig/` and rerun 1–2. The intro
 - Posters: canvas page "Posters" (3 posters x story 9:16 + square 1:1, animated) from `posters.py`; stills and 8 s videos are rendered with `/home/claude/posters/shoot.py`.
 - Logo ideas: canvas page "Logo ideas" (7 options, outlined from Space Grotesk Bold by `logos.py`); plain SVGs in `_source/logos/`. Not chosen yet.
 - Waiting on the owner: logo pick; registered business name / trade licence for the legal pages; maybe a client agreement template.
+
+## Brand (7 Dec 2026)
+- Logo: **N5 · Switch** ("webb" + a lime switch turned on). Drawn in `_source/build/logos2.py` (`N5`, `N5_icon`); files in `_source/brand/` (SVG lockups on dark/light/lime, icon, favicon, link preview `og.png`, apple-touch-icon).
+- Site head: title "Webbo — Web Design & Development Studio", professional description, Open Graph + Twitter tags pointing to `assets/og.png` (made by `_source/brand/make_og.py`).
+- Posters use the Switch logo and show the current demos (OSTHIR runway shop, Nasta café).

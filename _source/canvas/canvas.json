@@ -1,467 +1,482 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-06T10:35:00Z"
- },
- "title": "Webbo · Homepage",
- "launch": {
-  "view": "canvas"
- },
- "pages": [
-  {
-   "id": "home",
-   "name": "Webbo homepage"
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "BgBoth.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "C · Grainient (hero) + Dark Veil (section)",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "BgCalm.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "E · Calm mix: mostly dark, lime as an accent",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "BgDarkVeil.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "B · Dark Veil behind the whole page",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "BgGrainient.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "A · Grainient behind the whole page",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "BgMixed.dc.html": {
+      "h": 1560,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "D · Mixed: Grainient + Dark Veil blended, no edges",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "HeroBurst.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "1 · Explosion",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "HeroCarousel.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero 6 · Phone carousel",
+      "w": 1440,
+      "x": 3040,
+      "y": 12960
+    },
+    "HeroChat.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero 5 · Chat to site",
+      "w": 1440,
+      "x": 1520,
+      "y": 12960
+    },
+    "HeroCombo.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "1 + 2 · Particles fill the cube, then it explodes",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "HeroForge.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "2 · Particles build “webbo”",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "HeroHole.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "6 · Black hole: the mess gets pulled in, then explodes",
+      "w": 1440,
+      "x": 3040,
+      "y": 1000
+    },
+    "HeroMask.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero 3 · Sites inside the name",
+      "w": 1440,
+      "x": 3040,
+      "y": 11680
+    },
+    "HeroPicker.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero 2 · Pick your business",
+      "w": 1440,
+      "x": 1520,
+      "y": 11680
+    },
+    "HeroScroll.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "3 · Scroll animation",
+      "w": 1440,
+      "x": 0,
+      "y": 1000
+    },
+    "HeroSlider.dc.html": {
+      "h": 920,
+      "is_interactive": true,
+      "title": "Hero 4 · Before and after",
+      "w": 1440,
+      "x": 0,
+      "y": 12960
+    },
+    "HeroType.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "page": "heroes",
+      "title": "4 · Type your name (my pick)",
+      "w": 1440,
+      "x": 1520,
+      "y": 1000
+    },
+    "HeroWords.dc.html": {
+      "h": 860,
+      "is_interactive": true,
+      "title": "Hero 1 · Rotating word",
+      "w": 1440,
+      "x": 0,
+      "y": 11680
+    },
+    "HomePhone.dc.html": {
+      "h": 11320,
+      "is_interactive": true,
+      "title": "Phone · homepage with black hole hero + calm background",
+      "w": 390,
+      "x": -480,
+      "y": 0
+    },
+    "LiveBuild.dc.html": {
+      "expand": "fill",
+      "h": 2600,
+      "title": "C · Live build (navy + blue)",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "LogoL0.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 1 · Refined dot",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "LogoL1.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 2 · Cursor",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "LogoL2.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 3 · Orbit (my pick)",
+      "w": 1440,
+      "x": 0,
+      "y": 1060
+    },
+    "LogoL3.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 4 · Growth w",
+      "w": 1440,
+      "x": 1520,
+      "y": 1060
+    },
+    "LogoL4.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 5 · Window",
+      "w": 1440,
+      "x": 0,
+      "y": 2120
+    },
+    "LogoL5.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 6 · Layers",
+      "w": 1440,
+      "x": 1520,
+      "y": 2120
+    },
+    "LogoL6.dc.html": {
+      "h": 980,
+      "page": "logos",
+      "title": "Logo 7 · Seal",
+      "w": 1440,
+      "x": 0,
+      "y": 3180
+    },
+    "LogoN1.dc.html": {
+      "h": 980,
+      "page": "logos2",
+      "title": "Logo N1 · Loop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "LogoN2.dc.html": {
+      "h": 980,
+      "page": "logos2",
+      "title": "Logo N2 · Ligature",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "LogoN3.dc.html": {
+      "h": 980,
+      "page": "logos2",
+      "title": "Logo N3 · Fold",
+      "w": 1440,
+      "x": 0,
+      "y": 1060
+    },
+    "LogoN4.dc.html": {
+      "h": 980,
+      "page": "logos2",
+      "title": "Logo N4 · Select",
+      "w": 1440,
+      "x": 1520,
+      "y": 1060
+    },
+    "LogoN5.dc.html": {
+      "h": 980,
+      "page": "logos2",
+      "title": "Logo N5 · Switch (chosen)",
+      "w": 1440,
+      "x": 0,
+      "y": 2120
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 9725,
+      "is_interactive": true,
+      "title": "Homepage · black hole hero + calm background (EN / বাংলা)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MainCalm.dc.html": {
+      "expand": "fill",
+      "h": 9760,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "Full homepage with the calm mix (background stays fixed while you scroll)",
+      "w": 1440,
+      "x": 0,
+      "y": 1900
+    },
+    "PaperStudio.dc.html": {
+      "expand": "fill",
+      "h": 3160,
+      "title": "B · Paper studio (light + orange)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "PhoneCalm.dc.html": {
+      "h": 11540,
+      "is_interactive": true,
+      "page": "bgs",
+      "title": "Phone homepage with the calm mix",
+      "w": 390,
+      "x": 1520,
+      "y": 1900
+    },
+    "Poster1Q.dc.html": {
+      "h": 1080,
+      "page": "posters",
+      "title": "Poster 1 · We're open · Square 1:1",
+      "w": 1080,
+      "x": 0,
+      "y": 2040
+    },
+    "Poster1S.dc.html": {
+      "h": 1920,
+      "page": "posters",
+      "title": "Poster 1 · We're open · Story / Reel 9:16",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "Poster2Q.dc.html": {
+      "h": 1080,
+      "page": "posters",
+      "title": "Poster 2 · What we're about · Square 1:1",
+      "w": 1080,
+      "x": 1160,
+      "y": 2040
+    },
+    "Poster2S.dc.html": {
+      "h": 1920,
+      "page": "posters",
+      "title": "Poster 2 · What we're about · Story / Reel 9:16",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "Poster3Q.dc.html": {
+      "h": 1080,
+      "page": "posters",
+      "title": "Poster 3 · How it works · Square 1:1",
+      "w": 1080,
+      "x": 2320,
+      "y": 2040
+    },
+    "Poster3S.dc.html": {
+      "h": 1920,
+      "page": "posters",
+      "title": "Poster 3 · How it works · Story / Reel 9:16",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    }
   },
-  {
-   "id": "heroes",
-   "name": "New hero ideas"
+  "createdOnFiles": {
+    "at": "2026-12-06T10:35:00Z",
+    "v": 1
   },
-  {
-   "id": "bgs",
-   "name": "Background ideas"
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
   },
-  {
-   "id": "logos2",
-   "name": "Logo ideas · round 2"
+  "notes": {
+    "b1": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "bgs",
+      "text": "Background ideas · React Bits Grainient and Dark Veil in Webbo colours",
+      "x": 0,
+      "y": -300
+    },
+    "d1": {
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "demos",
+      "text": "Concept demo sites",
+      "x": 0,
+      "y": -300
+    },
+    "d2": {
+      "kind": "title1",
+      "maxW": 860,
+      "page": "demos",
+      "text": "Phone versions",
+      "x": 3040,
+      "y": -300
+    },
+    "h1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "heroes",
+      "text": "New hero ideas · replace the top of the homepage",
+      "x": 0,
+      "y": -300
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Webbo homepage · three directions",
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "New hero options for direction A",
+      "x": 0,
+      "y": 11400
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Three more hero options",
+      "x": 0,
+      "y": 12680
+    }
   },
-  {
-   "id": "logos",
-   "name": "Logo ideas"
-  },
-  {
-   "id": "posters",
-   "name": "Posters"
-  }
- ],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 9725,
-   "is_interactive": true,
-   "title": "Homepage · black hole hero + calm background (EN / বাংলা)",
-   "expand": "fill"
-  },
-  "PaperStudio.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 3160,
-   "title": "B · Paper studio (light + orange)",
-   "expand": "fill"
-  },
-  "LiveBuild.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 2600,
-   "title": "C · Live build (navy + blue)",
-   "expand": "fill"
-  },
-  "HeroWords.dc.html": {
-   "x": 0,
-   "y": 11680,
-   "w": 1440,
-   "h": 860,
-   "title": "Hero 1 · Rotating word",
-   "is_interactive": true
-  },
-  "HeroPicker.dc.html": {
-   "x": 1520,
-   "y": 11680,
-   "w": 1440,
-   "h": 860,
-   "title": "Hero 2 · Pick your business",
-   "is_interactive": true
-  },
-  "HeroMask.dc.html": {
-   "x": 3040,
-   "y": 11680,
-   "w": 1440,
-   "h": 860,
-   "title": "Hero 3 · Sites inside the name",
-   "is_interactive": true
-  },
-  "HeroSlider.dc.html": {
-   "x": 0,
-   "y": 12960,
-   "w": 1440,
-   "h": 920,
-   "title": "Hero 4 · Before and after",
-   "is_interactive": true
-  },
-  "HeroChat.dc.html": {
-   "x": 1520,
-   "y": 12960,
-   "w": 1440,
-   "h": 860,
-   "title": "Hero 5 · Chat to site",
-   "is_interactive": true
-  },
-  "HeroCarousel.dc.html": {
-   "x": 3040,
-   "y": 12960,
-   "w": 1440,
-   "h": 860,
-   "title": "Hero 6 · Phone carousel",
-   "is_interactive": true
-  },
-  "HomePhone.dc.html": {
-   "x": -480,
-   "y": 0,
-   "w": 390,
-   "h": 11320,
-   "title": "Phone · homepage with black hole hero + calm background",
-   "is_interactive": true
-  },
-  "HeroBurst.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 860,
-   "title": "1 · Explosion",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "HeroForge.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 860,
-   "title": "2 · Particles build “webbo”",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "HeroScroll.dc.html": {
-   "x": 0,
-   "y": 1000,
-   "w": 1440,
-   "h": 860,
-   "title": "3 · Scroll animation",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "HeroType.dc.html": {
-   "x": 1520,
-   "y": 1000,
-   "w": 1440,
-   "h": 860,
-   "title": "4 · Type your name (my pick)",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "HeroCombo.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 860,
-   "title": "1 + 2 · Particles fill the cube, then it explodes",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "HeroHole.dc.html": {
-   "x": 3040,
-   "y": 1000,
-   "w": 1440,
-   "h": 860,
-   "title": "6 · Black hole: the mess gets pulled in, then explodes",
-   "is_interactive": true,
-   "page": "heroes"
-  },
-  "BgGrainient.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 1560,
-   "title": "A · Grainient behind the whole page",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "BgDarkVeil.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 1560,
-   "title": "B · Dark Veil behind the whole page",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "BgBoth.dc.html": {
-   "x": 3040,
-   "y": 0,
-   "w": 1440,
-   "h": 1560,
-   "title": "C · Grainient (hero) + Dark Veil (section)",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "BgMixed.dc.html": {
-   "x": 4560,
-   "y": 0,
-   "w": 1440,
-   "h": 1560,
-   "title": "D · Mixed: Grainient + Dark Veil blended, no edges",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "BgCalm.dc.html": {
-   "x": 6080,
-   "y": 0,
-   "w": 1440,
-   "h": 1560,
-   "title": "E · Calm mix: mostly dark, lime as an accent",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "MainCalm.dc.html": {
-   "x": 0,
-   "y": 1900,
-   "w": 1440,
-   "h": 9760,
-   "title": "Full homepage with the calm mix (background stays fixed while you scroll)",
-   "is_interactive": true,
-   "page": "bgs",
-   "expand": "fill"
-  },
-  "PhoneCalm.dc.html": {
-   "x": 1520,
-   "y": 1900,
-   "w": 390,
-   "h": 11540,
-   "title": "Phone homepage with the calm mix",
-   "is_interactive": true,
-   "page": "bgs"
-  },
-  "LogoL0.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 1 · Refined dot",
-   "page": "logos"
-  },
-  "LogoL1.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 2 · Cursor",
-   "page": "logos"
-  },
-  "LogoL2.dc.html": {
-   "x": 0,
-   "y": 1060,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 3 · Orbit (my pick)",
-   "page": "logos"
-  },
-  "LogoL3.dc.html": {
-   "x": 1520,
-   "y": 1060,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 4 · Growth w",
-   "page": "logos"
-  },
-  "LogoL4.dc.html": {
-   "x": 0,
-   "y": 2120,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 5 · Window",
-   "page": "logos"
-  },
-  "LogoL5.dc.html": {
-   "x": 1520,
-   "y": 2120,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 6 · Layers",
-   "page": "logos"
-  },
-  "LogoL6.dc.html": {
-   "x": 0,
-   "y": 3180,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo 7 · Seal",
-   "page": "logos"
-  },
-  "Poster1S.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1080,
-   "h": 1920,
-   "title": "Poster 1 · We're open · Story / Reel 9:16",
-   "page": "posters"
-  },
-  "Poster1Q.dc.html": {
-   "x": 0,
-   "y": 2040,
-   "w": 1080,
-   "h": 1080,
-   "title": "Poster 1 · We're open · Square 1:1",
-   "page": "posters"
-  },
-  "Poster2S.dc.html": {
-   "x": 1160,
-   "y": 0,
-   "w": 1080,
-   "h": 1920,
-   "title": "Poster 2 · What we're about · Story / Reel 9:16",
-   "page": "posters"
-  },
-  "Poster2Q.dc.html": {
-   "x": 1160,
-   "y": 2040,
-   "w": 1080,
-   "h": 1080,
-   "title": "Poster 2 · What we're about · Square 1:1",
-   "page": "posters"
-  },
-  "Poster3S.dc.html": {
-   "x": 2320,
-   "y": 0,
-   "w": 1080,
-   "h": 1920,
-   "title": "Poster 3 · How it works · Story / Reel 9:16",
-   "page": "posters"
-  },
-  "Poster3Q.dc.html": {
-   "x": 2320,
-   "y": 2040,
-   "w": 1080,
-   "h": 1080,
-   "title": "Poster 3 · How it works · Square 1:1",
-   "page": "posters"
-  },
-  "LogoN1.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo N1 · Loop (my pick)",
-   "page": "logos2"
-  },
-  "LogoN2.dc.html": {
-   "x": 1520,
-   "y": 0,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo N2 · Ligature",
-   "page": "logos2"
-  },
-  "LogoN3.dc.html": {
-   "x": 0,
-   "y": 1060,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo N3 · Fold",
-   "page": "logos2"
-  },
-  "LogoN4.dc.html": {
-   "x": 1520,
-   "y": 1060,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo N4 · Select",
-   "page": "logos2"
-  },
-  "LogoN5.dc.html": {
-   "x": 0,
-   "y": 2120,
-   "w": 1440,
-   "h": 980,
-   "title": "Logo N5 · Switch",
-   "page": "logos2"
-  }
- },
- "order": [
-  "Main.dc.html",
-  "HomePhone.dc.html",
-  "PaperStudio.dc.html",
-  "LiveBuild.dc.html",
-  "HeroWords.dc.html",
-  "HeroPicker.dc.html",
-  "HeroMask.dc.html",
-  "HeroSlider.dc.html",
-  "HeroChat.dc.html",
-  "HeroCarousel.dc.html",
-  "DemoShop.dc.html",
-  "DemoCafe.dc.html",
-  "DemoShopPhone.dc.html",
-  "DemoCafePhone.dc.html",
-  "HeroBurst.dc.html",
-  "HeroForge.dc.html",
-  "HeroCombo.dc.html",
-  "HeroHole.dc.html",
-  "HeroScroll.dc.html",
-  "HeroType.dc.html",
-  "BgGrainient.dc.html",
-  "BgDarkVeil.dc.html",
-  "BgBoth.dc.html",
-  "BgMixed.dc.html",
-  "BgCalm.dc.html",
-  "MainCalm.dc.html",
-  "PhoneCalm.dc.html"
- ],
- "notes": {
-  "t1": {
-   "x": 0,
-   "y": -300,
-   "text": "Webbo homepage · three directions",
-   "kind": "title1",
-   "maxW": 4480
-  },
-  "t2": {
-   "x": 0,
-   "y": 11400,
-   "text": "New hero options for direction A",
-   "kind": "title1",
-   "maxW": 4480
-  },
-  "t3": {
-   "x": 0,
-   "y": 12680,
-   "text": "Three more hero options",
-   "kind": "title1",
-   "maxW": 4480
-  },
-  "d1": {
-   "x": 0,
-   "y": -300,
-   "text": "Concept demo sites",
-   "kind": "title1",
-   "maxW": 2960,
-   "page": "demos"
-  },
-  "d2": {
-   "x": 3040,
-   "y": -300,
-   "text": "Phone versions",
-   "kind": "title1",
-   "maxW": 860,
-   "page": "demos"
-  },
-  "h1": {
-   "x": 0,
-   "y": -300,
-   "text": "New hero ideas · replace the top of the homepage",
-   "kind": "title1",
-   "maxW": 4480,
-   "page": "heroes"
-  },
-  "b1": {
-   "x": 0,
-   "y": -300,
-   "text": "Background ideas · React Bits Grainient and Dark Veil in Webbo colours",
-   "kind": "title1",
-   "maxW": 7520,
-   "page": "bgs"
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "HomePhone.dc.html",
+    "PaperStudio.dc.html",
+    "LiveBuild.dc.html",
+    "HeroWords.dc.html",
+    "HeroPicker.dc.html",
+    "HeroMask.dc.html",
+    "HeroSlider.dc.html",
+    "HeroChat.dc.html",
+    "HeroCarousel.dc.html",
+    "HeroBurst.dc.html",
+    "HeroForge.dc.html",
+    "HeroCombo.dc.html",
+    "HeroHole.dc.html",
+    "HeroScroll.dc.html",
+    "HeroType.dc.html",
+    "BgGrainient.dc.html",
+    "BgDarkVeil.dc.html",
+    "BgBoth.dc.html",
+    "BgMixed.dc.html",
+    "BgCalm.dc.html",
+    "MainCalm.dc.html",
+    "PhoneCalm.dc.html",
+    "LogoL0.dc.html",
+    "LogoL1.dc.html",
+    "LogoL2.dc.html",
+    "LogoL3.dc.html",
+    "LogoL4.dc.html",
+    "LogoL5.dc.html",
+    "LogoL6.dc.html",
+    "Poster1S.dc.html",
+    "Poster1Q.dc.html",
+    "Poster2S.dc.html",
+    "Poster2Q.dc.html",
+    "Poster3S.dc.html",
+    "Poster3Q.dc.html",
+    "LogoN1.dc.html",
+    "LogoN2.dc.html",
+    "LogoN3.dc.html",
+    "LogoN4.dc.html",
+    "LogoN5.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "name": "Webbo homepage"
+    },
+    {
+      "id": "heroes",
+      "name": "New hero ideas"
+    },
+    {
+      "id": "bgs",
+      "name": "Background ideas"
+    },
+    {
+      "id": "logos2",
+      "name": "Logo ideas · round 2"
+    },
+    {
+      "id": "logos",
+      "name": "Logo ideas"
+    },
+    {
+      "id": "posters",
+      "name": "Posters"
+    }
+  ],
+  "title": "Webbo · Homepage"
 }
