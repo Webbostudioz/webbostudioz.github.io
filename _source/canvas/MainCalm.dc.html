@@ -122,7 +122,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <div aria-hidden="true" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); overflow: hidden; padding: 26px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)">
+  <div aria-hidden="true" style="overflow: hidden; padding: 26px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)">
     <div class="mq" style="display: flex; width: max-content; gap: 48px; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 500; color: #8A8A93; letter-spacing: -.02em; white-space: nowrap">
       <sc-for list="{{ strip }}" as="s" hint-placeholder-count="8"><span style="display: inline-flex; align-items: center; gap: 48px">{{s}}<span style="width: 10px; height: 10px; border-radius: 50%; background: #3A3A44"></span></span></sc-for>
     </div>
@@ -403,7 +403,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section id="process" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); background: linear-gradient(180deg, rgba(16,16,21,.55), rgba(13,13,16,.8) 50%, rgba(16,16,21,.55))">
+  <section id="process">
     <div style="max-width: 1440px; margin: 0 auto; padding: 140px 56px; box-sizing: border-box">
       <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px">
         <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.procEyebrow}}</span><h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 60px; font-weight: 700; letter-spacing: -.04em; line-height: 1">{{t.procTitle}}</h2></div>

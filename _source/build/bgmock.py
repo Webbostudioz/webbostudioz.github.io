@@ -246,6 +246,10 @@ def main_calm():
     s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    ' + CONSTS + "\n    this.startBackgrounds([['bgG', 'grain', " + CALM_GRAIN + "], ['bgV', 'veil', " + CALM_VEIL + ']]);\n', 1)
     s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { cancelAnimationFrame(this.raf); ', 1)
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + eng, 1)
+    # no page-wide bands or lines: the fixed background must run through every section
+    for x, y in [('<section id="process" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); background: linear-gradient(180deg, rgba(16,16,21,.55), rgba(13,13,16,.8) 50%, rgba(16,16,21,.55))">', '<section id="process">'),
+                 ('<div aria-hidden="true" style="border-top: 1px solid rgba(244,244,240,.06); border-bottom: 1px solid rgba(244,244,240,.06); overflow: hidden; padding: 26px 0;', '<div aria-hidden="true" style="overflow: hidden; padding: 26px 0;')]:
+        assert x in s, x[:40]; s = s.replace(x, y)
     open(OUT + 'MainCalm.dc.html', 'w').write(s)
     print('MainCalm.dc.html', len(s))
 main_calm()
