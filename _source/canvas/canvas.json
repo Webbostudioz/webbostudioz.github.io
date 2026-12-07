@@ -31,9 +31,9 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 9760,
+   "h": 9725,
    "is_interactive": true,
-   "title": "Homepage · Hero 2 + full page (EN / বাংলা)",
+   "title": "Homepage · black hole hero + calm background (EN / বাংলা)",
    "expand": "fill"
   },
   "PaperStudio.dc.html": {
@@ -142,8 +142,8 @@
    "x": -480,
    "y": 0,
    "w": 390,
-   "h": 11540,
-   "title": "Phone · Webbo homepage",
+   "h": 11320,
+   "title": "Phone · homepage with black hole hero + calm background",
    "is_interactive": true
   },
   "HeroBurst.dc.html": {

@@ -272,7 +272,7 @@ for n, s in files.items():
 
 # ---- Full homepage with the calm mix: fixed behind everything, content scrolls over it ----
 def main_calm():
-    src = open(OUT + 'Main.dc.html').read()
+    src = open('/home/claude/webbo-build/orig/Main.dc.html').read()
     lines = src.split('\n')
     i = next(k for k, l in enumerate(lines) if l.startswith('  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">'))
     lines[i] = ('  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none">'
@@ -295,7 +295,7 @@ def main_calm():
 main_calm()
 
 def phone_calm():
-    src = open(OUT + 'HomePhone.dc.html').read()
+    src = open('/home/claude/webbo-build/orig/HomePhone.dc.html').read()
     lines = src.split('\n')
     i = next(k for k, l in enumerate(lines) if l.startswith('  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">'))
     lines[i] = ('  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none">'
