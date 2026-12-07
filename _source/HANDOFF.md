@@ -31,6 +31,12 @@ Images: the canvas uses uploaded `/_blob/<id>` images. `build.py` maps each id t
 3. Copy `/home/claude/webbo-site/` over the repo (keep `.git`, `_source`, `.nojekyll`, `README.md`), commit and push.
 4. Publish the changed `.dc.html` files to the canvas artifact too, so the canvas and the live site match. The artifact is shared publicly, so republishing needs `shared_live: "public"`.
 
+## Effects library: React Bits
+
+The owner wants React Bits (https://github.com/DavidHDev/react-bits, https://reactbits.dev) used as a source of effects.
+In a new chat, clone it read-only (`git clone --depth 1 https://github.com/DavidHDev/react-bits`); components are in `src/content/` (Animations, Backgrounds, Components, Micro, TextAnimations).
+This site is plain HTML/JS, not React, so effects are rebuilt in the DC / dc-lite setup rather than installed. License: MIT + Commons Clause (free to use in sites, including client sites; do not resell the components themselves).
+
 ## Rules the owner set
 
 - Brand: dark `#09090B`, lime `#C8FF3D`, Space Grotesk + Inter (+ Hind Siliguri for Bangla). EN / বাংলা everywhere.
