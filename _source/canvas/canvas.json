@@ -244,6 +244,16 @@
    "title": "E · Calm mix: mostly dark, lime as an accent",
    "is_interactive": true,
    "page": "bgs"
+  },
+  "MainCalm.dc.html": {
+   "x": 0,
+   "y": 1900,
+   "w": 1440,
+   "h": 9760,
+   "title": "Full homepage with the calm mix (background stays fixed while you scroll)",
+   "is_interactive": true,
+   "page": "bgs",
+   "expand": "fill"
   }
  },
  "order": [
@@ -271,7 +281,8 @@
   "BgDarkVeil.dc.html",
   "BgBoth.dc.html",
   "BgMixed.dc.html",
-  "BgCalm.dc.html"
+  "BgCalm.dc.html",
+  "MainCalm.dc.html"
  ],
  "notes": {
   "t1": {

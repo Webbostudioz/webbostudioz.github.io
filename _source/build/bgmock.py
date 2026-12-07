@@ -85,7 +85,8 @@ ENGINE = '''
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   }
   sizeCanvas(cv, res) {
-    const w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
+    let w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
+    const k = Math.min(1, Math.sqrt(1300000 / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     return [w, h];
   }
@@ -228,3 +229,23 @@ files = {
 }
 for n, s in files.items():
     open(OUT + n, 'w').write(s); print(n, len(s))
+
+# ---- Full homepage with the calm mix: fixed behind everything, content scrolls over it ----
+def main_calm():
+    src = open(OUT + 'Main.dc.html').read()
+    lines = src.split('\n')
+    i = next(k for k, l in enumerate(lines) if l.startswith('  <div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden">'))
+    lines[i] = ('  <div aria-hidden="true" style="position: fixed; inset: 0; z-index: -1; pointer-events: none">'
+                '<canvas id="bgG" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%); mask-image: linear-gradient(#000 0%, #000 30%, rgba(0,0,0,.4) 100%)"></canvas>'
+                '<canvas id="bgV" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%); mask-image: linear-gradient(rgba(0,0,0,.2) 0%, rgba(0,0,0,.85) 45%, #000 100%)"></canvas>'
+                '<div class="grain" style="position: absolute; inset: 0; opacity: .05"></div></div>')
+    s = '\n'.join(lines)
+    s = s.replace('<title>Webbo · Homepage</title>', '<title>Webbo · Homepage with the calm background</title>', 1)
+    s = s.replace('</style>\n</helmet>', CSS + '\n</style>\n</helmet>', 1)
+    eng = ENGINE.replace('  componentWillUnmount() { cancelAnimationFrame(this.raf); }\n', '')
+    s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    ' + CONSTS + "\n    this.startBackgrounds([['bgG', 'grain', " + CALM_GRAIN + "], ['bgV', 'veil', " + CALM_VEIL + ']]);\n', 1)
+    s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { cancelAnimationFrame(this.raf); ', 1)
+    s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + eng, 1)
+    open(OUT + 'MainCalm.dc.html', 'w').write(s)
+    print('MainCalm.dc.html', len(s))
+main_calm()

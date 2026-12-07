@@ -216,7 +216,8 @@ void main(){
     return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
   }
   sizeCanvas(cv, res) {
-    const w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
+    let w = Math.max(1, Math.round(cv.clientWidth * res)), h = Math.max(1, Math.round(cv.clientHeight * res));
+    const k = Math.min(1, Math.sqrt(1300000 / (w * h))); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     return [w, h];
   }
