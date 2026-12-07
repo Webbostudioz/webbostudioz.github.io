@@ -25,7 +25,7 @@ KF = {
   # the intro's own dark sky: holds until the blast, then fades to show the page background
   'bd':    ('0%%,%d%%{opacity:1}100%%{opacity:0}' % int(100 * T / (T + 1.4)), 'animation-duration:%s;animation-fill-mode:both;animation-timing-function:ease-out' % f(T + 1.4)),
   'flash': ('0%{opacity:0}8%{opacity:.95}100%{opacity:0}', 'animation-duration:1.1s;animation-delay:%s;animation-fill-mode:both;animation-timing-function:ease-out' % f(E + .34)),
-  'ring':  ('from{transform:scale(.2);opacity:.95}to{transform:scale(26);opacity:0}', 'animation-duration:1.5s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.1,.8,.3,1)'),
+  'ring':  ('0%{transform:scale(.2);opacity:0}1%{opacity:.95}100%{transform:scale(26);opacity:0}', 'animation-duration:1.5s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.1,.8,.3,1)'),
   'sh':    ('0%{transform:translate(-50%,-50%) scale(.1) rotate(0deg);opacity:0}5%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1);opacity:1}',
             'position:absolute;animation-duration:1.7s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.06,.85,.18,1);will-change:transform'),
   'spk':   ('0%{transform:rotate(var(--a)) translateX(0) scaleX(.3);opacity:0}6%{opacity:1}30%{transform:rotate(var(--a)) translateX(calc(var(--d) * .6)) scaleX(1);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scaleX(.15);opacity:0}',
@@ -73,8 +73,8 @@ CARD = ('<div style="position: absolute; left: 0; top: 0; box-sizing: border-box
         '<div style="margin-top: 4px; font-size: 10.5px; opacity: .6">{{c.l3}}</div></div>')
 
 def intro(cy, hole_scale, cap_size):
-    """The mess, the black hole and the blast. cy = vertical centre of the action (px)."""
-    c = str(cy) + 'px'
+    """The mess, the black hole and the blast. The centre is --hcy, set from the visible screen height."""
+    c = 'var(--hcy, ' + str(cy) + 'px)'
     return '''    <div aria-hidden="true" class="hh-bd" style="position: fixed; inset: 0; z-index: -1; background: #09090B; pointer-events: none">
       <sc-for list="{{ hh.stars }}" as="t" hint-placeholder-count="30"><i style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.z}}; height: {{t.z}}; border-radius: 50%; background: #F4F4F0; opacity: {{t.o}}"></i></sc-for>
     </div>
@@ -118,7 +118,7 @@ def line(fs):
         <sc-if value="{{ kb }}" hint-placeholder-val="{{ false }}"><p class="hh-line2" style="margin: 18px 0 0; font-size: ''' + fs + '''; line-height: 1.55; color: #A6A6AE">{{cur.line}}</p></sc-if>
       </div>''')
 
-HERO_D = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; overflow: hidden">
+HERO_D = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; overflow: hidden; --hcy: {{hh.cy}}">
 ''' + intro(380, '1', '34px') + '''    <div style="position: absolute; left: 0; right: 0; top: 171px; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 40px">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">{{t.eyebrow}}</span>
       ''' + headline('84px', '1.02') + '''
@@ -130,8 +130,8 @@ HERO_D = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; 
     </div>
   </section>''')
 
-HERO_P = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; overflow: hidden">
-''' + intro(400, '.55', '22px') + '''    <div style="position: relative; z-index: 4; padding: 40px 18px 0; display: flex; flex-direction: column; gap: 0">
+HERO_P = ('''  <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; overflow: hidden; --hcy: {{hh.cy}}">
+''' + intro(400, '.42', '22px') + '''    <div style="position: relative; z-index: 4; padding: 40px 18px 0; display: flex; flex-direction: column; gap: 0">
       <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">{{t.eyebrow}}</span>
       ''' + headline('42px', '1.04').replace('margin: 0 .11em', 'margin: 0 .2em 0 0').replace('margin: 22px 0 0', 'margin: 16px 0 0') + '''
       <div class="hh-up" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 12px; border-radius: 14px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 14px Inter, 'Hind Siliguri', sans-serif; text-align: left; cursor: pointer; transition: background .3s ease, border-color .3s ease, color .3s ease"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9px; background: {{o.ib}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for></div>
@@ -147,6 +147,10 @@ JS = r'''
     const T = __T__;
     let s = 11; const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
     const W = ph ? 390 : 1440, CY = ph ? 400 : 447;  // CY: centre the positions below were drawn around
+    // where the action happens: the middle of what the visitor can actually see (under the menu bar)
+    let vh = 900; try { vh = window.innerHeight || 900; } catch (e) {}
+    const cy = ph ? Math.max(250, Math.min(400, Math.round((vh - 64) * .5))) : Math.max(300, Math.min(380, Math.round((vh - 104) * .5)));
+    const base = ph ? 400 : 380, vk = ph ? Math.min(1, cy / 400) : 1;
     const sparks = [];
     for (let i = 0, n = ph ? 34 : 56; i < n; i++) { const lime = rnd() < .62;
       sparks.push({ a: ((i / n) * 360 + (rnd() - .5) * 7).toFixed(1) + 'deg', d: ((ph ? 160 : 300) + rnd() * (ph ? 260 : 520)).toFixed(0) + 'px', w: (28 + rnd() * 58).toFixed(0) + 'px', h: rnd() < .3 ? '3px' : '2px',
@@ -170,9 +174,10 @@ JS = r'''
     this.hhD = {
       ph, sparks, embers, stars,
       rings: [{ d: (T).toFixed(2) + 's', c: '#C8FF3D' }, { d: (T + .1).toFixed(2) + 's', c: 'rgba(244,244,240,.7)' }, { d: (T + .24).toFixed(2) + 's', c: 'rgba(200,255,61,.5)' }],
-      cards: cards.map(([cls, dx, dy, r, w, h], i) => ({ cls, dx: dx + 'px', dy: dy + 'px', r: r + 'deg', w: w + 'px', h: h + 'px', d: cd, fx: (i % 2 ? 10 : -8) + 'px', fy: (i % 2 ? -8 : 10) + 'px' })),
+      cy: cy + 'px',
+      cards: cards.map(([cls, dx, dy, r, w, h], i) => ({ cls, dx: dx + 'px', dy: (dy + base - cy) + 'px', r: r + 'deg', w: w + 'px', h: h + 'px', d: cd, fx: (i % 2 ? 10 : -8) + 'px', fy: (i % 2 ? -8 : 10) + 'px' })),
       chipPos: ph ? [] : [[-432, -322, -8, 10], [446, -314, 10, -8], [-452, 352, 8, -10], [456, 358, -10, 8]],
-      clutter: D.map(([k, x, y, dp, tl], i) => { const dx = (x - CX) * scaleR, dy = (y - CY) * scaleR, r0 = Math.hypot(dx, dy), t0 = Math.atan2(dy, dx) * 180 / Math.PI;
+      clutter: D.map(([k, x, y, dp, tl], i) => { const dx = (x - CX) * scaleR, dy = (y - CY) * scaleR * vk, r0 = Math.hypot(dx, dy), t0 = Math.atan2(dy, dx) * 180 / Math.PI;
         return { k, t0: t0.toFixed(1) + 'deg', r0: r0.toFixed(0) + 'px', tl: tl + 'deg', s: DEP[dp][0], o: DEP[dp][1], dt: (150 + rnd() * 70).toFixed(0) + 'deg',
           d: (1.38 + (r0 / (ph ? 420 : 720)) * .62 + rnd() * .05).toFixed(2) + 's', du: (1.15 + rnd() * .18).toFixed(2) + 's', fi: (0.05 + i * 0.045).toFixed(2) + 's', bd: (3.6 + rnd() * 2).toFixed(1) + 's' }; })
     };
@@ -219,7 +224,8 @@ JS = r'''
     return {
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
       stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, cards: D.cards, l1, l2,
-      chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: dy + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
+      cy: D.cy,
+      chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: (dy + 380 - parseInt(D.cy, 10)) + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
       clutter: D.clutter.map((c) => Object.assign({}, X[c.k], c)),
       h1: L("What do you run? We'll show you its website.", 'আপনার কিসের ব্যবসা? আমরা দেখাব তার ওয়েবসাইট।'),
       capA: L('Your business is', 'আপনার ব্যবসা এখন'), capB: L('everywhere.', 'সব জায়গায়।')

@@ -66,6 +66,7 @@ html{scroll-behavior:smooth}
 .flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
 @keyframes bspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+#work article:nth-of-type(2) .wpv{animation-delay:-3.1s;animation-duration:12.5s}#work article:nth-of-type(3) .wpv{animation-delay:-6.4s;animation-duration:10.5s}#work article:nth-of-type(4) .wpv{animation-delay:-1.7s;animation-duration:13s}
 </style>
 </helmet>
 <div lang="{{lang}}" style="position: relative; isolation: isolate; background: #09090B; color: #F4F4F0; font-family: Inter, 'Hind Siliguri', system-ui, sans-serif; overflow-x: clip">
@@ -110,7 +111,7 @@ html{scroll-behavior:smooth}
     <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05">{{t.workTitle}}</h2>
     <div class="hs" role="group" aria-label="{{t.workTitle}}" style="display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 0 18px"><sc-for list="{{ filtersP }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="flex-shrink: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid {{f.bdP}}; background: {{f.bgP}}; color: {{f.fgP}}; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: background .3s ease, color .3s ease">{{f.label}}</button></sc-for></div>
     <sc-for list="{{ work }}" as="p" hint-placeholder-count="4"><article class="cin" style="display: flex; gap: 14px; padding: 12px; border-radius: 22px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B">
-      <div class="full {{p.mcls}}" style="flex-shrink: 0; width: 112px; height: 220px; border-radius: 16px; border: 1px solid #2E2E36"></div>
+      <div class="full auto wpv {{p.mcls}}" style="flex-shrink: 0; width: 112px; height: 220px; border-radius: 16px; border: 1px solid #2E2E36"></div>
       <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px">
         <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #6E6E78"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{p.dot}}"></span>{{p.badge}}</span>
         <b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15">{{p.name}}</b>
