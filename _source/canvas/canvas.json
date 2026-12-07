@@ -1,0 +1,270 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T10:35:00Z"
+ },
+ "title": "Webbo · Homepage",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [
+  {
+   "id": "home",
+   "name": "Webbo homepage"
+  },
+  {
+   "id": "heroes",
+   "name": "New hero ideas"
+  },
+  {
+   "id": "demos",
+   "name": "Demo sites"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 9760,
+   "is_interactive": true,
+   "title": "Homepage · Hero 2 + full page (EN / বাংলা)",
+   "expand": "fill"
+  },
+  "PaperStudio.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3160,
+   "title": "B · Paper studio (light + orange)",
+   "expand": "fill"
+  },
+  "LiveBuild.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 2600,
+   "title": "C · Live build (navy + blue)",
+   "expand": "fill"
+  },
+  "HeroWords.dc.html": {
+   "x": 0,
+   "y": 11680,
+   "w": 1440,
+   "h": 860,
+   "title": "Hero 1 · Rotating word",
+   "is_interactive": true
+  },
+  "HeroPicker.dc.html": {
+   "x": 1520,
+   "y": 11680,
+   "w": 1440,
+   "h": 860,
+   "title": "Hero 2 · Pick your business",
+   "is_interactive": true
+  },
+  "HeroMask.dc.html": {
+   "x": 3040,
+   "y": 11680,
+   "w": 1440,
+   "h": 860,
+   "title": "Hero 3 · Sites inside the name",
+   "is_interactive": true
+  },
+  "HeroSlider.dc.html": {
+   "x": 0,
+   "y": 12960,
+   "w": 1440,
+   "h": 920,
+   "title": "Hero 4 · Before and after",
+   "is_interactive": true
+  },
+  "HeroChat.dc.html": {
+   "x": 1520,
+   "y": 12960,
+   "w": 1440,
+   "h": 860,
+   "title": "Hero 5 · Chat to site",
+   "is_interactive": true
+  },
+  "HeroCarousel.dc.html": {
+   "x": 3040,
+   "y": 12960,
+   "w": 1440,
+   "h": 860,
+   "title": "Hero 6 · Phone carousel",
+   "is_interactive": true
+  },
+  "DemoShop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 3090,
+   "title": "Demo · OSTHIR streetwear shop",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "demos"
+  },
+  "DemoCafe.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2920,
+   "title": "Demo · Moyna café (EN / বাংলা)",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "demos"
+  },
+  "DemoShopPhone.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 390,
+   "h": 3384,
+   "title": "Phone · OSTHIR shop",
+   "is_interactive": true,
+   "page": "demos"
+  },
+  "DemoCafePhone.dc.html": {
+   "x": 3510,
+   "y": 0,
+   "w": 390,
+   "h": 3512,
+   "title": "Phone · Moyna café (EN / বাংলা)",
+   "is_interactive": true,
+   "page": "demos"
+  },
+  "HomePhone.dc.html": {
+   "x": -480,
+   "y": 0,
+   "w": 390,
+   "h": 11540,
+   "title": "Phone · Webbo homepage",
+   "is_interactive": true
+  },
+  "HeroBurst.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "1 · Explosion",
+   "is_interactive": true,
+   "page": "heroes"
+  },
+  "HeroForge.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "2 · Particles build “webbo”",
+   "is_interactive": true,
+   "page": "heroes"
+  },
+  "HeroScroll.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 1440,
+   "h": 860,
+   "title": "3 · Scroll animation",
+   "is_interactive": true,
+   "page": "heroes"
+  },
+  "HeroType.dc.html": {
+   "x": 1520,
+   "y": 1000,
+   "w": 1440,
+   "h": 860,
+   "title": "4 · Type your name (my pick)",
+   "is_interactive": true,
+   "page": "heroes"
+  },
+  "HeroCombo.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "1 + 2 · Particles fill the cube, then it explodes",
+   "is_interactive": true,
+   "page": "heroes"
+  },
+  "HeroHole.dc.html": {
+   "x": 3040,
+   "y": 1000,
+   "w": 1440,
+   "h": 860,
+   "title": "6 · Black hole: the mess gets pulled in, then explodes",
+   "is_interactive": true,
+   "page": "heroes"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "HomePhone.dc.html",
+  "PaperStudio.dc.html",
+  "LiveBuild.dc.html",
+  "HeroWords.dc.html",
+  "HeroPicker.dc.html",
+  "HeroMask.dc.html",
+  "HeroSlider.dc.html",
+  "HeroChat.dc.html",
+  "HeroCarousel.dc.html",
+  "DemoShop.dc.html",
+  "DemoCafe.dc.html",
+  "DemoShopPhone.dc.html",
+  "DemoCafePhone.dc.html",
+  "HeroBurst.dc.html",
+  "HeroForge.dc.html",
+  "HeroCombo.dc.html",
+  "HeroHole.dc.html",
+  "HeroScroll.dc.html",
+  "HeroType.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Webbo homepage · three directions",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "t2": {
+   "x": 0,
+   "y": 11400,
+   "text": "New hero options for direction A",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "t3": {
+   "x": 0,
+   "y": 12680,
+   "text": "Three more hero options",
+   "kind": "title1",
+   "maxW": 4480
+  },
+  "d1": {
+   "x": 0,
+   "y": -300,
+   "text": "Concept demo sites",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "demos"
+  },
+  "d2": {
+   "x": 3040,
+   "y": -300,
+   "text": "Phone versions",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "demos"
+  },
+  "h1": {
+   "x": 0,
+   "y": -300,
+   "text": "New hero ideas · replace the top of the homepage",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "heroes"
+  }
+ },
+ "designSystems": []
+}

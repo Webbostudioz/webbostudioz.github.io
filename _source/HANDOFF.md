@@ -1,0 +1,49 @@
+# Webbo: handoff notes
+
+Everything needed to keep working on the Webbo site in a new chat.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Live site | https://webbostudioz.github.io (this repo, branch `main`, GitHub Pages) |
+| Design canvas | Claude artifact "Webbo · Homepage", https://claude.ai/artifact/Lumaic1dWF31NfBMEme8w1 (shared publicly) |
+| Canvas source files | `_source/canvas/` (copies of the canvas `project/` files) |
+| Build scripts | `_source/build/` |
+
+## How the site is built
+
+The canvas boards are written in the canvas "DC" format (`*.dc.html`: `<x-dc>`, `<helmet>`, `{{holes}}`, `sc-for` / `sc-if`, a `class Component extends DCLogic` script).
+`build.py` turns them into plain pages that run on `assets/dc-lite.js` (a small renderer written for this site):
+
+- `index.html`: `HomePhone.dc.html` on phones (max-width 767px), `Main.dc.html` on desktop. Both share one script, so **any homepage logic change must be made in both files**.
+- `osthir/`: `DemoShopPhone` / `DemoShop`.
+- `moyna/`: `DemoCafePhone` / `DemoCafe`.
+- `legal.py` writes `terms/`, `privacy/` and `copyright/` (EN / বাংলা).
+- `heroes.py` generates the hero idea boards (`HeroBurst`, `HeroForge`, `HeroCombo`, `HeroScroll`, `HeroType`, `HeroHole`).
+
+Images: the canvas uses uploaded `/_blob/<id>` images. `build.py` maps each id to a file in `assets/img/` (see `BLOB` at the top of `build.py`).
+
+## Deploy steps (in a Claude session)
+
+1. Clone this repo. Copy `_source/canvas/*` to `/home/claude/webbo-canvas/project/` and `_source/build/*` to `/home/claude/webbo-build/`. Copy the repo's `assets/` to `/home/claude/webbo-site/assets/`.
+2. Edit the `.dc.html` files, then run `python3 build.py` and `python3 legal.py` (they write to `/home/claude/webbo-site/`).
+3. Copy `/home/claude/webbo-site/` over the repo (keep `.git`, `_source`, `.nojekyll`, `README.md`), commit and push.
+4. Publish the changed `.dc.html` files to the canvas artifact too, so the canvas and the live site match. The artifact is shared publicly, so republishing needs `shared_live: "public"`.
+
+## Rules the owner set
+
+- Brand: dark `#09090B`, lime `#C8FF3D`, Space Grotesk + Inter (+ Hind Siliguri for Bangla). EN / বাংলা everywhere.
+- No prices on the site. No personal identity. The creator client is shown only as "Creator portfolio · private client"; never use the client's name.
+- Contact: WhatsApp 01998076384 (wa.me/8801998076384), webbostudioz@yahoo.com.
+- 10–15 days on average; payment by official methods with a written agreement; client owns the site after full payment, Webbo keeps its reusable tools.
+- 3 rounds of changes + 1 month of free fixes. After that, free support ends and all work is paid, quoted before starting (in the Terms).
+- Honest wording: OSTHIR and Moyna are labelled concept demos; "No tracking or ad cookies" (not "no cookies"); no "unhackable" promises.
+- Work step by step, show visuals, check everything before saying it is done.
+
+## Current status (7 December 2026)
+
+- Live: homepage (desktop + phone), OSTHIR and Moyna demos, Terms / Privacy / Copyright, mockup form that opens WhatsApp prefilled.
+- In progress: choosing a new hero (top of the homepage). Boards are on the canvas page "New hero ideas". Favourite so far: **6 · Black hole** (`HeroHole.dc.html`): business clutter (WhatsApp chats, bKash SMS, sticky notes) spirals into a black hole, it explodes, and the clean hero lands with four site cards.
+- Next once a hero is chosen: Bangla text, a lighter phone version, play the full intro only on the first visit (a click or scroll skips it), then put it on the live site.
+- Waiting on the owner: registered business name / trade licence for the legal pages; maybe a client agreement template.

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moyna Coffee · Phone (Webbo concept)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5EEE3}
+a{color:#2B1D14}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.foil{background-image:linear-gradient(115deg,#C65D3B 0%,#F2B37A 18%,#8B3A22 36%,#F7D9A8 52%,#C65D3B 70%,#E8A36B 86%,#C65D3B 100%);background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite alternate}@keyframes foil{from{background-position:0% 50%}to{background-position:100% 50%}}
+.beam{position:absolute;inset:-2px;border-radius:inherit;overflow:hidden;pointer-events:none}.beam::before{content:"";position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(from 0deg,rgba(198,93,59,0) 0deg,rgba(198,93,59,0) 250deg,#C65D3B 320deg,rgba(198,93,59,0) 360deg);animation:bspin 5s linear infinite;will-change:transform}
+.steam{animation:steam 3.2s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleY(.8)}30%{opacity:.75}100%{opacity:0;transform:translateY(-40px) scaleY(1.15)}}
+.swirl{animation:swirl 30s linear infinite;transform-origin:150px 150px}@keyframes swirl{to{transform:rotate(360deg)}}
+.bean{animation:bean 9s ease-in-out infinite alternate}@keyframes bean{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-22px) rotate(40deg)}}
+.cupsway{animation:cupsway 8s ease-in-out infinite}@keyframes cupsway{0%,100%{transform:rotateX(10deg) rotateY(-12deg)}50%{transform:rotateX(-6deg) rotateY(12deg)}}
+.lt{display:inline-block;animation:lt .8s cubic-bezier(.16,1,.3,1) both}@keyframes lt{from{transform:translateY(105%)}to{transform:none}}
+.rise{animation:rise .8s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.menuin{animation:menuin .5s cubic-bezier(.16,1,.3,1) both}@keyframes menuin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pulse{animation:pulse 2s ease-out infinite}@keyframes pulse{from{box-shadow:0 0 0 0 rgba(124,139,106,.6)}to{box-shadow:0 0 0 10px rgba(124,139,106,0)}}
+.flap{animation:flap 3s ease-in-out infinite;transform-origin:30px 30px}@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+.pin{animation:pin 1.6s ease-in-out infinite alternate}@keyframes pin{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.barin{animation:barin .5s cubic-bezier(.34,1.56,.64,1) both}@keyframes barin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.bump{animation:bump .45s cubic-bezier(.34,1.56,.64,1) both}@keyframes bump{from{transform:scale(1.5)}to{transform:scale(1)}}.bump2{animation:bump2 .45s cubic-bezier(.34,1.56,.64,1) both}@keyframes bump2{from{transform:scale(1.5)}to{transform:scale(1)}}
+.sheet{animation:sheet .5s cubic-bezier(.16,1,.3,1) both}@keyframes sheet{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+.fade{animation:fade .35s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}
+.tick{stroke-dasharray:60;stroke-dashoffset:60;animation:tick .7s .2s ease forwards}@keyframes tick{to{stroke-dashoffset:0}}
+.fill{animation:fill 7.5s linear both}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.press{transition:transform .2s ease}.press:active{transform:scale(.96)}
+.inp:focus{outline:none;border-color:#C65D3B;box-shadow:0 0 0 3px rgba(198,93,59,.18)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+html{scroll-behavior:smooth}
+.flt,.pfloat,.beamray,.orb,.mq,.atk,.ptc,.drift,.bean,.sway,.cupsway{will-change:transform}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div lang="{{lang}}" style="position: relative; background: #F5EEE3; color: #2B1D14; font-family: Inter, 'Hind Siliguri', system-ui, sans-serif; overflow-x: clip">
+
+  <nav aria-label="Café" style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; background: rgba(245,238,227,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(43,29,20,.08)">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px">
+      <svg class="flap" aria-hidden="true" width="38" height="38" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#2B1D14"></circle><path d="M16 36 Q20 20 34 20 Q44 20 46 28 L52 30 L46 32 Q44 42 32 42 Q24 42 16 36 Z" fill="#F2D49B"></path><circle cx="40" cy="27" r="2.2" fill="#2B1D14"></circle><path d="M22 34 Q30 30 38 36" fill="none" stroke="#C65D3B" stroke-width="2.4" stroke-linecap="round"></path></svg>
+      <b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -.03em">{{t.brand}}</b>
+    </a>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <div role="group" aria-label="Language" style="position: relative; display: inline-flex; padding: 3px; border-radius: 999px; background: #EADFCD"><span aria-hidden="true" style="position: absolute; top: 3px; left: 3px; width: 44px; height: 38px; border-radius: 999px; background: #FFF8EE; transform: translateX({{langX}}); transition: transform .4s cubic-bezier(.16,1,.3,1)"></span><button type="button" aria-pressed="{{enOn}}" onClick="{{ toEn }}" style="position: relative; width: 44px; height: 38px; border: 0; border-radius: 999px; background: transparent; color: #2B1D14; font: 600 13px Inter, sans-serif; cursor: pointer">EN</button><button type="button" aria-pressed="{{bnOn}}" onClick="{{ toBn }}" style="position: relative; width: 44px; height: 38px; border: 0; border-radius: 999px; background: transparent; color: #2B1D14; font: 600 14px 'Hind Siliguri', sans-serif; cursor: pointer">বাং</button></div>
+      <button type="button" onClick="{{ openSheet }}" aria-label="{{t.tray}}, {{trayCount}}" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border-radius: 999px; border: 0; background: #2B1D14; color: #FFF8EE; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"></path><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"></path><path d="M9 3c-1 1.5 1 2.5 0 4"></path><path d="M13 3c-1 1.5 1 2.5 0 4"></path></svg><span class="{{bumpCls}}" style="min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #C65D3B; display: inline-flex; align-items: center; justify-content: center; font: 700 12px Inter, 'Hind Siliguri', sans-serif">{{trayCount}}</span></button>
+    </div>
+  </nav>
+
+  <section id="top" onMouseMove="{{ heroMove }}" onMouseLeave="{{ heroLeave }}" style="position: relative; padding: 22px 16px 40px; display: flex; flex-direction: column; gap: 18px">
+    <span class="rise" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: {{openBg}}; color: {{openFg}}; font-size: 13px; font-weight: 600"><span class="{{openPulse}}" style="width: 8px; height: 8px; border-radius: 50%; background: {{openDot}}"></span>{{openText}}</span>
+    <h1 aria-label="{{t.h1a}} {{t.h1b}}" style="margin: 0; font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -.05em; line-height: .98">
+      <span style="display: block; overflow: hidden; padding-bottom: .04em"><span class="lt" style="animation-delay: .1s">{{t.h1a}}</span></span>
+      <span style="display: block; overflow: hidden; padding-bottom: .1em"><span class="lt" style="animation-delay: .22s"><span class="foil">{{t.h1b}}</span></span></span>
+    </h1>
+    <p class="rise" style="animation-delay: .35s; margin: 0; font-size: 16px; line-height: 1.6; color: #5E4A3C">{{t.lead}}</p>
+    <div class="rise" style="animation-delay: .45s; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="#menu" class="press" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #C65D3B; color: #FFF8EE; text-decoration: none; font-size: 15px; font-weight: 600">{{t.orderAhead}}</a>
+      <a href="#book" class="press" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; border: 1.5px solid #2B1D14; text-decoration: none; font-size: 15px; font-weight: 600">{{t.bookTable}}</a>
+    </div>
+    <div aria-hidden="true" style="position: relative; height: 360px; margin-top: 4px; perspective: 900px">
+      <div style="position: absolute; left: 50%; top: 10px; width: 330px; height: 330px; margin-left: -165px; border-radius: 50%; background: #F2D49B"></div>
+      <div style="position: absolute; left: 50%; top: 60px; width: 240px; height: 240px; margin-left: -120px; border-radius: 50%; background: #7C8B6A; opacity: .22"></div>
+      <sc-for list="{{ beans }}" as="b" hint-placeholder-count="5"><svg class="bean" viewBox="0 0 40 52" style="position: absolute; left: {{b.x}}; top: {{b.y}}; width: {{b.s}}; height: {{b.h}}; animation-delay: {{b.d}}"><ellipse cx="20" cy="26" rx="17" ry="23" fill="#5A3A26"></ellipse><path d="M20 5 Q12 26 20 47" fill="none" stroke="#2B1D14" stroke-width="3" stroke-linecap="round"></path></svg></sc-for>
+      <div style="position: absolute; left: 50%; top: 50px; width: 270px; height: 270px; margin-left: -135px; transform: {{cupTf}}; transition: transform .35s ease-out">
+        <div class="cupsway" style="position: absolute; inset: 0">
+          <svg viewBox="0 0 300 300" style="width: 100%; height: 100%; filter: drop-shadow(0 30px 30px rgba(43,29,20,.28))">
+            <ellipse cx="150" cy="160" rx="140" ry="132" fill="#FFF8EE"></ellipse>
+            <circle cx="150" cy="150" r="104" fill="#FFFFFF" stroke="#EADFCD" stroke-width="3"></circle>
+            <circle cx="150" cy="150" r="82" fill="#8B5A3C"></circle>
+            <g class="swirl"><path d="M150 112 C128 92 100 112 116 136 C126 152 150 168 150 188 C150 168 174 152 184 136 C200 112 172 92 150 112 Z" fill="#F7E7CF"></path><path d="M150 196 Q150 206 150 214" stroke="#F7E7CF" stroke-width="6" stroke-linecap="round"></path></g>
+            <path d="M250 140 Q282 150 268 178 Q258 192 240 186" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"></path>
+          </svg>
+          <span style="position: absolute; inset: 26px; border-radius: 50%; background: radial-gradient(circle 90px at {{gx}} {{gy}}, rgba(255,255,255,.4), rgba(255,255,255,0) 70%)"></span>
+        </div>
+      </div>
+      <svg viewBox="0 0 120 120" style="position: absolute; left: 50%; top: -6px; width: 96px; height: 96px; margin-left: -48px"><path class="steam" d="M30 110 Q14 86 30 64 Q46 42 30 20" fill="none" stroke="#8A6E58" stroke-width="5" stroke-linecap="round"></path><path class="steam" style="animation-delay: 1s" d="M60 110 Q44 86 60 64 Q76 42 60 20" fill="none" stroke="#8A6E58" stroke-width="5" stroke-linecap="round"></path><path class="steam" style="animation-delay: 2s" d="M90 110 Q74 86 90 64 Q106 42 90 20" fill="none" stroke="#8A6E58" stroke-width="5" stroke-linecap="round"></path></svg>
+    </div>
+    <div style="position: relative; margin: -70px 8px 0; border-radius: 22px; transform: rotate(-2deg)">
+      <span class="beam" aria-hidden="true"></span>
+      <div style="position: relative; padding: 16px 18px; border-radius: 22px; background: rgba(255,248,238,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 20px 50px rgba(43,29,20,.15); display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #C65D3B">{{t.special}}</span>
+        <b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 22px; letter-spacing: -.02em">{{t.spName}}</b>
+        <span style="font-size: 13px; color: #5E4A3C">{{t.spDesc}}</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px"><b style="font-size: 19px">{{t.spPrice}}</b><button type="button" class="press" onClick="{{ addSpecial }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #2B1D14; color: #FFF8EE; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">+ {{t.add}}</button></div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><sc-for list="{{ payBadges }}" as="b" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: #EADFCD; color: #2B1D14; font-size: 12px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{b.c}}"></span>{{b.n}}</span></sc-for></div>
+  </section>
+
+  <section id="menu" style="background: #2B1D14; color: #F5EEE3; padding: 56px 16px 28px">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #E8A36B">{{t.menuEyebrow}}</span>
+    <h2 style="margin: 10px 0 20px; font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 800; letter-spacing: -.05em; line-height: .95">{{t.menuTitle}}</h2>
+    <div role="tablist" aria-label="{{t.menuTitle}}" style="position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #3A2A1F"><span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: calc((100% - 20px) / 4); height: 44px; border-radius: 999px; background: #F2D49B; transform: translateX({{tabX}}); transition: transform .45s cubic-bezier(.16,1,.3,1)"></span><sc-for list="{{ tabs }}" as="b" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{b.on}}" onClick="{{b.pick}}" style="position: relative; flex: 1; height: 44px; border: 0; border-radius: 999px; background: transparent; color: {{b.fg}}; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: color .3s ease">{{b.label}}</button></sc-for></div>
+    <div style="margin-top: 14px">
+      <sc-if value="{{ ma }}" hint-placeholder-val="{{ true }}"><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><li class="menuin" style="animation-delay: {{m.d}}; display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #3A2A1F"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em">{{m.n}}</b><sc-if value="{{m.hasTag}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 8px; border-radius: 999px; background: {{m.tagBg}}; color: #2B1D14; display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: .06em">{{m.tag}}</span></sc-if></span><span style="font-size: 13px; line-height: 1.4; color: #BFAE9C">{{m.desc}}</span><b style="font-size: 16px; color: #F2D49B">{{m.p}}</b></span><button type="button" class="press" aria-label="{{t.add}} {{m.n}}" onClick="{{m.add}}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #F2D49B; background: {{m.bg}}; color: {{m.fg}}; font: 700 18px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: background .25s ease">{{m.mark}}</button></li></sc-for></ul></sc-if>
+      <sc-if value="{{ mb }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><li class="menuin" style="animation-delay: {{m.d}}; display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #3A2A1F"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -.02em">{{m.n}}</b><sc-if value="{{m.hasTag}}" hint-placeholder-val="{{ false }}"><span style="height: 20px; padding: 0 8px; border-radius: 999px; background: {{m.tagBg}}; color: #2B1D14; display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: .06em">{{m.tag}}</span></sc-if></span><span style="font-size: 13px; line-height: 1.4; color: #BFAE9C">{{m.desc}}</span><b style="font-size: 16px; color: #F2D49B">{{m.p}}</b></span><button type="button" class="press" aria-label="{{t.add}} {{m.n}}" onClick="{{m.add}}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #F2D49B; background: {{m.bg}}; color: {{m.fg}}; font: 700 18px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: background .25s ease">{{m.mark}}</button></li></sc-for></ul></sc-if>
+    </div>
+    <div style="position: sticky; bottom: 14px; z-index: 10; margin-top: 20px; min-height: 60px">
+      <sc-if value="{{ trayFull }}" hint-placeholder-val="{{ true }}"><button type="button" class="barin" onClick="{{ openSheet }}" style="position: relative; width: 100%; min-height: 60px; padding: 0 8px 0 20px; border: 0; border-radius: 999px; background: #C65D3B; color: #FFF8EE; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 15px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; box-shadow: 0 16px 40px rgba(0,0,0,.35)"><span style="display: flex; align-items: center; gap: 10px"><span class="{{bumpCls}}" style="min-width: 28px; height: 28px; padding: 0 8px; box-sizing: border-box; border-radius: 14px; background: #FFF8EE; color: #C65D3B; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">{{trayCount}}</span>{{t.viewOrder}}</span><span style="display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; background: #2B1D14; font-weight: 700">{{trayTotal}} →</span></button></sc-if>
+      <sc-if value="{{ trayEmpty }}" hint-placeholder-val="{{ false }}"><div style="min-height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1.5px dashed #5A4535; font-size: 14px; color: #BFAE9C">{{t.trayEmpty}}</div></sc-if>
+    </div>
+  </section>
+
+  <section id="book" style="padding: 56px 16px 40px; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 52px; font-weight: 800; letter-spacing: -.05em; line-height: .95">{{t.bookTitle}}</h2>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5E4A3C">{{t.bookLead}}</p>
+    <div style="margin-top: 6px; border-radius: 24px; background: #FFF8EE; border: 1px solid #EADFCD; padding: 20px 16px; box-shadow: 0 24px 50px rgba(43,29,20,.08)">
+      <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}"><form onSubmit="{{ submit }}" novalidate style="display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.day}}</span><div class="hs" role="group" aria-label="{{t.day}}" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scroll-snap-type: x mandatory"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="flex-shrink: 0; scroll-snap-align: start; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0; border-radius: 16px; border: 1.5px solid {{d.bd}}; background: {{d.bg}}; color: {{d.fg}}; cursor: pointer; font-family: Inter, 'Hind Siliguri', sans-serif; transition: background .2s ease"><span style="font-size: 12px; font-weight: 600">{{d.wd}}</span><b style="font-size: 20px">{{d.n}}</b></button></sc-for></div></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.time}}</span><div role="group" aria-label="{{t.time}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ slots }}" as="s" hint-placeholder-count="10"><button type="button" aria-pressed="{{s.on}}" disabled="{{s.full}}" onClick="{{s.pick}}" style="min-height: 46px; border-radius: 12px; border: 1.5px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}}; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: {{s.cur}}; text-decoration: {{s.dec}}">{{s.t}}</button></sc-for></div></div>
+        <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.guests}}</span><div style="display: inline-flex; align-items: center; height: 50px; border-radius: 999px; border: 1.5px solid #D9CBB4"><button type="button" aria-label="Fewer guests" onClick="{{ gMinus }}" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: #2B1D14">−</button><b style="min-width: 28px; text-align: center; font-size: 18px">{{guests}}</b><button type="button" aria-label="More guests" onClick="{{ gPlus }}" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: #2B1D14">+</button></div></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label for="cm-name" style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.name}}</label><input id="cm-name" class="inp" autocomplete="name" onInput="{{ setName }}" style="height: 50px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{bName}}; background: #FFFFFF; font: 16px Inter, 'Hind Siliguri', sans-serif; color: #2B1D14"></div>
+        <div style="display: flex; flex-direction: column; gap: 8px"><label for="cm-ph" style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.phone}}</label><input id="cm-ph" class="inp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" onInput="{{ setPh }}" style="height: 50px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{bPh}}; background: #FFFFFF; font: 16px Inter, sans-serif; color: #2B1D14"></div>
+        <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; color: #B3361C">{{errMsg}}</span></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px dashed #D9CBB4"><span style="font-size: 14px; color: #5E4A3C">{{summary}}</span><button type="submit" class="press" style="min-height: 54px; border: 0; border-radius: 999px; background: #C65D3B; color: #FFF8EE; font: 600 16px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">{{t.request}} →</button></div>
+      </form></sc-if>
+      <sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}"><div class="rise" role="status" style="min-height: 340px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center">
+        <svg aria-hidden="true" width="80" height="80" viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#7C8B6A"></circle><path class="tick" d="M18 31 l8 8 l16 -18" fill="none" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -.03em">{{t.doneTitle}}</b>
+        <span style="font-size: 15px; line-height: 1.55; color: #5E4A3C">{{doneLine}}</span>
+        <button type="button" onClick="{{ again }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #2B1D14; background: transparent; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; color: #2B1D14">{{t.again}}</button>
+      </div></sc-if>
+    </div>
+  </section>
+
+  <section id="visit" style="padding: 0 16px 48px">
+    <div style="border-radius: 26px; overflow: hidden; background: #FFF8EE; border: 1px solid #EADFCD">
+      <div aria-hidden="true" style="position: relative; height: 230px; background: #E7DCC6">
+        <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><rect width="600" height="440" fill="#E7DCC6"></rect><path d="M-20 300 Q200 260 360 320 T640 290" fill="none" stroke="#A9C0C9" stroke-width="38"></path><path d="M0 120 L600 150" stroke="#FFF8EE" stroke-width="22"></path><path d="M180 0 L240 440" stroke="#FFF8EE" stroke-width="22"></path><path d="M420 0 L380 440" stroke="#FFF8EE" stroke-width="16"></path><path d="M0 220 L600 230" stroke="#FFF8EE" stroke-width="12"></path><rect x="40" y="20" width="110" height="80" rx="8" fill="#C9D3A8"></rect><rect x="270" y="160" width="90" height="50" rx="8" fill="#D9CBB4"></rect><rect x="460" y="40" width="110" height="90" rx="8" fill="#C9D3A8"></rect><text x="120" y="350" style="font: 600 22px Inter, sans-serif" fill="#6E8A94">Dhanmondi Lake</text></svg>
+        <div class="pin" style="position: absolute; left: 50%; top: 40%; margin-left: -20px"><svg width="40" height="51" viewBox="0 0 44 56"><path d="M22 54 C22 54 4 34 4 21 A18 18 0 0 1 40 21 C40 34 22 54 22 54 Z" fill="#C65D3B" stroke="#2B1D14" stroke-width="2.5"></path><circle cx="22" cy="21" r="7" fill="#FFF8EE"></circle></svg></div>
+        <span style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -42px); padding: 6px 10px; border-radius: 10px; background: #2B1D14; color: #FFF8EE; font-size: 12px; font-weight: 600; white-space: nowrap">{{t.brand}}</span>
+      </div>
+      <div style="padding: 22px 18px; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -.04em">{{t.visitTitle}}</h2>
+        <span style="font-size: 15px; line-height: 1.55; color: #5E4A3C">{{t.address}}</span>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px"><tbody><sc-for list="{{ hours }}" as="h" hint-placeholder-count="2"><tr style="background: {{h.bg}}"><td style="padding: 11px 12px; border-radius: 10px 0 0 10px; font-weight: {{h.w}}">{{h.d}}</td><td style="padding: 11px 12px; border-radius: 0 10px 10px 0; text-align: right; font-weight: {{h.w}}">{{h.t}}</td></tr></sc-for></tbody></table>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><a href="#visit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #2B1D14; color: #FFF8EE; text-decoration: none; font-size: 14px; font-weight: 600">{{t.directions}}</a><a href="#visit" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1.5px solid #2B1D14; text-decoration: none; font-size: 14px; font-weight: 600">{{t.call}}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid #EADFCD; padding: 22px 16px 30px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #8A6E58">
+    <b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 24px; font-weight: 800; color: #2B1D14">{{t.brand}}</b>
+    <span>{{t.footLine}}</span>
+    <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; background: #2B1D14; color: #F5EEE3; font-size: 12px; font-weight: 600">Concept site by webbo<span style="width: 6px; height: 6px; border-radius: 50%; background: #C8FF3D"></span></span>
+  </footer>
+
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="fade" aria-label="Close" onClick="{{ closeSheet }}" style="position: fixed; inset: 0; z-index: 33; border: 0; padding: 0; background: rgba(43,29,20,.58); cursor: pointer"></button>
+    <aside class="sheet" role="dialog" aria-label="{{t.tray}}" style="position: fixed; z-index: 34; left: 0; right: 0; top: {{sTop}}; height: {{sH}}; background: #F5EEE3; border-radius: {{sR}}; overflow: hidden; box-shadow: 0 -20px 60px rgba(0,0,0,.25); display: flex; flex-direction: column">
+      <div style="padding: 16px 18px; border-bottom: 1px solid #EADFCD; display: flex; justify-content: space-between; align-items: center"><span style="display: flex; flex-direction: column"><b style="font-family: 'Bricolage Grotesque', 'Hind Siliguri', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -.03em">{{sheetTitle}}</b><span style="font-size: 13px; color: #8A6E58">{{trayLine}}</span></span><button type="button" aria-label="Close" onClick="{{ closeSheet }}" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D9CBB4; background: transparent; font-size: 16px; cursor: pointer; color: #2B1D14">✕</button></div>
+      <sc-if value="{{ trayView }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+        <div style="flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+          <sc-if value="{{ trayEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 0; text-align: center; font-size: 15px; color: #8A6E58">{{t.trayEmpty}}</div></sc-if>
+          <sc-for list="{{ tray }}" as="x" hint-placeholder-count="2"><div class="pop" style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: #FFF8EE"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">{{x.n}}</b><span style="font-size: 13px; color: #8A6E58">{{x.p}}</span></span><div style="display: inline-flex; align-items: center; border-radius: 999px; background: #EADFCD"><button type="button" aria-label="Less" onClick="{{x.minus}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 18px; cursor: pointer; color: #2B1D14">−</button><b style="min-width: 20px; text-align: center; font-size: 15px">{{x.q}}</b><button type="button" aria-label="More" onClick="{{x.plus}}" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 18px; cursor: pointer; color: #2B1D14">+</button></div></div></sc-for>
+          <sc-if value="{{ trayFull }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.howCaps}}</span><div role="group" aria-label="{{t.how}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="min-height: 48px; border-radius: 14px; border: 1.5px solid {{m.bd}}; background: {{m.bg}}; color: #2B1D14; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">{{m.t}}</button></sc-for></div></div>
+            <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A6E58">{{t.payWith}}</span><div role="group" aria-label="{{t.payWith}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ pays }}" as="p" hint-placeholder-count="4"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 12px; border-radius: 14px; border: 1.5px solid {{p.bd}}; background: {{p.bg}}; color: #2B1D14; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; text-align: left"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{p.c}}; flex-shrink: 0"></span>{{p.n}}</button></sc-for></div></div>
+            <sc-if value="{{ trayErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #B3361C">{{t.pickPay}}</span></sc-if>
+          </div></sc-if>
+        </div>
+        <sc-if value="{{ trayFull }}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 18px 18px; border-top: 1px solid #EADFCD; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; font-size: 17px"><b>{{t.total}}</b><b>{{trayTotal}}</b></div><button type="button" class="press" onClick="{{ placeOrder }}" style="min-height: 54px; border: 0; border-radius: 999px; background: {{placeBg}}; color: #FFF8EE; font: 700 15px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">{{placeLabel}}</button></div></sc-if>
+      </div></sc-if>
+      <sc-if value="{{ ticketView }}" hint-placeholder-val="{{ false }}"><div class="pop" role="status" style="flex: 1; overflow-y: auto; padding: 20px 18px; display: flex; flex-direction: column; gap: 18px">
+        <div style="position: relative; border-radius: 22px"><span class="beam" aria-hidden="true"></span><div style="position: relative; border-radius: 22px; background: #FFF8EE; padding: 20px; display: flex; justify-content: space-between; align-items: flex-start"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #8A6E58">{{t.orderNo}}</span><b style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 60px; font-weight: 800; letter-spacing: -.04em; line-height: 1">{{ticket}}</b></span><span style="height: 30px; padding: 0 12px; border-radius: 999px; background: #EADFCD; display: inline-flex; align-items: center; font-size: 12px; font-weight: 700">{{ticketMode}}</span></div></div>
+        <div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{ stages }}" as="s" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: {{s.bg}}; color: #FFF8EE; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; transition: background .4s ease">{{s.mark}}</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 15px; color: {{s.fg}}">{{s.t}}</b><span style="font-size: 12px; color: #8A6E58">{{s.d}}</span></span></div></sc-for></div>
+        <span style="position: relative; display: block; height: 6px; border-radius: 3px; background: #EADFCD; overflow: hidden"><sc-if value="{{ brewing }}" hint-placeholder-val="{{ false }}"><span class="fill" style="position: absolute; inset: 0; background: #C65D3B; transform-origin: left center"></span></sc-if><sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: #7C8B6A"></span></sc-if></span>
+        <div style="padding: 12px 14px; border-radius: 14px; background: #FFF8EE; font-size: 14px; line-height: 1.5; color: #5E4A3C">{{ticketNote}}</div>
+        <button type="button" onClick="{{ newOrder }}" style="min-height: 48px; border-radius: 999px; border: 1.5px solid #2B1D14; background: transparent; color: #2B1D14; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">{{t.newOrder}}</button>
+      </div></sc-if>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3512}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', tab: 0, mk: 0, tray: {}, bump: 0, mode: 0, pay: -1, trayErr: false, ticket: '', stage: 0, sheet: false, sAnchor: 0, day: 0, slot: -1, guests: 2, booked: false, err: '', gx: '50%', gy: '40%', rx: 0, ry: 0 };
+    this.vals = { name: '', ph: '' };
+  }
+  componentWillUnmount() { clearTimeout(this.s1); clearTimeout(this.s2); }
+  renderVals() {
+    const st = this.state, bn = st.lang === 'bn';
+    const L = (e, b) => (bn ? b : e);
+    const num = (s) => (bn ? String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(s));
+    const tk = (n) => '৳' + num(n.toLocaleString('en-US'));
+    const t = {
+      brand: L('Moyna', 'ময়না'), orderAhead: L('Order ahead', 'আগে অর্ডার'),
+      h1a: L('Slow coffee in', 'ব্যস্ত ঢাকায়'), h1b: L('fast Dhaka.', 'ধীরে এক কাপ।'),
+      lead: L('A small café by the lake. Order ahead and skip the queue, or book a table and stay a while.', 'লেকের পাশে ছোট্ট একটা ক্যাফে। আগে অর্ডার দিয়ে লাইন এড়ান, অথবা টেবিল বুক করে আরাম করে বসুন।'),
+      bookTable: L('Book a table', 'টেবিল বুকিং'), add: L('Add', 'যোগ করুন'),
+      special: L("TODAY'S SPECIAL", 'আজকের বিশেষ'), spName: L('Gur Cheesecake', 'গুড়ের চিজকেক'), spDesc: L('Nolen gur glaze, only 12 a day.', 'নলেন গুড়ের গ্লেজ, দিনে মাত্র ১২টি।'), spPrice: L('৳350', '৳৩৫০'),
+      menuEyebrow: L('ORDER AHEAD · PICKUP OR DINE-IN', 'আগে অর্ডার · পিকআপ বা বসে খাওয়া'), menuTitle: L('The menu', 'মেনু'),
+      tray: L('Your order', 'আপনার অর্ডার'), viewOrder: L('View order', 'অর্ডার দেখুন'), trayEmpty: L('Tap + on anything to start your order.', 'অর্ডার শুরু করতে যেকোনো আইটেমে + চাপুন।'), how: L('How', 'কীভাবে'), howCaps: L('HOW', 'কীভাবে'), payWith: L('PAY WITH', 'পেমেন্ট'), total: L('Total', 'মোট'), pickPay: L('Choose how you want to pay.', 'কীভাবে পেমেন্ট করবেন বেছে নিন।'),
+      orderNo: L('ORDER', 'অর্ডার'), newOrder: L('Start a new order', 'নতুন অর্ডার'), ticketTitle: L('Order placed', 'অর্ডার হয়েছে'),
+      bookTitle: L('Book a table', 'টেবিল বুক করুন'), bookLead: L('Pick a day and time. We confirm every booking by SMS within the hour.', 'দিন ও সময় বেছে নিন। প্রতিটি বুকিং আমরা এক ঘণ্টার মধ্যে এসএমএসে কনফার্ম করি।'),
+      day: L('DAY', 'দিন'), time: L('TIME', 'সময়'), guests: L('GUESTS', 'অতিথি'), name: L('NAME', 'নাম'), phone: L('PHONE', 'ফোন'), request: L('Request booking', 'বুকিং পাঠান'),
+      doneTitle: L('Table requested!', 'বুকিং পাঠানো হয়েছে!'), again: L('Book another', 'আরেকটি বুক করুন'),
+      visitTitle: L('Come say hi', 'চলে আসুন'), address: L('House 00, Road 00, Dhanmondi, Dhaka · 2 min walk from the lake', 'বাড়ি ০০, রোড ০০, ধানমন্ডি, ঢাকা · লেক থেকে ২ মিনিটের হাঁটা পথ'), directions: L('Directions', 'রাস্তা দেখুন'), call: L('Call us', 'কল করুন'),
+      footLine: L('Dhanmondi, Dhaka · Open every day', 'ধানমন্ডি, ঢাকা · প্রতিদিন খোলা')
+    };
+    const MENU = [
+      [['latte', L('Gur Latte', 'গুড়ের লাতে'), L('Our signature, with date-palm jaggery', 'আমাদের বিশেষ, খেজুরের গুড় দিয়ে'), 280, L('SIGNATURE', 'বিশেষ'), '#F2D49B'], ['esp', L('Espresso', 'এসপ্রেসো'), L('Single origin, roasted in Dhaka', 'সিঙ্গেল অরিজিন, ঢাকায় রোস্ট করা'), 180], ['ice', L('Iced Americano', 'আইসড আমেরিকানো'), L('Long, cold and clean', 'লম্বা, ঠান্ডা আর হালকা'), 240], ['span', L('Spanish Latte', 'স্প্যানিশ লাতে'), L('Sweet and creamy, hot or iced', 'মিষ্টি আর ক্রিমি, গরম বা ঠান্ডা'), 320, L('POPULAR', 'জনপ্রিয়'), '#C9D3A8']],
+      [['masala', L('Masala Cha', 'মশলা চা'), L('Ginger, cardamom and clove', 'আদা, এলাচ আর লবঙ্গ'), 120], ['malai', L('Malai Cha', 'মালাই চা'), L('Thick, slow-cooked milk tea', 'ঘন, ধীরে জ্বাল দেওয়া দুধ চা'), 150, L('POPULAR', 'জনপ্রিয়'), '#C9D3A8'], ['lemon', L('Lemon-Mint Iced Tea', 'লেবু-পুদিনা আইসড টি'), L('Fresh mint, lime and black tea', 'তাজা পুদিনা, লেবু আর চা'), 180]],
+      [['crois', L('Butter Croissant', 'বাটার ক্রোয়াসাঁ'), L('Baked every morning', 'প্রতিদিন সকালে বেক করা'), 220], ['puff', L('Chicken Puff', 'চিকেন পাফ'), L('Flaky pastry, spiced chicken', 'মুচমুচে পেস্ট্রি, মশলাদার চিকেন'), 160], ['toast', L('Egg & Cheese Toastie', 'ডিম-চিজ টোস্টি'), L('Sourdough, cheddar, chilli', 'সাওয়ারডো, চেডার, কাঁচামরিচ'), 280, L('NEW', 'নতুন'), '#F2D49B']],
+      [['cheese', L('Gur Cheesecake', 'গুড়ের চিজকেক'), L('Nolen gur glaze, 12 a day', 'নলেন গুড়ের গ্লেজ, দিনে ১২টি'), 350, L('LIMITED', 'সীমিত'), '#F2D49B'], ['brownie', L('Fudge Brownie', 'ফাজ ব্রাউনি'), L('Dark chocolate, served warm', 'ডার্ক চকলেট, গরম পরিবেশন'), 220], ['doi', L('Mishti Doi Parfait', 'মিষ্টি দই পারফে'), L('Sweet yoghurt, granola, fruit', 'মিষ্টি দই, গ্রানোলা, ফল'), 260]]
+    ];
+    const ALL = {}; MENU.forEach((g) => g.forEach((m) => { ALL[m[0]] = { n: m[1], p: m[3] }; }));
+    const setQ = (id, d) => { const tray = Object.assign({}, this.state.tray); tray[id] = Math.max(0, (tray[id] || 0) + d); if (!tray[id]) delete tray[id]; this.setState({ tray, trayErr: false, bump: this.state.bump + (d > 0 ? 1 : 0) }); };
+    const ids = Object.keys(st.tray);
+    const count = ids.reduce((a, id) => a + st.tray[id], 0);
+    const totalN = ids.reduce((a, id) => a + st.tray[id] * ALL[id].p, 0);
+    const TABS = [L('Coffee', 'কফি'), L('Tea', 'চা'), L('Bites', 'নাস্তা'), L('Sweets', 'মিষ্টি')];
+    const PAYS = [{ n: 'bKash', c: '#D12053' }, { n: 'Nagad', c: '#EC1C24' }, { n: L('Card', 'কার্ড'), c: '#1A1F71' }, { n: L('Pay at counter', 'কাউন্টারে পেমেন্ট'), c: '#7C8B6A' }];
+    const MODES = [L('Pickup', 'পিকআপ'), L('Dine-in', 'বসে খাওয়া')];
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+    const dow = now.getDay(), hr = now.getHours() + now.getMinutes() / 60;
+    const openH = dow === 5 ? 15 : 8, open = hr >= openH && hr < 23;
+    const friNext = (dow === 5 && hr < 15) || (dow === 4 && hr >= 23);
+    const WD = bn ? ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const days = [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(now); d.setDate(now.getDate() + i); const on = st.day === i; return { wd: i === 0 ? L('Today', 'আজ') : WD[d.getDay()], n: num(d.getDate()), on: on ? 'true' : 'false', bd: on ? '#2B1D14' : '#EADFCD', bg: on ? '#2B1D14' : '#FFFFFF', fg: on ? '#FFF8EE' : '#2B1D14', pick: () => this.setState({ day: i, slot: -1, err: '' }), label: i === 0 ? L('today', 'আজ') : WD[d.getDay()] + ' ' + num(d.getDate()) }; });
+    const SL = ['5:00', '5:30', '6:00', '6:30', '7:00', '7:30', '8:00', '8:30', '9:00', '9:30'];
+    const fullSet = [[2, 5, 6], [6], [4, 7], [], [5, 6, 7], [0, 6], [6, 8]][st.day];
+    const slots = SL.map((x, i) => { const full = fullSet.indexOf(i) >= 0, on = st.slot === i; return { t: bn ? (i < 2 ? 'বিকাল ' : i < 6 ? 'সন্ধ্যা ' : 'রাত ') + num(x) : x + ' pm', full, on: on ? 'true' : 'false', bd: on ? '#C65D3B' : '#EADFCD', bg: full ? '#F3ECE0' : (on ? '#C65D3B' : '#FFFFFF'), fg: full ? '#B8A994' : (on ? '#FFF8EE' : '#2B1D14'), cur: full ? 'not-allowed' : 'pointer', dec: full ? 'line-through' : 'none', pick: () => { if (!full) this.setState({ slot: i, err: '' }); } }; });
+    const dayLabel = days[st.day].label, slotLabel = st.slot >= 0 ? slots[st.slot].t : '';
+    const HRS = [[L('Sat – Thu', 'শনি – বৃহস্পতি'), L('8am – 11pm', 'সকাল ৮টা – রাত ১১টা'), dow !== 5], [L('Friday', 'শুক্রবার'), L('3pm – 11pm', 'বিকাল ৩টা – রাত ১১টা'), dow === 5]];
+    const STG = [[L('Order received', 'অর্ডার পাওয়া গেছে'), L('Sent to the counter', 'কাউন্টারে পাঠানো হয়েছে')], [L('Brewing', 'তৈরি হচ্ছে'), L('Your barista is on it', 'বারিস্তা বানাচ্ছেন')], [L('Ready', 'তৈরি'), st.mode === 0 ? L('Pick it up at the counter', 'কাউন্টার থেকে নিয়ে যান') : L('Coming to your table', 'আপনার টেবিলে আসছে')]];
+    const H = typeof window !== 'undefined' ? window.innerHeight : 844, tall = H > 1000;
+    const sTop = tall ? Math.max(0, Math.min(st.sAnchor - 300, H - 760)) : (H > 700 ? 64 : 0);
+    const anchorOf = (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; return r ? r.top : 0; };
+    return {
+      lang: st.lang, t,
+      langX: bn ? '44px' : '0px', enOn: bn ? 'false' : 'true', bnOn: bn ? 'true' : 'false',
+      toEn: () => this.setState({ lang: 'en' }), toBn: () => this.setState({ lang: 'bn' }),
+      openText: open ? L('Open now · until 11pm', 'এখন খোলা · রাত ১১টা পর্যন্ত') : L('Closed now · opens at ' + (friNext ? '3pm' : '8am'), 'এখন বন্ধ · খুলবে ' + (friNext ? 'বিকাল ৩টায়' : 'সকাল ৮টায়')),
+      openBg: open ? '#E3E8D8' : '#F3E0D6', openFg: open ? '#3F4B30' : '#7A2E18', openDot: open ? '#7C8B6A' : '#C65D3B', openPulse: open ? 'pulse' : '',
+      payBadges: [{ n: 'bKash', c: '#D12053' }, { n: 'Nagad', c: '#EC1C24' }, { n: L('Card', 'কার্ড'), c: '#1A1F71' }, { n: L('Cash', 'ক্যাশ'), c: '#7C8B6A' }],
+      gx: st.gx, gy: st.gy, cupTf: 'rotateX(' + st.rx.toFixed(2) + 'deg) rotateY(' + st.ry.toFixed(2) + 'deg)',
+      heroMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); if (!r.width) return; const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; this.setState({ gx: (px * 100).toFixed(1) + '%', gy: (py * 100).toFixed(1) + '%', ry: (px - 0.5) * 20, rx: -(py - 0.6) * 14 }); },
+      heroLeave: () => this.setState({ rx: 0, ry: 0 }),
+      beans: [[6, 62, 30, 0], [80, 4, 24, 1.3], [84, 70, 34, 2.1], [12, 12, 22, 3], [64, 86, 26, 1.7]].map(([x, y, s, d]) => ({ x: x + '%', y: y + '%', s: s + 'px', h: (s * 1.3) + 'px', d: '-' + d + 's' })),
+      addSpecial: () => setQ('cheese', 1),
+      trayCount: num(count), bumpCls: st.bump % 2 ? 'bump' : 'bump2',
+      tabs: TABS.map((x, i) => ({ label: x, on: i === st.tab ? 'true' : 'false', fg: i === st.tab ? '#2B1D14' : '#D9C9B4', pick: () => this.setState({ tab: i, mk: this.state.mk + 1 }) })),
+      tabX: 'calc(' + st.tab + ' * (100% + 4px))',
+      ma: st.mk % 2 === 0, mb: st.mk % 2 === 1,
+      menu: MENU[st.tab].map((m, i) => { const q = st.tray[m[0]] || 0; return { n: m[1], desc: m[2], p: tk(m[3]), hasTag: !!m[4], tag: m[4] || '', tagBg: m[5] || '#F2D49B', d: (i * 0.06).toFixed(2) + 's',
+        mark: q ? num(q) : '+', bg: q ? '#F2D49B' : 'transparent', fg: q ? '#2B1D14' : '#F2D49B', add: () => setQ(m[0], 1) }; }),
+      sheet: st.sheet, sTop: sTop + 'px', sH: tall ? '760px' : (H - sTop) + 'px', sR: tall ? '26px' : '26px 26px 0 0',
+      openSheet: (e) => this.setState({ sheet: true, sAnchor: anchorOf(e) }), closeSheet: () => this.setState({ sheet: false }),
+      sheetTitle: st.ticket ? t.ticketTitle : t.tray,
+      trayView: !st.ticket, ticketView: !!st.ticket,
+      trayEmpty: count === 0, trayFull: count > 0, trayLine: st.ticket ? '' : (count ? L(count + (count === 1 ? ' item' : ' items'), num(count) + 'টি আইটেম') : ''),
+      tray: ids.map((id) => ({ n: ALL[id].n, q: num(st.tray[id]), p: tk(st.tray[id] * ALL[id].p), minus: () => setQ(id, -1), plus: () => setQ(id, 1) })),
+      modes: MODES.map((m, i) => ({ t: m, on: st.mode === i ? 'true' : 'false', bd: st.mode === i ? '#2B1D14' : '#D9CBB4', bg: st.mode === i ? '#FFF8EE' : 'transparent', pick: () => this.setState({ mode: i }) })),
+      pays: PAYS.map((p, i) => Object.assign({}, p, { on: st.pay === i ? 'true' : 'false', bd: st.pay === i ? '#C65D3B' : '#D9CBB4', bg: st.pay === i ? '#FFF8EE' : 'transparent', pick: () => this.setState({ pay: i, trayErr: false }) })),
+      trayTotal: tk(totalN), trayErr: st.trayErr,
+      placeBg: st.pay < 0 ? '#8A6E58' : '#C65D3B',
+      placeLabel: st.pay < 0 ? L('Choose how to pay', 'পেমেন্ট পদ্ধতি বেছে নিন') : (st.pay === 3 ? L('Place order · pay at counter', 'অর্ডার দিন · কাউন্টারে পেমেন্ট') : L('Pay ', 'পেমেন্ট ') + tk(totalN) + L(' with ', ' · ') + PAYS[st.pay].n),
+      placeOrder: () => {
+        if (st.pay < 0) { this.setState({ trayErr: true }); return; }
+        const no = 'A' + (10 + Math.floor(Math.random() * 89));
+        this.setState({ ticket: no, stage: 1 }); clearTimeout(this.s1); clearTimeout(this.s2);
+        this.s1 = setTimeout(() => this.setState({ stage: 2 }), 1400); this.s2 = setTimeout(() => this.setState({ stage: 3 }), 8900);
+      },
+      ticket: num(st.ticket), ticketMode: MODES[st.mode],
+      stages: STG.map(([tt, dd], i) => { const done = st.stage > i + 1 || (i === 2 && st.stage === 3), cur = st.stage === i + 1 && !done; return { t: tt, d: dd, bg: done ? '#7C8B6A' : (cur ? '#C65D3B' : '#D9CBB4'), fg: done || cur ? '#2B1D14' : '#B8A994', mark: done ? '✓' : num(i + 1) }; }),
+      brewing: st.stage === 2, ready: st.stage === 3,
+      ticketNote: st.pay === 3 ? L('Show this number at the counter and pay there. We will text you when it is ready.', 'কাউন্টারে এই নম্বর দেখিয়ে পেমেন্ট করুন। তৈরি হলে আমরা মেসেজ দেব।') : L('Paid with ', 'পেমেন্ট হয়েছে ') + (st.pay >= 0 ? PAYS[st.pay].n : '') + L('. We will text you when it is ready.', '। তৈরি হলে আমরা মেসেজ দেব।'),
+      newOrder: () => { clearTimeout(this.s1); clearTimeout(this.s2); this.setState({ ticket: '', stage: 0, tray: {}, pay: -1, sheet: false }); },
+      days, slots, guests: num(st.guests),
+      gMinus: () => this.setState({ guests: Math.max(1, st.guests - 1) }), gPlus: () => this.setState({ guests: Math.min(10, st.guests + 1) }),
+      bName: st.err && !this.vals.name.trim() ? '#B3361C' : '#D9CBB4', bPh: st.err && this.vals.ph.replace(/\D/g, '').length < 11 ? '#B3361C' : '#D9CBB4',
+      setName: (e) => { this.vals.name = e.target.value; }, setPh: (e) => { this.vals.ph = e.target.value; },
+      summary: st.slot >= 0 ? L(st.guests + ' guests · ' + dayLabel + ' at ' + slotLabel, 'অতিথি ' + num(st.guests) + ' জন · ' + dayLabel + ', ' + slotLabel) : L('Pick a time to continue', 'চালিয়ে যেতে সময় বেছে নিন'),
+      hasErr: !!st.err, errMsg: st.err,
+      submit: (e) => { e.preventDefault(); if (st.slot < 0) { this.setState({ err: L('Pick a time first.', 'আগে সময় বেছে নিন।') }); return; } if (!this.vals.name.trim() || this.vals.ph.replace(/\D/g, '').length < 11) { this.setState({ err: L('Add your name and an 11-digit phone number.', 'নাম আর ১১ ডিজিটের ফোন নম্বর দিন।') }); return; } this.setState({ booked: true, err: '' }); },
+      notBooked: !st.booked, booked: st.booked,
+      doneLine: L('A table for ' + st.guests + ', ' + dayLabel + ' at ' + slotLabel + '. We will confirm by SMS within the hour.', num(st.guests) + ' জনের টেবিল, ' + dayLabel + ', ' + slotLabel + '। এক ঘণ্টার মধ্যে এসএমএসে কনফার্ম করব।'),
+      again: () => { this.vals = { name: '', ph: '' }; this.setState({ booked: false, slot: -1 }); },
+      hours: HRS.map(([d, tm, today]) => ({ d: d + (today ? L(' · today', ' · আজ') : ''), t: tm, bg: today ? '#F2D49B' : 'transparent', w: today ? '700' : '400' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

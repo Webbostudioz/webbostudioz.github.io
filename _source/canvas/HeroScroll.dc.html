@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webbo hero · Scroll animation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Anton&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090B}*{box-sizing:border-box}a{color:#F4F4F0}a:hover{color:#C8FF3D}.grain{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:180px 180px}.f1{background-image:url(/_blob/cdec1e2e63cdb892a36d6d44623510f9)}.f2{background-image:url(/_blob/f19dd3d010331b01636842fcd573bddb)}.f3{background-image:url(/_blob/05ae1f1ea83498f8cf99d9f03b08c58d)}.f4{background-image:url(/_blob/c96da20a7351ce7971a387be4d758819)}.m1{background-image:url(/_blob/86eb0040a5660c9521ea2d6dcc344da2)}.m3{background-image:url(/_blob/3ebf2eb1741220d1c4c6e2ed9ae12929)}.m4{background-image:url(/_blob/bf254643b719b10f312aafe4fe921ac5)}.full{background-size:100% auto;background-position:50% 0;background-repeat:no-repeat;background-color:#141419;animation:pan 12s ease-in-out .6s infinite alternate}@keyframes pan{from{background-position:50% 0}to{background-position:50% 100%}}.pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2E2E36;background:rgba(20,20,25,.6);color:#C9C9CF;font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .3s,color .3s,background .3s}.pl:hover{border-color:#4A4A55;color:#F4F4F0}.pl[aria-pressed="true"]{border-color:#C8FF3D;color:#F4F4F0;background:rgba(200,255,61,.08)}.cta{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;background:#C8FF3D;color:#0B0B0E !important;text-decoration:none;font:600 16px Inter,sans-serif;box-shadow:0 10px 40px rgba(200,255,61,.18);transition:transform .3s}.cta:hover{transform:translateY(-2px)}.rp{position:absolute;z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2E2E36;background:rgba(14,14,18,.85);color:#C9C9CF;font:500 13px Inter,sans-serif;cursor:pointer}.rp:hover{color:#F4F4F0;border-color:#4A4A55}@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-delay:0s !important;transition:none !important}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}.bar{animation-name:bar;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .bar{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes hint{0%{opacity:1;transform:none}8%,100%{opacity:0;transform:translateY(12px)}}.hint{animation-name:hint;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .hint{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes hd{0%{transform:none}34%,100%{transform:translate(-378px,-24px) scale(.6)}}.hd{animation-name:hd;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .hd{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes stk{0%{transform:translate(0,70px) scale(.92)}34%,100%{transform:translate(370px,-118px) rotateY(-24deg) rotateX(9deg) scale(1)}}.stk{animation-name:stk;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .stk{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes ly3{0%,30%{transform:translate3d(0,0,0)}64%,100%{transform:translate3d(-190px,-190px,-240px)}}.ly3{animation-name:ly3;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .ly3{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes ly2{0%,30%{transform:translate3d(0,0,0)}64%,100%{transform:translate3d(-95px,-95px,-120px)}}.ly2{animation-name:ly2;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .ly2{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes tg{0%,48%{opacity:0;transform:translateY(8px)}62%,100%{opacity:1;transform:none}}.tg{animation-name:tg;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .tg{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes ph{0%,46%{transform:translateY(0) rotate(10deg)}78%,100%{transform:translateY(-478px) rotate(-5deg)}}.ph{animation-name:ph;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .ph{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes glo{0%{transform:translate(0,0);opacity:.5}100%{transform:translate(340px,-60px);opacity:1}}.glo{animation-name:glo;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .glo{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes rv{0%,80%{opacity:0;transform:translateY(24px)}94%,100%{opacity:1;transform:none}}.rv{animation-name:rv;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .rv{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes chip{0%,72%{opacity:0;transform:translateY(16px) scale(.9)}86%,100%{opacity:1;transform:none}}.chip{animation-name:chip;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .chip{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes w0{0%,52%{opacity:0;transform:translateY(40px);filter:blur(8px)}62%,100%{opacity:1;transform:none;filter:blur(0)}}.w0{animation-name:w0;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .w0{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes w1{0%,57%{opacity:0;transform:translateY(40px);filter:blur(8px)}67%,100%{opacity:1;transform:none;filter:blur(0)}}.w1{animation-name:w1;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .w1{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes w2{0%,62%{opacity:0;transform:translateY(40px);filter:blur(8px)}72%,100%{opacity:1;transform:none;filter:blur(0)}}.w2{animation-name:w2;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .w2{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes w3{0%,67%{opacity:0;transform:translateY(40px);filter:blur(8px)}77%,100%{opacity:1;transform:none;filter:blur(0)}}.w3{animation-name:w3;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .w3{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}@keyframes w4{0%,72%{opacity:0;transform:translateY(40px);filter:blur(8px)}82%,100%{opacity:1;transform:none;filter:blur(0)}}.w4{animation-name:w4;animation-fill-mode:both;animation-timing-function:linear;animation-duration:1ms;animation-duration:auto;animation-timeline:--hs}.auto .w4{animation-timeline:auto;animation-duration:9s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}.sc{scrollbar-width:none;scroll-timeline:--hs block}.sc::-webkit-scrollbar{display:none}.mv{display:inline-block}
+</style>
+</helmet>
+<div style="position: relative; height: 860px; background: #09090B; color: #F4F4F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div class="sc {{mode}}" style="position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain">
+    <div style="height: 2900px">
+      <div style="position: sticky; top: 0; height: 860px; overflow: hidden; perspective: 1700px">
+        <div aria-hidden="true" class="grain" style="position: absolute; inset: 0; opacity: .05; pointer-events: none"></div>
+        <div aria-hidden="true" class="glo" style="position: absolute; left: 50%; top: 58%; width: 1000px; height: 640px; margin: -320px 0 0 -500px; background: radial-gradient(closest-side, rgba(200,255,61,.12), rgba(200,255,61,0)); pointer-events: none"></div>
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #1C1C22; z-index: 7"><div class="bar" style="height: 100%; background: #C8FF3D; transform-origin: left center"></div></div>
+        <nav aria-label="Main" class="nv" style="position: relative; z-index: 6; padding: 28px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.04em">webbo<span style="width: 9px; height: 9px; border-radius: 50%; background: #C8FF3D; margin-top: 12px"></span></a>
+    <div style="display: flex; align-items: center; gap: 30px">
+      <a href="#work" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Work</a>
+      <a href="#services" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Services</a>
+      <a href="#process" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Process</a>
+      <a href="#faq" style="font-size: 15px; color: #C9C9CF; text-decoration: none">FAQ</a>
+      <span style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid #2A2A33; background: #111116"><span style="padding: 8px 14px; border-radius: 999px; background: #F4F4F0; color: #0B0B0E; font-size: 13px; font-weight: 600">EN</span><span style="padding: 8px 14px; color: #9A9AA3; font-size: 13px; font-weight: 600">বাং</span></span>
+      <a href="https://wa.me/8801998076384" class="cta" style="min-height: 48px; padding: 0 22px; font-size: 15px; box-shadow: none">Chat on WhatsApp</a>
+    </div>
+  </nav>
+        <span style="position: absolute; left: 56px; top: 150px; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">WEB STUDIO · DHAKA</span>
+        <h1 class="hd" style="position: absolute; left: 0; right: 0; top: 196px; margin: 0; text-align: center; transform-origin: 50% 0; font-family: 'Space Grotesk', sans-serif; font-size: 124px; font-weight: 700; letter-spacing: -.055em; line-height: 1">What do you run?</h1>
+        <p style="position: absolute; left: 56px; top: 290px; width: 640px; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 66px; font-weight: 700; letter-spacing: -.05em; line-height: 1.02; color: #8A8A93">
+          <span class="mv w0">We’ll</span> <span class="mv w1">show</span> <span class="mv w2">you</span> <span class="mv w3">its</span> <span class="mv w4" style="color: #C8FF3D">website.</span>
+        </p>
+        <div class="rv" style="position: absolute; left: 56px; top: 460px; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
+          <div role="radiogroup" aria-label="What do you run?" style="display: flex; gap: 10px; flex-wrap: wrap">
+            <sc-for list="{{ picks }}" as="p" hint-placeholder-count="4"><button type="button" class="pl" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for>
+          </div>
+          <a href="#mockup" class="cta">Get a free mockup →</a>
+        </div>
+        <div class="stk" style="position: absolute; left: 420px; top: 470px; width: 600px; height: 380px; transform-style: preserve-3d">
+          <sc-for list="{{ layers }}" as="l" hint-placeholder-count="3">
+            <div class="{{l.cls}}" style="position: absolute; inset: 0; transform-style: preserve-3d">
+              <div style="position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #141419; border: 1px solid #2E2E36; box-shadow: 0 40px 90px rgba(0,0,0,.6)">
+                <div style="height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #1C1C22"><i style="width: 8px; height: 8px; border-radius: 50%; background: #FF5F57"></i><i style="width: 8px; height: 8px; border-radius: 50%; background: #FEBC2E"></i><i style="width: 8px; height: 8px; border-radius: 50%; background: #28C840"></i><span style="margin-left: 10px; font-size: 11px; color: #8A8A93">{{l.url}}</span></div>
+                <div class="full {{l.img}}" style="height: 352px"></div>
+              </div>
+              <span class="tg" style="position: absolute; left: 14px; top: -34px; padding: 6px 12px; border-radius: 999px; background: rgba(20,20,25,.92); border: 1px solid #2E2E36; font-size: 12px; font-weight: 600; color: #E4E4E0; white-space: nowrap">{{l.tag}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div class="ph" style="position: absolute; left: 1170px; top: 870px; width: 196px; height: 404px; border-radius: 34px; padding: 8px; background: #1A1A20; border: 1px solid #34343C; box-shadow: 0 40px 90px rgba(0,0,0,.65); z-index: 3">
+          <div class="full m3" style="width: 100%; height: 100%; border-radius: 27px"></div>
+        </div>
+        <span class="chip" style="position: absolute; left: 790px; top: 760px; z-index: 4; padding: 9px 14px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; font-size: 13px; font-weight: 600">Order #2041 · Paid with bKash ✓</span>
+        <span class="hint" style="position: absolute; left: 50%; bottom: 34px; margin-left: -70px; width: 140px; text-align: center; font-size: 13px; color: #9A9AA3; z-index: 5">Scroll ↓</span>
+      </div>
+      <div style="height: 2040px"></div>
+    </div>
+  </div>
+  <sc-if value="{{ canScroll }}" hint-placeholder-val="{{ true }}"><button type="button" class="rp" onClick="{{ toggle }}" style="right: 56px; bottom: 30px">{{modeLabel}}</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { b: 0, auto: true, canScroll: false }; }
+  componentDidMount() {
+    let ok = false; try { ok = !!(window.CSS && CSS.supports('animation-timeline: scroll()')); } catch (e) {}
+    this.setState({ canScroll: ok });
+  }
+  renderVals() {
+    const B = [
+      { k: 'shop', label: 'A shop', line: 'An online shop with bKash, Nagad, card and cash on delivery.' },
+      { k: 'cafe', label: 'A café', line: 'A menu people can order from, with table booking.' },
+      { k: 'event', label: 'An event', line: 'Tickets, access codes and QR check-in at the door.' },
+      { k: 'creator', label: "I'm a creator", line: 'A portfolio that shows your Reels and stats to brands.' }
+    ];
+    const st = this.state;
+    return {
+      mode: st.auto || !st.canScroll ? 'auto' : '', canScroll: st.canScroll,
+      modeLabel: st.auto ? '⇅ Turn off auto-play and scroll it yourself' : '▶ Back to auto-play',
+      toggle: () => this.setState({ auto: !st.auto }),
+      layers: [
+        { cls: 'ly3', img: 'f3', url: 'osthir.com', tag: 'Shop · checkout' },
+        { cls: 'ly2', img: 'f4', url: 'moyna.cafe', tag: 'Café · order ahead' },
+        { cls: '', img: 'f1', url: 'private client site', tag: 'Creator · real client' }
+      ],
+      picks: B.map((x, i) => ({ label: x.label, on: i === st.b ? 'true' : 'false', pick: () => this.setState({ b: i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webbo · Live build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070B1A}
+a{color:#EEF2FF}a:hover{color:#8FA9FF}
+.s1{background-image:url(/_blob/05a337917bcc908172d78d0244c263b4)}.t1{background-image:url(/_blob/210ecea13f56f73c06fb098b09b88e9c)}
+.shot{background-size:cover;background-position:top center}
+.wipe{animation:wipe 7s cubic-bezier(.65,0,.35,1) infinite}@keyframes wipe{0%,8%{clip-path:inset(0 100% 0 0)}45%,92%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.scan{animation:scan 7s cubic-bezier(.65,0,.35,1) infinite}@keyframes scan{0%,8%{left:0%;opacity:1}45%{left:100%;opacity:1}50%,100%{left:100%;opacity:0}}
+.swapA{animation:swapA 14s steps(1,end) infinite}@keyframes swapA{0%{opacity:1}50%,100%{opacity:0}}
+.swapB{animation:swapB 14s steps(1,end) infinite}@keyframes swapB{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+.tick{animation:tick 7s ease infinite}@keyframes tick{0%,30%{opacity:.35}38%,92%{opacity:1}100%{opacity:.35}}
+.rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pulse{animation:pulse 2s ease-out infinite}@keyframes pulse{from{box-shadow:0 0 0 0 rgba(77,124,255,.6)}to{box-shadow:0 0 0 14px rgba(77,124,255,0)}}
+</style>
+</helmet>
+<div style="position: relative; background: #070B1A; color: #EEF2FF; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: -260px; width: 1200px; height: 900px; margin-left: -600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(77,124,255,.28), rgba(77,124,255,0))"></div>
+
+  <nav aria-label="Main" style="position: relative; max-width: 1440px; margin: 0 auto; padding: 28px 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: Sora, sans-serif; font-size: 26px; font-weight: 800; letter-spacing: -.03em"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 9px; background: #4D7CFF; display: flex; align-items: center; justify-content: center; font-size: 17px; color: #FFFFFF">w</span>webbo</a>
+    <div style="display: flex; align-items: center; gap: 4px; font-size: 15px">
+      <a href="#work" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: #B8C3E6">Work</a>
+      <a href="#process" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: #B8C3E6">How it works</a>
+      <a href="#services" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: #B8C3E6">Services</a>
+      <a href="#contact" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; margin-left: 10px; border-radius: 12px; background: #4D7CFF; color: #FFFFFF; text-decoration: none; font-weight: 600">Chat on WhatsApp</a>
+    </div>
+  </nav>
+
+  <section style="position: relative; max-width: 1440px; margin: 0 auto; padding: 56px 56px 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+    <span class="rise" style="display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px; border-radius: 999px; background: #0E1530; border: 1px solid #1E2A52; font-size: 13px; font-weight: 600; color: #B8C3E6"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #4D7CFF"></span>Taking new projects · Dhaka</span>
+    <h1 class="rise" style="animation-delay: .1s; margin: 0; max-width: 1000px; font-family: Sora, sans-serif; font-size: 84px; font-weight: 800; letter-spacing: -.045em; line-height: 1">From a WhatsApp chat to a <span style="color: #4D7CFF">live website.</span></h1>
+    <p class="rise" style="animation-delay: .2s; margin: 0; max-width: 620px; font-size: 19px; line-height: 1.6; color: #93A0C4">Tell us about your shop, café, event or brand. We send you a mockup, build it, and put it online, with a panel so you can update it yourself.</p>
+    <div class="rise" style="animation-delay: .3s; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+      <a href="#contact" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: #4D7CFF; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">Get a free mockup</a>
+      <a href="#work" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; border: 1px solid #2A3A6E; color: #EEF2FF; text-decoration: none; font-size: 16px; font-weight: 500">See our work</a>
+    </div>
+
+    <div aria-hidden="true" style="position: relative; width: 100%; max-width: 1080px; margin-top: 40px">
+      <div style="position: absolute; left: -150px; top: 120px; display: flex; flex-direction: column; gap: 12px; text-align: left">
+        <span class="tick" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #0E1530; border: 1px solid #1E2A52; font-size: 13px; font-weight: 600">✓ Mockup approved</span>
+        <span class="tick" style="animation-delay: .6s; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #0E1530; border: 1px solid #1E2A52; font-size: 13px; font-weight: 600">✓ Built for phones</span>
+      </div>
+      <div style="position: absolute; right: -150px; top: 220px; display: flex; flex-direction: column; gap: 12px; text-align: left">
+        <span class="tick" style="animation-delay: 1.2s; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #0E1530; border: 1px solid #1E2A52; font-size: 13px; font-weight: 600">✓ WhatsApp button</span>
+        <span class="tick" style="animation-delay: 1.8s; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 12px; background: #4D7CFF; font-size: 13px; font-weight: 600">● Live</span>
+      </div>
+      <div style="border-radius: 18px 18px 0 0; overflow: hidden; border: 1px solid #1E2A52; border-bottom: 0; background: #0E1530; box-shadow: 0 -20px 80px rgba(77,124,255,.18)">
+        <div style="display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 16px; background: #111A3A"><span style="width: 10px; height: 10px; border-radius: 50%; background: #2A3A6E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2A3A6E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #2A3A6E"></span><span style="margin-left: 12px; height: 22px; padding: 0 12px; border-radius: 6px; background: #0A1128; display: inline-flex; align-items: center; font-size: 12px; color: #93A0C4">yourbusiness.com</span></div>
+        <div style="position: relative; height: 470px">
+          <div style="position: absolute; inset: 0; padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start">
+            <span style="grid-column: 1 / span 2; height: 22px; width: 40%; border-radius: 6px; background: #1A2550"></span>
+            <span style="height: 64px; border-radius: 8px; background: #1A2550"></span><span style="height: 64px; border-radius: 8px; background: #1A2550; opacity: .5"></span>
+            <span style="height: 200px; border-radius: 10px; border: 1.5px dashed #2A3A6E"></span><span style="height: 200px; border-radius: 10px; border: 1.5px dashed #2A3A6E"></span>
+          </div>
+          <div class="swapA" style="position: absolute; inset: 0"><div class="wipe shot t1" style="position: absolute; inset: 0"></div></div>
+          <div class="swapB" style="position: absolute; inset: 0"><div class="wipe shot s1" style="position: absolute; inset: 0"></div></div>
+          <span class="scan" style="position: absolute; top: 0; bottom: 0; width: 2px; background: #8FA9FF; box-shadow: 0 0 24px 6px rgba(77,124,255,.7)"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="background: #0B1124; border-top: 1px solid #1E2A52">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 88px 56px; box-sizing: border-box">
+      <h2 style="margin: 0; font-family: Sora, sans-serif; font-size: 52px; font-weight: 800; letter-spacing: -.04em">How it works</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 18px; background: #0E1530; border: 1px solid #1E2A52">
+            <span style="width: 44px; height: 44px; border-radius: 12px; background: #16214A; display: flex; align-items: center; justify-content: center; font-family: Sora, sans-serif; font-weight: 700; color: #8FA9FF">{{s.n}}</span>
+            <h3 style="margin: 0; font-family: Sora, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.02em">{{s.t}}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #93A0C4">{{s.d}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="max-width: 1440px; margin: 0 auto; padding: 96px 56px; box-sizing: border-box">
+    <h2 style="margin: 0; font-family: Sora, sans-serif; font-size: 52px; font-weight: 800; letter-spacing: -.04em">Our work</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px">
+      <sc-for list="{{ work }}" as="p" hint-placeholder-count="4">
+        <a href="{{p.href}}" style="display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: #0E1530; border: 1px solid #1E2A52; text-decoration: none">
+          <sc-if value="{{p.real}}" hint-placeholder-val="{{ true }}"><div class="shot {{p.cls}}" style="aspect-ratio: 4 / 3"></div></sc-if>
+          <sc-if value="{{p.concept}}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #0E1530 0 12px, #111A3A 12px 24px); font-family: Sora, sans-serif; font-size: 18px; font-weight: 700; color: #8FA9FF">{{p.label}}</div></sc-if>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 20px">
+            <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; color: {{p.tagColor}}">{{p.tag}}</span>
+            <span style="font-family: Sora, sans-serif; font-size: 21px; font-weight: 700">{{p.name}}</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #93A0C4">{{p.desc}}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="contact" style="max-width: 1440px; margin: 0 auto; padding: 0 56px 96px; box-sizing: border-box">
+    <div style="border-radius: 24px; background: #4D7CFF; padding: 56px 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap">
+      <h2 style="margin: 0; max-width: 700px; font-family: Sora, sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; color: #FFFFFF">Send us one message. Get a free mockup of your site.</h2>
+      <a href="#contact" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; border-radius: 14px; background: #070B1A; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600">WhatsApp [YOUR NUMBER]</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      steps: [
+        { n: '01', t: 'Chat', d: 'Message us on WhatsApp about your business and what you need.' },
+        { n: '02', t: 'Mockup', d: 'We design how your site will look. You ask for changes until you love it.' },
+        { n: '03', t: 'Build', d: 'We build it for phones first, with your photos, products or videos.' },
+        { n: '04', t: 'Launch', d: 'Your site goes live, and you get a panel to update it yourself.' }
+      ],
+      work: [
+        { name: 'Creator portfolio · private client', desc: 'Creator portfolio with a Reel wall', tag: 'LIVE', tagColor: '#8FA9FF', href: '#work', cls: 's1', real: true, concept: false },
+        { name: 'The No Outsiders', desc: 'Event site with QR tickets', tag: 'LIVE', tagColor: '#8FA9FF', href: 'https://thenooutsiders.github.io/event/', cls: 't1', real: true, concept: false },
+        { name: 'Product shop', desc: 'Shop page with WhatsApp ordering', tag: 'CONCEPT', tagColor: '#93A0C4', href: '#work', label: 'Product shop', real: false, concept: true },
+        { name: 'Restaurant & café', desc: 'Menu, location and bookings', tag: 'CONCEPT', tagColor: '#93A0C4', href: '#work', label: 'Restaurant', real: false, concept: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

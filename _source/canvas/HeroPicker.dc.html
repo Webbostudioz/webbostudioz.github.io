@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webbo hero · Pick your business</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0E}
+a{color:#F4F4F0}a:hover{color:#C8FF3D}
+.f1{background-image:url(/_blob/b6463f41a996576657ec7a3ceb26542b)}.f2{background-image:url(/_blob/f19dd3d010331b01636842fcd573bddb)}
+.full{background-size:100% auto;background-repeat:no-repeat;background-color:#141419;animation:pan 12s ease-in-out infinite alternate}@keyframes pan{from{background-position:50% 0%}to{background-position:50% 100%}}
+.swap{animation:swap .6s cubic-bezier(.16,1,.3,1) both}@keyframes swap{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.shim{background:linear-gradient(90deg,#1C1C22 0%,#2C2C35 50%,#1C1C22 100%);background-size:200% 100%;animation:shim 1.6s linear infinite}@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.pop{animation:pop .5s cubic-bezier(.16,1,.3,1) both}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.flt{animation:flt 5s ease-in-out infinite alternate}@keyframes flt{from{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}to{transform:rotateY(-10deg) rotateX(4deg) translateY(-12px)}}
+</style>
+</helmet>
+<div style="position: relative; height: 860px; background: #0B0B0E; color: #F4F4F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; right: 120px; top: 120px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(200,255,61,.13), rgba(200,255,61,0) 62%)"></div>
+  <nav aria-label="Main" style="position: relative; z-index: 2; padding: 28px 56px; display: flex; align-items: center; justify-content: space-between">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.04em">webbo<span style="width: 10px; height: 10px; border-radius: 50%; background: #C8FF3D; margin-top: 12px"></span></a>
+    <a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">Chat on WhatsApp</a>
+  </nav>
+
+  <div style="position: relative; z-index: 2; padding: 56px 56px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <span class="rise" style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">WEB STUDIO · DHAKA</span>
+      <h1 class="rise" style="animation-delay: .1s; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 66px; font-weight: 700; letter-spacing: -.045em; line-height: 1">What do you run? <span style="color: #6E6E78">We'll show you its website.</span></h1>
+      <div class="rise" role="group" aria-label="Pick your business" style="animation-delay: .2s; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+          <button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 0 18px; border-radius: 16px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 17px Inter, sans-serif; text-align: left; cursor: pointer; transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease; transform: {{o.tf}}">
+            <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 10px; background: {{o.ib}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>
+            {{o.label}}
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ a }}" hint-placeholder-val="{{ true }}"><p class="swap" style="margin: 0; min-height: 52px; font-size: 18px; line-height: 1.5; color: #B4B4BC">{{line}}</p></sc-if>
+      <sc-if value="{{ b }}" hint-placeholder-val="{{ false }}"><p class="swap" style="margin: 0; min-height: 52px; font-size: 18px; line-height: 1.5; color: #B4B4BC">{{line}}</p></sc-if>
+      <a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600">{{cta}} →</a>
+    </div>
+
+    <div aria-hidden="true" style="perspective: 1400px">
+      <div class="flt" style="border-radius: 18px; overflow: hidden; border: 1px solid #2E2E36; background: #141419; box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 80px rgba(200,255,61,.08)">
+        <div style="display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; background: #1C1C22"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span><span style="margin-left: 10px; flex: 1; height: 24px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; font-size: 12px; color: #8A8A93">{{url}}</span></div>
+        <div style="position: relative; height: 420px">
+          <sc-if value="{{ a }}" hint-placeholder-val="{{ true }}"><div class="swap" style="position: absolute; inset: 0">
+            <sc-if value="{{ real }}" hint-placeholder-val="{{ true }}"><div class="full {{img}}" style="position: absolute; inset: 0"></div></sc-if>
+            <sc-if value="{{ concept }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start"><span class="shim" style="grid-column: 1 / span 2; height: 20px; border-radius: 6px"></span><span class="shim" style="height: 20px; border-radius: 6px"></span><span class="shim" style="grid-column: 1 / span 3; height: 150px; border-radius: 12px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span></div><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span class="pop" style="padding: 14px 22px; border-radius: 14px; background: rgba(11,11,14,.85); border: 1px solid #3A3A44; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #C8FF3D">Your {{noun}} goes here</span></div></sc-if>
+          </div></sc-if>
+          <sc-if value="{{ b }}" hint-placeholder-val="{{ false }}"><div class="swap" style="position: absolute; inset: 0">
+            <sc-if value="{{ real }}" hint-placeholder-val="{{ true }}"><div class="full {{img}}" style="position: absolute; inset: 0"></div></sc-if>
+            <sc-if value="{{ concept }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; padding: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-content: start"><span class="shim" style="grid-column: 1 / span 2; height: 20px; border-radius: 6px"></span><span class="shim" style="height: 20px; border-radius: 6px"></span><span class="shim" style="grid-column: 1 / span 3; height: 150px; border-radius: 12px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span><span class="shim" style="height: 110px; border-radius: 10px"></span></div><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span class="pop" style="padding: 14px 22px; border-radius: 14px; background: rgba(11,11,14,.85); border: 1px solid #3A3A44; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #C8FF3D">Your {{noun}} goes here</span></div></sc-if>
+          </div></sc-if>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 18px; font-size: 13px; color: #8A8A93"><span>{{caption}}</span><span style="color: #C8FF3D">{{badge}}</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 3, k: 0, auto: true }; }
+  componentDidMount() { this.t = setInterval(() => { if (this.state.auto) this.setState({ i: (this.state.i + 1) % 4, k: this.state.k + 1 }); }, 4000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const O = [
+      { label: 'A shop', noun: 'shop', icon: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2', line: 'A product page for your Facebook or Instagram brand, with an order button that opens WhatsApp.', cta: 'Get a free mockup for my shop', real: false, url: 'yourshop.com', caption: 'Concept · product shop', badge: 'Built next' },
+      { label: 'A café', noun: 'café', icon: 'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2', line: 'Your menu, photos, opening hours and table bookings, easy to keep up to date.', cta: 'Get a free mockup for my café', real: false, url: 'yourcafe.com', caption: 'Concept · restaurant & café', badge: 'Built next' },
+      { label: 'An event', noun: 'event', icon: 'M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM10 7v12', line: 'Countdown, ticket tiers, QR tickets and a door scanner, like we built for The No Outsiders.', cta: 'Get a free mockup for my event', real: true, img: 'f2', url: 'thenooutsiders.github.io/event', caption: 'Real client · The No Outsiders', badge: '● Live site' },
+      { label: "I'm a creator", noun: 'portfolio', icon: 'M15 10l5-3v10l-5-3zM3 6h12v12H3z', line: 'A portfolio that shows your Reels and stats to brands, like we built for a Dhaka creator.', cta: 'Get a free mockup for my page', real: true, img: 'f1', url: 'private client site', caption: 'Real client · name kept private', badge: '● Live site' }
+    ];
+    const st = this.state, c = O[st.i];
+    return {
+      opts: O.map((o, i) => {
+        const on = i === st.i;
+        return { label: o.label, icon: o.icon, on: on ? 'true' : 'false', bd: on ? '#C8FF3D' : '#2A2A33', bg: on ? '#C8FF3D' : '#121217', fg: on ? '#0B0B0E' : '#F4F4F0', ib: on ? 'rgba(11,11,14,.12)' : '#1C1C22', tf: on ? 'translateY(-3px)' : 'none',
+          pick: () => this.setState({ i, k: this.state.k + 1, auto: false }) };
+      }),
+      a: st.k % 2 === 0, b: st.k % 2 === 1,
+      line: c.line, cta: c.cta, real: c.real, concept: !c.real, img: c.img || '', url: c.url, noun: c.noun, caption: c.caption, badge: c.badge
+    };
+  }
+}
+</script>
+</body>
+</html>

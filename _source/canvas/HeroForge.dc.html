@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webbo hero · Particles build Webbo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Anton&family=Fraunces:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#09090B}*{box-sizing:border-box}a{color:#F4F4F0}a:hover{color:#C8FF3D}.grain{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:180px 180px}.f1{background-image:url(/_blob/cdec1e2e63cdb892a36d6d44623510f9)}.f2{background-image:url(/_blob/f19dd3d010331b01636842fcd573bddb)}.f3{background-image:url(/_blob/05ae1f1ea83498f8cf99d9f03b08c58d)}.f4{background-image:url(/_blob/c96da20a7351ce7971a387be4d758819)}.m1{background-image:url(/_blob/86eb0040a5660c9521ea2d6dcc344da2)}.m3{background-image:url(/_blob/3ebf2eb1741220d1c4c6e2ed9ae12929)}.m4{background-image:url(/_blob/bf254643b719b10f312aafe4fe921ac5)}.full{background-size:100% auto;background-position:50% 0;background-repeat:no-repeat;background-color:#141419;animation:pan 12s ease-in-out .6s infinite alternate}@keyframes pan{from{background-position:50% 0}to{background-position:50% 100%}}.pl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #2E2E36;background:rgba(20,20,25,.6);color:#C9C9CF;font:500 15px Inter,sans-serif;cursor:pointer;transition:border-color .3s,color .3s,background .3s}.pl:hover{border-color:#4A4A55;color:#F4F4F0}.pl[aria-pressed="true"]{border-color:#C8FF3D;color:#F4F4F0;background:rgba(200,255,61,.08)}.cta{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 28px;border-radius:999px;background:#C8FF3D;color:#0B0B0E !important;text-decoration:none;font:600 16px Inter,sans-serif;box-shadow:0 10px 40px rgba(200,255,61,.18);transition:transform .3s}.cta:hover{transform:translateY(-2px)}.rp{position:absolute;z-index:9;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2E2E36;background:rgba(14,14,18,.85);color:#C9C9CF;font:500 13px Inter,sans-serif;cursor:pointer}.rp:hover{color:#F4F4F0;border-color:#4A4A55}@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;animation-delay:0s !important;transition:none !important}}
+.pt{position:absolute;left:0;top:0;animation-duration:1.7s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.55,0,.25,1);will-change:transform}@keyframes pt1{0%{transform:translate(var(--sx),var(--sy)) scale(1);opacity:0}12%{opacity:1}78%{transform:translate(var(--tx),var(--ty)) scale(.9);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}.p1 .pt{animation-name:pt1}@keyframes pt2{0%{transform:translate(var(--sx),var(--sy)) scale(1);opacity:0}12%{opacity:1}78%{transform:translate(var(--tx),var(--ty)) scale(.9);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}.p2 .pt{animation-name:pt2}.cpop{animation-duration:3.1s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.5,0,.3,1)}@keyframes cpop1{0%{transform:scale(.4);opacity:0}10%{transform:scale(1);opacity:1}78%{transform:scale(1);opacity:1}86%{transform:scale(.82);opacity:1}100%{transform:scale(2.6);opacity:0}}.p1 .cpop{animation-name:cpop1}@keyframes cpop2{0%{transform:scale(.4);opacity:0}10%{transform:scale(1);opacity:1}78%{transform:scale(1);opacity:1}86%{transform:scale(.82);opacity:1}100%{transform:scale(2.6);opacity:0}}.p2 .cpop{animation-name:cpop2}.cube{animation-duration:3.1s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.4,0,.6,1)}@keyframes cube1{from{transform:rotateX(-24deg) rotateY(0deg)}to{transform:rotateX(-24deg) rotateY(540deg)}}.p1 .cube{animation-name:cube1}@keyframes cube2{from{transform:rotateX(-24deg) rotateY(0deg)}to{transform:rotateX(-24deg) rotateY(540deg)}}.p2 .cube{animation-name:cube2}.fill{animation-duration:3.1s;animation-fill-mode:both}@keyframes fill1{0%,20%{background:rgba(200,255,61,.02);box-shadow:inset 0 0 0 rgba(200,255,61,0)}85%,100%{background:rgba(200,255,61,.5);box-shadow:inset 0 0 50px rgba(200,255,61,.7)}}.p1 .fill{animation-name:fill1}@keyframes fill2{0%,20%{background:rgba(200,255,61,.02);box-shadow:inset 0 0 0 rgba(200,255,61,0)}85%,100%{background:rgba(200,255,61,.5);box-shadow:inset 0 0 50px rgba(200,255,61,.7)}}.p2 .fill{animation-name:fill2}.bang{animation-duration:3.6s;animation-fill-mode:both;animation-timing-function:ease-out}@keyframes bang1{0%,75%{transform:scale(.2);opacity:0}80%{opacity:1}100%{transform:scale(16);opacity:0}}.p1 .bang{animation-name:bang1}@keyframes bang2{0%,75%{transform:scale(.2);opacity:0}80%{opacity:1}100%{transform:scale(16);opacity:0}}.p2 .bang{animation-name:bang2}.wl{display:inline-block;animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,1.3,.4,1)}@keyframes wl1{0%{opacity:0;transform:translateY(40px) scale(.3);filter:blur(16px)}100%{opacity:1;transform:none;filter:blur(0)}}.p1 .wl{animation-name:wl1}@keyframes wl2{0%{opacity:0;transform:translateY(40px) scale(.3);filter:blur(16px)}100%{opacity:1;transform:none;filter:blur(0)}}.p2 .wl{animation-name:wl2}.wdot{animation-duration:.6s;animation-delay:3.5s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}@keyframes wdot1{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}.p1 .wdot{animation-name:wdot1}@keyframes wdot2{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}.p2 .wdot{animation-name:wdot2}.wmv{animation-duration:4.6s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.65,0,.25,1)}@keyframes wmv1{0%,55%{transform:translateY(62px) scale(1.25)}100%{transform:none}}.p1 .wmv{animation-name:wmv1}@keyframes wmv2{0%,55%{transform:translateY(62px) scale(1.25)}100%{transform:none}}.p2 .wmv{animation-name:wmv2}.up{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1)}@keyframes up1{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.p1 .up{animation-name:up1}@keyframes up2{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.p2 .up{animation-name:up2}.nv{animation-duration:.8s;animation-delay:4.4s;animation-fill-mode:both}@keyframes nv1{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}.p1 .nv{animation-name:nv1}@keyframes nv2{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}.p2 .nv{animation-name:nv2}.glw{animation-duration:4.4s;animation-fill-mode:both}@keyframes glw1{0%,80%{opacity:0}100%{opacity:1}}.p1 .glw{animation-name:glw1}@keyframes glw2{0%,80%{opacity:0}100%{opacity:1}}.p2 .glw{animation-name:glw2}.fc{position:absolute;inset:0;border:1.5px solid rgba(200,255,61,.85);border-radius:6px}
+</style>
+</helmet>
+<div class="{{ph}}" style="position: relative; height: 860px; background: #09090B; color: #F4F4F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" class="grain" style="position: absolute; inset: 0; opacity: .05; pointer-events: none"></div>
+  <div aria-hidden="true" class="glw" style="position: absolute; left: 50%; top: 40%; width: 1100px; height: 640px; margin: -320px 0 0 -550px; background: radial-gradient(closest-side, rgba(200,255,61,.13), rgba(200,255,61,0)); pointer-events: none"></div>
+  <nav aria-label="Main" class="nv" style="position: relative; z-index: 6; padding: 28px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.04em">webbo<span style="width: 9px; height: 9px; border-radius: 50%; background: #C8FF3D; margin-top: 12px"></span></a>
+    <div style="display: flex; align-items: center; gap: 30px">
+      <a href="#work" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Work</a>
+      <a href="#services" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Services</a>
+      <a href="#process" style="font-size: 15px; color: #C9C9CF; text-decoration: none">Process</a>
+      <a href="#faq" style="font-size: 15px; color: #C9C9CF; text-decoration: none">FAQ</a>
+      <span style="display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid #2A2A33; background: #111116"><span style="padding: 8px 14px; border-radius: 999px; background: #F4F4F0; color: #0B0B0E; font-size: 13px; font-weight: 600">EN</span><span style="padding: 8px 14px; color: #9A9AA3; font-size: 13px; font-weight: 600">বাং</span></span>
+      <a href="https://wa.me/8801998076384" class="cta" style="min-height: 48px; padding: 0 22px; font-size: 15px; box-shadow: none">Chat on WhatsApp</a>
+    </div>
+  </nav>
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 404px; width: 0; height: 0; pointer-events: none">
+    <sc-for list="{{ parts }}" as="p" hint-placeholder-count="60"><i class="pt" style="--sx: {{p.sx}}; --sy: {{p.sy}}; --tx: {{p.tx}}; --ty: {{p.ty}}; width: {{p.z}}; height: {{p.z}}; margin: {{p.m}}; border-radius: {{p.br}}; background: {{p.bg}}; animation-delay: {{p.d}}"></i></sc-for>
+    <div class="cpop" style="position: absolute; left: -95px; top: -95px; width: 190px; height: 190px; perspective: 900px">
+      <div class="cube" style="position: absolute; inset: 0; transform-style: preserve-3d">
+        <sc-for list="{{ faces }}" as="f" hint-placeholder-count="6"><div class="fc fill" style="transform: {{f}}"></div></sc-for>
+      </div>
+    </div>
+    <div class="bang" style="position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(244,255,214,.9), rgba(200,255,61,.35) 45%, rgba(200,255,61,0) 70%)"></div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; top: 232px; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center">
+    <span class="up" style="animation-delay: 4.1s; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">WEB STUDIO · DHAKA</span>
+    <div class="wmv" style="margin-top: 8px">
+      <h1 aria-label="webbo" style="margin: 0; display: inline-flex; align-items: flex-end; font-family: 'Space Grotesk', sans-serif; font-size: 190px; font-weight: 700; letter-spacing: -.06em; line-height: 1">
+        <sc-for list="{{ letters }}" as="l" hint-placeholder-count="5"><span class="wl" aria-hidden="true" style="animation-delay: {{l.d}}">{{l.t}}</span></sc-for><span class="wdot" aria-hidden="true" style="display: inline-block; width: 34px; height: 34px; margin: 0 0 30px 6px; border-radius: 50%; background: #C8FF3D; box-shadow: 0 0 40px rgba(200,255,61,.6)"></span>
+      </h1>
+    </div>
+    <p class="up" style="animation-delay: 4.2s; margin: 18px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1">What do you run? <span style="color: #8A8A93">We’ll show you its</span> <span style="color: #C8FF3D">website.</span></p>
+    <div class="up" role="radiogroup" aria-label="What do you run?" style="animation-delay: 4.35s; margin-top: 34px; display: flex; gap: 10px">
+      <sc-for list="{{ picks }}" as="p" hint-placeholder-count="4"><button type="button" class="pl" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for>
+    </div>
+    <a href="#mockup" class="cta up" style="animation-delay: 4.5s; margin-top: 30px">Get a free mockup →</a>
+  </div>
+  <button type="button" class="rp" onClick="{{ replay }}" style="right: 56px; bottom: 36px">↻ Replay</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ph: 'p1', b: 0 };
+    let s = 29; const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const P = [];
+    for (let i = 0; i < 170; i++) {
+      const a = rnd() * Math.PI * 2, r = 560 + rnd() * 420;
+      const z = rnd() < .2 ? 7 : 2 + Math.round(rnd() * 3);
+      const lime = rnd() < .55;
+      P.push({ sx: (Math.cos(a) * r * 1.3).toFixed(0) + 'px', sy: (Math.sin(a) * r * .75).toFixed(0) + 'px',
+        tx: ((rnd() - .5) * 150).toFixed(0) + 'px', ty: ((rnd() - .5) * 150).toFixed(0) + 'px',
+        z: z + 'px', m: '-' + (z / 2) + 'px 0 0 -' + (z / 2) + 'px', br: z > 6 ? '2px' : '50%',
+        bg: lime ? '#C8FF3D' : 'rgba(244,244,240,.85)', d: (rnd() * 1.05).toFixed(2) + 's' });
+    }
+    this.parts = P;
+  }
+  renderVals() {
+    const B = [
+      { k: 'shop', label: 'A shop', line: 'An online shop with bKash, Nagad, card and cash on delivery.' },
+      { k: 'cafe', label: 'A café', line: 'A menu people can order from, with table booking.' },
+      { k: 'event', label: 'An event', line: 'Tickets, access codes and QR check-in at the door.' },
+      { k: 'creator', label: "I'm a creator", line: 'A portfolio that shows your Reels and stats to brands.' }
+    ];
+    const st = this.state;
+    return {
+      ph: st.ph, parts: this.parts,
+      faces: ['rotateY(0deg) translateZ(95px)', 'rotateY(90deg) translateZ(95px)', 'rotateY(180deg) translateZ(95px)', 'rotateY(-90deg) translateZ(95px)', 'rotateX(90deg) translateZ(95px)', 'rotateX(-90deg) translateZ(95px)'],
+      letters: 'webbo'.split('').map((t, i) => ({ t, d: (2.95 + i * 0.07).toFixed(2) + 's' })),
+      picks: B.map((x, i) => ({ label: x.label, on: i === st.b ? 'true' : 'false', pick: () => this.setState({ b: i }) })),
+      replay: () => this.setState({ ph: st.ph === 'p1' ? 'p2' : 'p1' })
+    };
+  }
+}
+</script>
+</body>
+</html>

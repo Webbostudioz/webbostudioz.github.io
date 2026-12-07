@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webbo hero · Rotating word</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0E}
+a{color:#F4F4F0}a:hover{color:#C8FF3D}
+.s1{background-image:url(/_blob/05a337917bcc908172d78d0244c263b4)}.s2{background-image:url(/_blob/394655ddb80e5e55a676fbc1c9edf4a5)}.t1{background-image:url(/_blob/210ecea13f56f73c06fb098b09b88e9c)}.t2{background-image:url(/_blob/a4322d5662aaa0c4c780e3b45d645c64)}
+.shot{background-size:cover;background-position:top center}
+.up{animation:up 30s linear infinite}.dn{animation:dn 30s linear infinite}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes dn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.win{animation:win .7s cubic-bezier(.16,1,.3,1) both}@keyframes win{from{transform:translateY(110%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+.box{animation:box .5s cubic-bezier(.16,1,.3,1) both}@keyframes box{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.bar{animation:bar 2.4s linear both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</helmet>
+<div style="position: relative; height: 860px; background: #0B0B0E; color: #F4F4F0; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; right: -180px; top: -120px; width: 960px; height: 1200px; perspective: 1600px">
+    <div style="position: absolute; inset: 0; display: flex; gap: 22px; transform: rotateX(18deg) rotateY(-22deg) rotateZ(6deg); transform-origin: 30% 40%">
+      <sc-for list="{{ cols }}" as="col" hint-placeholder-count="3">
+        <div style="width: 300px; flex-shrink: 0"><div class="{{col.cls}}" style="display: flex; flex-direction: column; gap: 22px">
+          <sc-for list="{{ col.wins }}" as="w" hint-placeholder-count="8">
+            <div style="flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #16161B; border: 1px solid #26262D"><div style="height: 26px; background: #1C1C22"></div><div class="shot {{w}}" style="height: 186px"></div></div>
+          </sc-for>
+        </div></div>
+      </sc-for>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #0B0B0E 0%, #0B0B0E 40%, rgba(11,11,14,.6) 60%, rgba(11,11,14,0) 82%), linear-gradient(180deg, rgba(11,11,14,0) 70%, #0B0B0E 100%)"></div>
+
+  <nav aria-label="Main" style="position: relative; z-index: 2; padding: 28px 56px; display: flex; align-items: center; justify-content: space-between">
+    <a href="#top" style="display: inline-flex; align-items: center; gap: 2px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.04em">webbo<span style="width: 10px; height: 10px; border-radius: 50%; background: #C8FF3D; margin-top: 12px"></span></a>
+    <a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">Chat on WhatsApp</a>
+  </nav>
+
+  <div style="position: relative; z-index: 2; padding: 90px 56px 0; display: flex; flex-direction: column; gap: 30px; max-width: 860px">
+    <span class="rise" style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">WEB STUDIO · DHAKA</span>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 104px; font-weight: 700; letter-spacing: -.05em; line-height: 1">
+      <span class="rise" style="display: block">Websites for</span>
+      <span style="position: relative; display: inline-block; height: 1.12em; overflow: hidden; vertical-align: bottom">
+        <sc-if value="{{ a }}" hint-placeholder-val="{{ true }}"><span style="position: relative; display: inline-block; padding: 0 14px 0 10px"><span class="box" style="position: absolute; inset: 6px 0 4px 0; border-radius: 16px; background: #C8FF3D; transform-origin: left center"></span><span class="win" style="position: relative; display: inline-block; color: #0B0B0E">{{word}}</span></span></sc-if>
+        <sc-if value="{{ b }}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-block; padding: 0 14px 0 10px"><span class="box" style="position: absolute; inset: 6px 0 4px 0; border-radius: 16px; background: #C8FF3D; transform-origin: left center"></span><span class="win" style="position: relative; display: inline-block; color: #0B0B0E">{{word}}</span></span></sc-if>
+      </span>
+    </h1>
+    <div style="display: flex; align-items: center; gap: 14px">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><button type="button" aria-label="{{d.label}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="position: relative; width: {{d.w}}; height: 8px; border: 0; padding: 0; border-radius: 4px; background: #2A2A33; overflow: hidden; cursor: pointer; transition: width .4s cubic-bezier(.16,1,.3,1)"><sc-if value="{{d.active}}" hint-placeholder-val="{{ false }}"><span class="bar" style="position: absolute; inset: 0; background: #C8FF3D; transform-origin: left center"></span></sc-if></button></sc-for>
+      <span style="font-size: 15px; color: #9A9AA3">{{line}}</span>
+    </div>
+    <div class="rise" style="animation-delay: .3s; display: flex; gap: 12px">
+      <a href="#work" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F4F4F0; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600">See our work ↓</a>
+      <a href="#contact" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; border: 1px solid #3A3A44; text-decoration: none; font-size: 16px; font-weight: 500">Get a free mockup</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, k: 0 }; }
+  componentDidMount() { this.t = setInterval(() => this.go((this.state.i + 1) % 5), 2400); }
+  componentWillUnmount() { clearInterval(this.t); }
+  go(i) { this.setState({ i, k: this.state.k + 1 }); }
+  renderVals() {
+    const W = [
+      { w: 'shops.', l: 'Products and orders on WhatsApp' },
+      { w: 'cafés.', l: 'Menus, photos and table bookings' },
+      { w: 'events.', l: 'Tickets, countdowns and QR check-in' },
+      { w: 'creators.', l: 'Portfolios that win brand deals' },
+      { w: 'brands.', l: 'A home online that people trust' }
+    ];
+    const st = this.state, cur = W[st.i];
+    const S = ['s1', 't1', 's2', 't2'];
+    const cols = [0, 1, 2].map((c) => { const base = [0, 1, 2, 3].map((i) => S[(c + i) % 4]); return { cls: c % 2 ? 'dn' : 'up', wins: base.concat(base) }; });
+    return {
+      cols, word: cur.w, line: cur.l, a: st.k % 2 === 0, b: st.k % 2 === 1,
+      dots: W.map((x, i) => ({ label: 'Show ' + x.w, on: i === st.i ? 'true' : 'false', active: i === st.i, w: i === st.i ? '56px' : '8px',
+        pick: () => { clearInterval(this.t); this.go(i); this.t = setInterval(() => this.go((this.state.i + 1) % 5), 2400); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>
