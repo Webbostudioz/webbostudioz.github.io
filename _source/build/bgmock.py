@@ -214,7 +214,13 @@ d_body = (MIX_CANVASES
 MIX_GRAIN = GRAIN_OPTS.replace("'#22330D', '#4C6E17', '#94C22A'", "'#1B290B', '#3A5512', '#729A22'")
 MIX_VEIL = VEIL_OPTS.replace("opacity: 0.72", "opacity: 0.55").replace("rotation: 0", "rotation: 18")
 
+# 5) Calm mix: same idea, mostly dark; lime only as a thin edge of light
+CALM_GRAIN = "{ colors: ['#09090B', '#0A0C09', '#0E120B', '#151D0F', '#223015', '#3E561B', '#6F8F25'], angle: 55, speed: 0.8, flow: 0.8, scale: 1, silk: 0.35, contrast: 1, saturation: 0.85, res: 0.5 }"
+CALM_VEIL = "{ color: '#8FAE3C', speed: 0.4, scale: 1, rotation: 18, brightness: 0.45, glow: 0.35, opacity: 0.42, res: 0.75 }"
+e_body = d_body.replace('Grainient + Dark Veil · mixed', 'Grainient + Dark Veil · calm mix')
+
 files = {
+  'BgCalm.dc.html': board('Webbo background · calm mix', e_body, ["['bgG', 'grain', " + CALM_GRAIN + "]", "['bgV', 'veil', " + CALM_VEIL + "]"]),
   'BgMixed.dc.html': board('Webbo background · Grainient and Dark Veil mixed', d_body, ["['bgG', 'grain', " + MIX_GRAIN + "]", "['bgV', 'veil', " + MIX_VEIL + "]"]),
   'BgGrainient.dc.html': board('Webbo background · Grainient', g_body, ["['bgAll', 'grain', " + GRAIN_OPTS + "]"]),
   'BgDarkVeil.dc.html': board('Webbo background · Dark Veil', v_body, ["['bgAll', 'veil', " + VEIL_OPTS + "]"]),

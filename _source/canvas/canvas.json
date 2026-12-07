@@ -235,6 +235,15 @@
    "title": "D · Mixed: Grainient + Dark Veil blended, no edges",
    "is_interactive": true,
    "page": "bgs"
+  },
+  "BgCalm.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1560,
+   "title": "E · Calm mix: mostly dark, lime as an accent",
+   "is_interactive": true,
+   "page": "bgs"
   }
  },
  "order": [
@@ -261,7 +270,8 @@
   "BgGrainient.dc.html",
   "BgDarkVeil.dc.html",
   "BgBoth.dc.html",
-  "BgMixed.dc.html"
+  "BgMixed.dc.html",
+  "BgCalm.dc.html"
  ],
  "notes": {
   "t1": {
@@ -314,7 +324,7 @@
    "y": -300,
    "text": "Background ideas · React Bits Grainient and Dark Veil in Webbo colours",
    "kind": "title1",
-   "maxW": 6000,
+   "maxW": 7520,
    "page": "bgs"
   }
  },
