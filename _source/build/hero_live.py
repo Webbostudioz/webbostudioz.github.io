@@ -89,6 +89,14 @@ def css():
           '.hh-orbit{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;translate:-50% -50%;z-index:0;'
           'background:conic-gradient(from 0deg,rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 230deg,rgba(200,255,61,.55) 300deg,#F6FFE0 336deg,rgba(200,255,61,0) 350deg);animation:hh-orbit 3.6s linear infinite;will-change:transform}'
           '@keyframes hh-orbit{to{transform:rotate(360deg)}}'
+          '.hh-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}.hh-actsp{flex-direction:column;align-items:stretch;gap:10px}'
+          '.hh-ghost{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:1px solid rgba(244,244,240,.22);background:rgba(14,14,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F4F0;text-decoration:none;font-size:16px;font-weight:600;transition:border-color .3s,background .3s}'
+          '.hh-ghost:hover{border-color:rgba(200,255,61,.6);background:rgba(200,255,61,.06);color:#F4F4F0}.hh-ghost svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.hh-ghost:hover svg{transform:translateY(3px)}.hh-actsp .hh-ghost{min-height:58px;font-size:15px}'
+          '.hh-url{margin-top:30px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 16px;border-radius:999px;border:1px solid #2A2A33;background:rgba(14,14,18,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 15px Inter,sans-serif;color:#8A8A93;white-space:nowrap}'
+          '.hh-urlp{margin-top:18px;align-self:stretch;font-size:14px;height:44px}.hh-urlt b{display:inline-block;color:#F4F4F0;font-weight:600}.hh-caret{display:inline-block;width:2px;height:18px;background:#C8FF3D;margin-left:-7px;animation:hh-caret 1s steps(1) infinite}@keyframes hh-caret{50%{opacity:0}}'
+          '.hh-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(200,255,61,.12);color:#C8FF3D;font-size:12px;font-weight:600}.hh-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 4px rgba(200,255,61,.18)}'
+          '@media (min-width:768px){#hh-seg{display:flex !important;width:520px;max-width:100%;box-sizing:border-box}#hh-seg .hh-sb{flex:1 1 auto;justify-content:center;text-align:center;white-space:nowrap}.hh-acts:not(.hh-actsp){width:520px;max-width:100%;flex-wrap:nowrap}.hh-acts:not(.hh-actsp) .hh-star{flex:1 1 auto}.hh-acts:not(.hh-actsp) .hh-cta{width:100%;justify-content:center}.hh-acts:not(.hh-actsp) .hh-ghost{flex:0 0 auto;min-height:62px}.hh-ticks:not(.hh-ticksp){width:520px;max-width:100%;justify-content:space-between}}'
+          '.hh-ticks{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:24px;font:500 14px Inter,\'Hind Siliguri\',sans-serif;color:#A6A6AE}.hh-ticks span{display:inline-flex;align-items:center;gap:8px}.hh-ticksp{justify-content:flex-start;margin-top:16px;font-size:13px;gap:8px 16px}'
           '.hh-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9998;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8FB23A,#C8FF3D);box-shadow:0 0 12px rgba(200,255,61,.6);pointer-events:none;transition:opacity .35s}'
           '.hh-arrive h2{animation:hh-land .8s cubic-bezier(.16,1,.3,1)}@keyframes hh-land{from{transform:translateY(16px);opacity:.35}to{transform:none;opacity:1}}'
           '#mockup.hh-arrive > div{animation:hh-glow 1.6s ease-out}@keyframes hh-glow{0%{box-shadow:0 0 0 1px rgba(200,255,61,.9),0 0 70px rgba(200,255,61,.35)}100%{box-shadow:0 0 0 1px rgba(200,255,61,0),0 0 70px rgba(200,255,61,0)}}'
@@ -164,7 +172,9 @@ HERO_D = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
         <span class="hh-thumb" aria-hidden="true" style="border-radius: 999px"></span>
         <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sb" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
       </div>
-      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 40px"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span>
+      <sc-if value="{{ hh.vB }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-url" aria-hidden="true" style="animation-delay: ''' + f(E + 1.95) + '''"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="hh-urlt">https://<b class="{{hh.rcls}}">{{hh.dom}}</b>.com.bd</span><i class="hh-caret"></i><span class="hh-live">{{hh.live}}</span></div></sc-if>
+      <div class="hh-acts" style="margin-top: {{hh.actMt}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost" style="animation-delay: ''' + f(E + 2.15) + '''">{{hh.seeWork}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a></sc-if></div>
+      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks" style="animation-delay: ''' + f(E + 2.15) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
     </div>
   </section>''')
 
@@ -179,11 +189,15 @@ HERO_P = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
         <span class="hh-thumb" aria-hidden="true" style="border-radius: 14px"></span>
         <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sbp" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span aria-hidden="true" class="hh-ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for>
       </div>
-      <span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; margin-top: 22px; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span>
+      <sc-if value="{{ hh.vB }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-url hh-urlp" aria-hidden="true" style="animation-delay: ''' + f(E + 1.95) + '''"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="hh-urlt">https://<b class="{{hh.rcls}}">{{hh.dom}}</b>.com.bd</span><i class="hh-caret"></i><span class="hh-live">{{hh.live}}</span></div></sc-if>
+      <div class="hh-acts hh-actsp" style="margin-top: {{hh.actMtP}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost" style="animation-delay: ''' + f(E + 2.15) + '''">{{hh.seeWork}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a></sc-if></div>
+      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks hh-ticksp" style="animation-delay: ''' + f(E + 2.15) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
     </div>
   </section>''')
 
 # ------------------------------------------------------------------ script: data, Bangla text, intro control, gas streams
+HV = 'C'  # which hero ending is live (A, B, C or D); the preview switcher can change it
+HM = 1  # which motto line under the buttons (0, 1 or 2)
 JS = r'''
   // ---- black hole hero ----
   hhSetup(ph) {
@@ -269,12 +283,21 @@ JS = r'''
     const l2 = p2.map((t, i) => w(t, i === p2.length - 1 ? '#C8FF3D' : ''));
     const CL = [[L('Online shop', 'অনলাইন শপ'), L('bKash checkout', 'বিকাশ চেকআউট')], [L('Café', 'ক্যাফে'), L('Order + pay', 'অর্ডার + পেমেন্ট')], [L('Creator', 'ক্রিয়েটর'), L('Reels + stats', 'রিলস + স্ট্যাটস')], [L('Event', 'ইভেন্ট'), L('Tickets + QR', 'টিকিট + QR')]];
     const chipT = [L('New order · ৳1,450', 'নতুন অর্ডার · ৳১,৪৫০'), L('Table booked', 'টেবিল বুকড'), L('1.7M views', '১৭ লাখ ভিউ'), L('QR check-in', 'QR চেক-ইন')];
+    let hv = this.state.hv; try { hv = hv || window.__webboHv; } catch (e) {} hv = hv || '__HV__';
     return {
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
       stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, l2,
       cards: D.cards.map((c, i) => ({ ...c, n: CL[i][0], s: CL[i][1] })),
       pre: L('Run', 'আপনার'), post: L('?', 'আছে?'), postGap: bn ? '.22em' : '.02em', preD: ph ? 'block' : 'inline', d0, d1, d2, word, rcls: (this.state.pk || 0) % 2 ? 'hh-rin2' : 'hh-rin1',
       cy: D.cy,
+      vA: hv !== 'B', vB: hv === 'B' || hv === 'D', vC: hv === 'C',
+      actMt: (hv === 'B' || hv === 'D') ? '18px' : '40px', actMtP: (hv === 'B' || hv === 'D') ? '12px' : '22px',
+      dom: ['yourshop', 'yourcafe', 'yourevent', 'yourchannel'][pi % 4], live: L('Live preview', 'লাইভ প্রিভিউ'), seeWork: L('See our work', 'আমাদের কাজ দেখুন'),
+      ticks: (() => { let hm = this.state.hm; try { if (hm === undefined) hm = window.__webboHm; } catch (e) {} if (hm === undefined) hm = __HM__;
+        const M = [[L('Designed with care', 'যত্নে ডিজাইন'), L('Built to perform', 'দারুণ পারফরম্যান্স'), L('Made to grow', 'বেড়ে ওঠার জন্য তৈরি')],
+                   [L('Clean design', 'পরিচ্ছন্ন ডিজাইন'), L('Fast performance', 'দ্রুত পারফরম্যান্স'), L('Real results', 'সত্যিকারের ফলাফল')],
+                   [L('Thoughtful design', 'ভেবেচিন্তে ডিজাইন'), L('Solid code', 'মজবুত কোড'), L('Lasting support', 'দীর্ঘমেয়াদি সাপোর্ট')]];
+        return (M[hm] || M[0]).map((t) => ({ t })); })(),
       chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: (dy + 380 - parseInt(D.cy, 10)) + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
       clutter: D.clutter.map((c) => Object.assign({}, X[c.k], c)),
       h1: L('Run ' + WORDS[pi % 4] + "? We'll show you its website.", 'আপনার ' + WORDS[pi % 4] + ' আছে? আমরা দেখাব তার ওয়েবসাইট।'),
@@ -282,6 +305,8 @@ JS = r'''
     };
   }
   hhMount() {
+    try { this.hhHv = (e) => { if (e && e.detail) this.setState({ hv: e.detail }); }; window.addEventListener('webbo-hv', this.hhHv); } catch (e) {}
+    try { this.hhHm = (e) => { if (e && e.detail !== undefined) this.setState({ hm: e.detail }); }; window.addEventListener('webbo-hm', this.hhHm); } catch (e) {}
     // first visit only: mark the intro as seen; a click, scroll, swipe or key skips to the end
     try { if (!this.hhSeen) localStorage.setItem('webbo-intro-seen', '1'); } catch (e) {}
     const fit = () => { try { const k = Math.min(1, window.innerWidth / (this.hhPhone ? 390 : 1440)); const el = document.getElementById('top'); if (el) el.style.setProperty('--hk', String(this.hhPhone ? Math.min(1.12, window.innerWidth / 390) : k)); } catch (e) {} };
@@ -416,7 +441,7 @@ JS = r'''
     if (this.hhSkipFn) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
     this.hhSkipFn = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
   }
-  hhUnmount() { try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); cancelAnimationFrame(this.hhGlowRaf); if (this.hhGlowIO) this.hhGlowIO.disconnect(); try { const tp = document.getElementById('top'); if (tp && this.hhGlowMove) tp.removeEventListener('pointermove', this.hhGlowMove); } catch (e) {} this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
+  hhUnmount() { try { if (this.hhHv) window.removeEventListener('webbo-hv', this.hhHv); if (this.hhHm) window.removeEventListener('webbo-hm', this.hhHm); } catch (e) {} try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); cancelAnimationFrame(this.hhGlowRaf); if (this.hhGlowIO) this.hhGlowIO.disconnect(); try { const tp = document.getElementById('top'); if (tp && this.hhGlowMove) tp.removeEventListener('pointermove', this.hhGlowMove); } catch (e) {} this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
   hhStreams() {
     // the disk's gas: thin streams that wave and ripple where each piece falls in
     const NS = 'http://www.w3.org/2000/svg', T = __T__;
@@ -462,7 +487,7 @@ JS = r'''
     };
     this.hhRaf = requestAnimationFrame(loop);
   }
-'''.replace('__T__', '%.2f' % T)
+'''.replace('__T__', '%.2f' % T).replace('__HV__', HV).replace('__HM__', str(HM))
 
 def build(base, out, hero, phone):
     s = open(OUT + base).read()
