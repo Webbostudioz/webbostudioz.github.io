@@ -48,8 +48,11 @@ The background picks a level per device and never touches the page's own animati
 `_source/orig/` holds the homepage before the new hero and background. Rebuild in this order:
 1. `python3 bgmock.py` reads `orig/Main.dc.html` and `orig/HomePhone.dc.html` and writes `MainCalm.dc.html` / `PhoneCalm.dc.html` (calm background, no page-wide bands).
 2. `python3 hero_live.py` takes those and writes the real `Main.dc.html` / `HomePhone.dc.html` with the black hole hero (classes prefixed `hh-`).
-3. Then `build.py`, `legal.py`, copy, commit, push as usual.
-To change a normal section, edit the files in `orig/` and rerun 1–2. The intro plays only on a visitor's first visit (`localStorage` key `webbo-intro-seen`); a click, scroll, swipe or key skips it; reduce motion skips it.
+3. `python3 work_alt.py` (Work section), then `python3 intro_logo.py` (the logo comes out of the blast: intro E, letters "thrown") and `python3 blackhole.py` (the real WebGL black hole: lime gas, supernova blast, "reveal" sky).
+4. Then `build.py`, `legal.py`, copy, commit, push as usual.
+To change a normal section, edit the files in `orig/` and rerun 1–3. The intro plays only on a visitor's first visit (`localStorage` key `webbo-intro-seen`) and reduce motion skips it; clicks, taps, scrolling and keys do NOT skip it (the page holds at the top until the hero lands, about 8 s).
+Previews of the options: `introprev.py` (intro A–E) and `bhprev.py` (hole colour, letter style, blast, sky).
+Careful when copying the built site into this repo: `/home/claude/webbo-site/` may contain an old unrelated `.git`; always exclude `.git`, `README.md` and `.nojekyll`.
 
 ## Rules the owner set
 
@@ -81,3 +84,9 @@ To change a normal section, edit the files in `orig/` and rerun 1–2. The intro
 - Live: header **H3 · Centered** ("● OUR WORK", "Selected **work**", one-line intro, lime pill filter with counts) and layout **6 · Showcase** (project tabs on the left that move on every 6s while the section is on screen and pause on hover; laptop + phone mockups on the right; phone: pill tabs + mockups + details).
 - Built by `_source/build/work_alt.py`, run after `hero_live.py` (order: bgmock → hero_live → work_alt → build → legal). `WV`/`WH` pick the layout/header; `PRUNE = False` keeps all options (Bento, Stack, Index, Gallery, Panels, headers H1–H3) for a preview with the `webbo-wv` / `webbo-wh` events.
 - Desktop page wrapper now uses `overflow: hidden; overflow: clip` so sticky elements work.
+
+## Intro (8 Dec 2026)
+- The black hole is a real-time WebGL render (`blackhole.py`): light is bent around the hole, so the gas disk wraps over and under a perfect circular shadow with a thin ring of light; the near side is brighter; stars bend around it. It forms naturally (a speck that grows, wisps of gas that thicken into the disk), spins with orbiting hot spots, swells as the cards fall in, then collapses.
+- Blast: supernova (white-hot point, lens-flare streak, thin shock ring, debris); the shock ring wipes the dark sky away to reveal the page.
+- Then the blast writes the logo: "w e b b" are thrown out one by one with a lime glow, the switch pops in as the "o" and flicks on, and the logo glides into the menu while the headline lands.
+- Without WebGL the old drawn hole is used. Slow devices drop resolution automatically.

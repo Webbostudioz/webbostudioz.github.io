@@ -341,9 +341,14 @@ JS = r'''
         }, (__T__ + 2.4) * 1000);
       }
       this.hhHoldT = setTimeout(() => { try { window.__webboHold = false; } catch (e) {} }, (__T__ + .2) * 1000);
-      const skip = () => { try { window.__webboHold = false; } catch (e) {} this.hhStop(); if (!this.state.hhSkip) this.setState({ hhSkip: true }); };
-      this.hhSkipFn = skip;
-      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, skip, { passive: true }));
+      // the intro always plays to the end: clicks, taps and keys don't skip it, and the page holds still until the hero has landed
+      const KEYS = { ' ': 1, Spacebar: 1, PageDown: 1, PageUp: 1, ArrowDown: 1, ArrowUp: 1, Home: 1, End: 1 };
+      const hold = (ev) => { if (ev.type === 'keydown' && !KEYS[ev.key]) return; if (ev.cancelable) ev.preventDefault(); };
+      const pin = () => { if ((window.scrollY || 0) > 0) window.scrollTo(0, 0); };
+      this.hhSkipFn = hold; this.hhPin = pin;
+      ['wheel', 'touchmove', 'keydown'].forEach((ev) => window.addEventListener(ev, hold, { passive: false }));
+      window.addEventListener('scroll', pin, { passive: true });
+      pin(); requestAnimationFrame(pin);
       this.hhOff = setTimeout(() => this.hhStop(), (__T__ + 3) * 1000);
       this.hhStreams();
     }
@@ -438,8 +443,9 @@ JS = r'''
     this.hhGlowRaf = requestAnimationFrame(step);
   }
   hhStop() {
-    if (this.hhSkipFn) ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
-    this.hhSkipFn = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
+    if (this.hhSkipFn) ['wheel', 'touchmove', 'keydown'].forEach((ev) => window.removeEventListener(ev, this.hhSkipFn));
+    if (this.hhPin) window.removeEventListener('scroll', this.hhPin);
+    this.hhSkipFn = null; this.hhPin = null; clearTimeout(this.hhOff); cancelAnimationFrame(this.hhRaf);
   }
   hhUnmount() { try { if (this.hhHv) window.removeEventListener('webbo-hv', this.hhHv); if (this.hhHm) window.removeEventListener('webbo-hm', this.hhHm); } catch (e) {} try { window.__webboHold = false; } catch (e) {} clearTimeout(this.hhHoldT); clearTimeout(this.hhAutoT); cancelAnimationFrame(this.hhGlowRaf); if (this.hhGlowIO) this.hhGlowIO.disconnect(); try { const tp = document.getElementById('top'); if (tp && this.hhGlowMove) tp.removeEventListener('pointermove', this.hhGlowMove); } catch (e) {} this.hhStop(); if (this.hhFit) window.removeEventListener('resize', this.hhFit); if (this.hhLay) window.removeEventListener('resize', this.hhLay); if (this.hhMo) this.hhMo.disconnect(); if (this.hhClick) document.removeEventListener('click', this.hhClick); cancelAnimationFrame(this.hhGlide); }
   hhStreams() {
