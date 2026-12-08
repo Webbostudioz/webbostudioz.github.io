@@ -91,4 +91,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - Then the blast writes the logo: "w e b b" are thrown out one by one with a lime glow, the switch pops in as the "o" and flicks on, and the logo glides into the menu while the headline lands.
 - Without WebGL the old drawn hole is used. Slow devices drop resolution automatically.
 
-- Work section list styles: `work_alt.py` has `WL` (0 current, 1 Index, 2 Cards, 3 Case study); `wlprev.py` builds a preview of all four. The state key is `wkLs` (the page already uses `wl` for the language).
+- Work section list styles: `work_alt.py` has `WL` (0 current, 1 Index, 2 Cards, 3 Case study — live); `wlprev.py` builds a preview of all four. The state key is `wkLs` (the page already uses `wl` for the language).

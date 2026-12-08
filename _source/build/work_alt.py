@@ -8,7 +8,7 @@ OUT = '/home/claude/webbo-canvas/project/'
 WV = 6  # which Work layout the site shows (0 = the old grid, 6 = Showcase)
 WH = 3  # which Work header the site shows (0 = the old one, 3 = Centered)
 import os as _os
-WL = int(_os.environ.get('WL', '0'))  # project list style in the Showcase: 0 current · 1 Index · 2 Cards · 3 Case study
+WL = int(_os.environ.get('WL', '3'))  # live: 3 (Case study) · project list style in the Showcase: 0 current · 1 Index · 2 Cards · 3 Case study
 PRUNE = _os.environ.get('PRUNE', '1') == '1'  # drop the layouts and headers that weren't picked (0 keeps them all for a preview)
 
 
@@ -235,7 +235,7 @@ CSS = r'''
 .wl3-nav{display:flex;gap:8px}
 .wl3-b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #2E2E36;background:rgba(20,20,25,.7);color:#E8E8EC;cursor:pointer;transition:border-color .25s,color .25s}
 .wl3-b:hover{border-color:#C8FF3D;color:#C8FF3D}
-.wl3-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wl3-segs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .wl3-seg{position:relative;height:3px;padding:0;border:0;border-radius:2px;background:#26262D;overflow:hidden;cursor:pointer}
 .wl3-seg i{position:absolute;inset:0;background:#C8FF3D;transform:scaleX(0);transform-origin:left}
 .wl3-seg.done i{transform:scaleX(1);background:#5C6B2A}.wl3-seg.on i{animation:wl-fill 6s linear forwards}.wl3-seg.on.still i{animation:none;transform:scaleX(1)}
