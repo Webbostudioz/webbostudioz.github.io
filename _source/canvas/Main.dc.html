@@ -13,7 +13,7 @@
 <style>
 body{margin:0;background:#09090B}
 a{color:#F4F4F0}a:hover{color:#C8FF3D}
-.f1{background-image:url(/_blob/cdec1e2e63cdb892a36d6d44623510f9)}.f2{background-image:url(/_blob/f19dd3d010331b01636842fcd573bddb)}.m1{background-image:url(/_blob/86eb0040a5660c9521ea2d6dcc344da2)}.m2{background-image:url(/_blob/639e1a8e058a5da586dd1354ffbc91fe)}.f3{background-image:url(/_blob/ec0458bad25bbb71ef28d88f7793e03e);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(/_blob/2b477d6f6d7c0075da3aaea40a5305e5);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(/_blob/565f066e2bb5034791cb608ee63d477d);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(/_blob/9647ccfa05801a468208f5f1361c4b5d);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
+.f1{background-image:url(/_blob/cdec1e2e63cdb892a36d6d44623510f9)}.f2{background-image:url(/_blob/f19dd3d010331b01636842fcd573bddb)}.m1{background-image:url(/_blob/86eb0040a5660c9521ea2d6dcc344da2)}.m2{background-image:url(/_blob/639e1a8e058a5da586dd1354ffbc91fe)}.f3{background-image:url(/_blob/bc19064a11aa780fd690f0557a648a2e);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(/_blob/32ba157c4f24748b0e61cfe2a29c0daa);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(/_blob/466cbb55727203089a3d6ef6564a2318);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(/_blob/80182fa54b39123c154cdf3c1d3b3478);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
 .full{background-size:100% auto;background-position:50% 0%;background-repeat:no-repeat;background-color:#141419;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}.full.go,.full.auto{animation:pan 11s ease-in-out .2s infinite alternate}@keyframes pan{from{background-position:50% 0%}to{background-position:50% 100%}}
 .swap{animation:swap .6s cubic-bezier(.16,1,.3,1) both}@keyframes swap{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -251,6 +251,62 @@ html{scroll-behavior:smooth}
 .wxp:focus .wx-open,.wxp:focus-within .wx-open,.wxp-list:not(:focus-within) .wxp:first-child .wx-open{opacity:1;transform:none;transition-delay:.2s;pointer-events:auto}
 .wxp .wx-open .wb-t{font-size:26px}
 
+/* project list styles (L0 current · L1 Index · L2 Cards · L3 Case study) */
+.wl-col{min-width:0}
+.wl-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}
+.wl-bar i{position:absolute;inset:0;background:#C8FF3D;transform:scaleX(0);transform-origin:left}
+.on>.wl-bar i{animation:wl-fill 6s linear forwards}.on.still>.wl-bar i{animation:none;transform:scaleX(1)}
+@keyframes wl-fill{to{transform:scaleX(1)}}
+.wl1{border-top:1px solid #26262D}
+.wl1-row{position:relative;padding:20px 4px 20px 0;border-bottom:1px solid #26262D;cursor:pointer;outline:none}
+.wl1-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;align-items:center;gap:12px}
+.wl1-n{font:600 13px/1 'Space Grotesk',monospace;color:#5C5C66;letter-spacing:.04em;transition:color .3s}
+.wl1-t{font:600 22px/1.15 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.02em;color:#7A7A84;transition:color .3s}
+.wl1-cat{font:500 13px Inter,'Hind Siliguri',sans-serif;color:#6A6A74}
+.wl1-ar{display:inline-flex;color:#3A3A44;transform:translateX(-4px);transition:transform .3s,color .3s}
+.wl1-row:hover .wl1-t,.wl1-row.on .wl1-t{color:#F4F4F0}.wl1-row.on .wl1-n{color:#C8FF3D}.wl1-row.on .wl1-ar,.wl1-row:hover .wl1-ar{color:#C8FF3D;transform:none}
+.wl1-row .wd-more{padding-left:56px}.wl1-row .wd-more p{margin-top:12px}
+.wl1-row.on .wd-more{grid-template-rows:1fr}
+.wl2{display:flex;flex-direction:column;gap:10px}
+.wl2-card{position:relative;overflow:hidden;padding:12px 16px 12px 12px;border-radius:16px;background:rgba(20,20,25,.72);border:1px solid #24242B;cursor:pointer;outline:none;transition:border-color .3s,background .3s}
+.wl2-card:hover{border-color:#34343D}.wl2-card.on{background:rgba(26,26,32,.9);border-color:rgba(200,255,61,.38)}
+.wl2-head{display:flex;align-items:center;gap:14px}
+.wl2-th{position:relative;flex-shrink:0;width:64px;height:44px;border-radius:9px;overflow:hidden;background:#141419;border:1px solid #2E2E36}
+.wl2-th .full{animation:none !important;background-size:cover !important;background-position:50% 0 !important}
+.wl2-tx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.wl2-t{font:600 17px/1.2 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.01em;color:#D8D8DE}.wl2-card.on .wl2-t{color:#F4F4F0}
+.wl2-m{font:500 12.5px Inter,'Hind Siliguri',sans-serif;color:#7A7A84}
+.wl2-n{font:600 12px 'Space Grotesk',monospace;color:#4A4A54}.wl2-card.on .wl2-n{color:#C8FF3D}
+.wl2-card .wd-more p{margin-top:12px;font-size:14.5px}
+.wl2-card.on .wd-more{grid-template-rows:1fr}
+.wl2-card .wl-bar{bottom:0}
+.wl3{display:flex;flex-direction:column;gap:22px}
+.wl3-top{display:flex;align-items:center;justify-content:space-between}
+.wl3-c{font:500 14px 'Space Grotesk',sans-serif;color:#6A6A74;letter-spacing:.04em}.wl3-c b{font-size:22px;color:#F4F4F0;font-weight:600}
+.wl3-nav{display:flex;gap:8px}
+.wl3-b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #2E2E36;background:rgba(20,20,25,.7);color:#E8E8EC;cursor:pointer;transition:border-color .25s,color .25s}
+.wl3-b:hover{border-color:#C8FF3D;color:#C8FF3D}
+.wl3-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wl3-seg{position:relative;height:3px;padding:0;border:0;border-radius:2px;background:#26262D;overflow:hidden;cursor:pointer}
+.wl3-seg i{position:absolute;inset:0;background:#C8FF3D;transform:scaleX(0);transform-origin:left}
+.wl3-seg.done i{transform:scaleX(1);background:#5C6B2A}.wl3-seg.on i{animation:wl-fill 6s linear forwards}.wl3-seg.on.still i{animation:none;transform:scaleX(1)}
+.wl3-body{display:flex;flex-direction:column;gap:12px;animation:wl3-in .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes wl3-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wl3-k{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8FF3D}
+.wl3-t{margin:0;font:700 40px/1.05 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.035em;color:#F4F4F0}
+.wl3-d{margin:0;font:400 15.5px/1.6 Inter,'Hind Siliguri',sans-serif;color:#9A9AA3}
+.wl3-dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 0;border-top:1px solid #26262D}
+.wl3-dl>div{padding:14px 0;border-bottom:1px solid #26262D}.wl3-wide{grid-column:1/-1}
+.wl3-dl dt{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5C5C66;margin:0 0 8px}
+.wl3-dl dd{margin:0;font:500 14px Inter,'Hind Siliguri',sans-serif;color:#D8D8DE}
+.wl3-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wl3-chip{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid #2E2E36;font:500 12.5px Inter,'Hind Siliguri',sans-serif;color:#C9C9CF}
+@media (prefers-reduced-motion:reduce){.on>.wl-bar i,.wl3-seg.on i{animation:none;transform:scaleX(1)}.wl3-body{animation:none}}
+
+/* moving previews: real video, only the one on show plays */
+.wk-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none}
+.wk-vid.wk-vm{object-position:50% 0}
+
 /* 6 · Showcase (tabs + devices) */
 .wd-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;margin-top:48px}
 .wd-tabs{display:flex;flex-direction:column}
@@ -373,7 +429,7 @@ html{scroll-behavior:smooth}
   <section id="work" class="hh-nav {{hh.skip}}" onMouseMove="{{ secMove }}" style="position: relative; max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
     <div aria-hidden="true" style="position: absolute; left: {{ox}}; top: {{oy}}; width: 700px; height: 700px; margin: -350px 0 0 -350px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.05), rgba(255,255,255,0) 62%); pointer-events: none; transition: left .6s ease-out, top .6s ease-out"></div>
     <sc-if value="{{ wk.h3 }}" hint-placeholder-val="{{ false }}"><div class="wkh wkh-c"><span class="wkh-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub" style="margin-top: -4px">{{wk.sub}}</p><div class="wkh-seg" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>
-    <sc-if value="{{ wk.v6 }}" hint-placeholder-val="{{ false }}"><div class="wd-wrap" onMouseEnter="{{wk.hold}}" onMouseLeave="{{wk.free}}"><div class="wd-tabs"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-tab {{p.tOn}} {{wk.still}}" role="button" tabindex="0" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}"><span class="wi-n">{{p.n}} · {{p.cat}}</span><span class="wd-t">{{p.name}}</span><div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="wk-st {{p.stCls}}" style="--sd: {{p.stDot}}"><i></i>{{p.status}}</span><sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><a class="wk-go" href="{{p.href}}" target="_blank" rel="noopener">{{p.openLabel}} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></sc-if></div></div></div></div></sc-for></div><div class="wd-stage"><div class="wd-laptop"><div class="wd-screen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.fcls}}" style="position: absolute; inset: 0"></div></div></sc-for></div><span class="wd-base"></span></div><div class="wd-phone"><div class="wd-pscreen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.mcls}}" style="position: absolute; inset: 0"></div></div></sc-for></div></div></div></div></sc-if>
+    <sc-if value="{{ wk.v6 }}" hint-placeholder-val="{{ false }}"><div class="wd-wrap" onMouseEnter="{{wk.hold}}" onMouseLeave="{{wk.free}}"><div class="wl-col"><sc-if value="{{ wk.l0 }}" hint-placeholder-val="{{ false }}"><div class="wd-tabs"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-tab {{p.tOn}} {{wk.still}}" role="button" tabindex="0" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}"><span class="wi-n">{{p.n}} · {{p.cat}}</span><span class="wd-t">{{p.name}}</span><div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span class="wk-st {{p.stCls}}" style="--sd: {{p.stDot}}"><i></i>{{p.status}}</span><sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><a class="wk-go" href="{{p.href}}" target="_blank" rel="noopener">{{p.openLabel}} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></sc-if></div></div></div></div></sc-for></div></sc-if></div><div class="wd-stage"><div class="wd-laptop"><div class="wd-screen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.fcls}}" style="position: absolute; inset: 0"></div><sc-if value="{{p.fv}}" hint-placeholder-val="{{ false }}"><video class="wk-vid" src="{{p.fv}}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></sc-if></div></sc-for></div><span class="wd-base"></span></div><div class="wd-phone"><div class="wd-pscreen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.mcls}}" style="position: absolute; inset: 0"></div><sc-if value="{{p.mv}}" hint-placeholder-val="{{ false }}"><video class="wk-vid wk-vm" src="{{p.mv}}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></sc-if></div></sc-for></div></div></div></div></sc-if>
   </section>
 
   <section id="biz" style="position: relative; max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
@@ -1069,10 +1125,11 @@ void main(){
   wkVals(work, bn, st) {
     const L = (en, b) => (bn ? b : en);
     let wv = st.wv; try { if (wv === undefined) wv = window.__webboWv; } catch (e) {} if (wv === undefined) wv = 6;
+    const VID = { f3: '/_blob/2653f3d991265a8709e4e68c0b86bdd7', m3: '/_blob/ea60b3f85399011d298a2271194f965c', f4: '/_blob/f06a4d4b9a87be4c947ede9c35ad4f90', m4: '/_blob/feecc607f6522684dd29ca5d1c9e3e0e' };
     const CAT = { '01': L('Creator', 'ক্রিয়েটর'), '02': L('Event', 'ইভেন্ট'), '03': L('Online shop', 'অনলাইন শপ'), '04': L('Café', 'ক্যাফে') };
     const items = (work || []).map((p, k) => {
       const live = !!p.real && !!p.link, priv = !!p.real && !p.link, open = !!p.href && p.href !== '#work' && !priv;
-      return { n: p.n, k: String(k), name: p.name, desc: p.desc, url: p.url, fcls: p.fcls, mcls: p.mcls, chips: p.chips, href: p.href,
+      return { n: p.n, k: String(k), name: p.name, desc: p.desc, url: p.url, fcls: p.fcls, mcls: p.mcls, fv: VID[p.fcls] || '', mv: VID[p.mcls] || '', chips: p.chips, href: p.href,
         cat: CAT[p.n] || '', status: live ? L('Live', 'লাইভ') : (priv ? L('Private client', 'প্রাইভেট ক্লায়েন্ট') : L('Concept demo', 'কনসেপ্ট ডেমো')),
         stCls: live ? 'live' : '', stDot: live ? '#28C840' : (priv ? '#8A8A93' : '#FEBC2E'),
         open, priv, openLabel: live ? L('Visit site', 'সাইট দেখুন') : L('Open demo', 'ডেমো দেখুন'),
@@ -1083,10 +1140,15 @@ void main(){
     });
     let wh = st.wh; try { if (wh === undefined) wh = window.__webboWh; } catch (e) {} if (wh === undefined) wh = 3;
     const n = items.length || 1, wt = Math.min(st.wt || 0, n - 1);
-    items.forEach((it, k) => { it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); }; });
+    items.forEach((it, k) => { it.seg = k < wt ? 'done' : (k === wt ? 'on' : ''); it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); setTimeout(() => this.wkVids && this.wkVids(), 40); }; });
     const CNT = [4, 2, 2];
     const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0') }));
-    return { v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
+    let wl = st.wkLs; try { if (wl === undefined) wl = window.__webboWl; } catch (e) {} if (wl === undefined) wl = 0;
+    const go = (d) => { this.wkLast = Date.now(); this.setState({ wt: ((st.wt || 0) + d + n) % n }); setTimeout(() => this.wkVids && this.wkVids(), 40); };
+    return { l0: wl === 0, l1: wl === 1, l2: wl === 2, l3: wl === 3, curN: String(wt + 1).padStart(2, '0'), totN: String(n).padStart(2, '0'),
+      prev: () => go(-1), next: () => go(1), prevL: L('Previous project', 'আগের প্রজেক্ট'), nextL: L('Next project', 'পরের প্রজেক্ট'),
+      lType: L('Type', 'ধরন'), lStatus: L('Status', 'অবস্থা'), lInside: L("What's inside", 'ভেতরে যা আছে'),
+      v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
       h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, filters, total: String(CNT[0]).padStart(2, '0'),
       titleA: L('Selected', 'বাছাই করা'), titleB: L('work', 'কাজ'), sub: L('Live sites for real clients, and concept demos that show what we can build.', 'আসল ক্লায়েন্টদের লাইভ সাইট, আর আমরা কী বানাতে পারি তা দেখাতে কনসেপ্ট ডেমো।'),
       still: st.wkH ? 'still' : '', hold: () => { this.wkHold = true; this.setState({ wkH: true }); }, free: () => { this.wkHold = false; this.wkLast = Date.now(); this.setState({ wkH: false }); },
@@ -1095,7 +1157,8 @@ void main(){
   }
   wkMount() {
     try { this.wkEv = (e) => { if (e && e.detail !== undefined) { this.setState({ wv: e.detail }); setTimeout(() => this.wkScroll && this.wkScroll(), 60); } }; window.addEventListener('webbo-wv', this.wkEv);
-      this.wkEvH = (e) => { if (e && e.detail !== undefined) this.setState({ wh: e.detail }); }; window.addEventListener('webbo-wh', this.wkEvH); } catch (e) {}
+      this.wkEvH = (e) => { if (e && e.detail !== undefined) this.setState({ wh: e.detail }); }; window.addEventListener('webbo-wh', this.wkEvH);
+      this.wkEvL = (e) => { if (e && e.detail !== undefined) this.setState({ wkLs: e.detail }); }; window.addEventListener('webbo-wl', this.wkEvL); } catch (e) {}
     // showcase tabs move on by themselves every 6s unless the visitor is pointing at them
     this.wkLast = Date.now();
     this.wkTimer = setInterval(() => { try { const n = this.wkN || 4; if (this.wkHold || document.hidden || Date.now() - this.wkLast < 5900) return; let wv = this.state.wv; try { if (wv === undefined) wv = window.__webboWv; } catch (e) {} if (wv === undefined) wv = 6; if (wv !== 6) return; const sec = document.getElementById('work'); if (sec) { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; } this.wkLast = Date.now(); this.setState({ wt: ((this.state.wt || 0) + 1) % n }); } catch (e) {} }, 500);
@@ -1106,11 +1169,20 @@ void main(){
       try { const wraps = document.querySelectorAll('[data-ws]'); wraps.forEach((w) => { const cs = w.children; for (let i = 0; i < cs.length; i++) { const c = cs[i], nx = cs[i + 1]; if (!nx) { c.style.transform = ''; c.style.setProperty('--dim', '0'); continue; }
       const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); const h = a.height || 1; const p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / h));
       c.style.transform = p > 0 ? 'scale(' + (1 - p * 0.06).toFixed(4) + ')' : ''; c.style.setProperty('--dim', (p * 0.55).toFixed(3)); } }); } catch (e) {} };
-    this.wkScroll = () => { if (!this.wkRaf) this.wkRaf = requestAnimationFrame(tick); };
+    // previews that move are videos: only the one on show plays, only while the Work section is on screen
+    this.wkVids = () => { try { const sec = document.getElementById('work'); let vis = false;
+      if (sec) { const r = sec.getBoundingClientRect(); vis = r.bottom > 0 && r.top < window.innerHeight && r.height > 0; }
+      document.querySelectorAll('video.wk-vid').forEach((v) => { const sl = v.closest('.wd-sl'); const on = vis && !document.hidden && (!sl || sl.classList.contains('on')) && v.offsetParent !== null;
+        v.muted = true; v.playsInline = true;
+        if (on) { if (v.preload !== 'auto') v.preload = 'auto'; if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+        else if (!v.paused) v.pause(); }); } catch (e) {} };
+    this.wkScroll = () => { if (!this.wkRaf) this.wkRaf = requestAnimationFrame(tick); this.wkVidT || (this.wkVidT = setTimeout(() => { this.wkVidT = 0; this.wkVids(); }, 150)); };
+    this.wkVidI = setInterval(() => this.wkVids(), 700);
+    document.addEventListener('visibilitychange', this.wkVids);
     window.addEventListener('scroll', this.wkScroll, { passive: true }); window.addEventListener('resize', this.wkScroll);
     setTimeout(() => this.wkScroll(), 80);
   }
-  wkUnmount() { try { clearInterval(this.wkTimer); window.removeEventListener('webbo-wh', this.wkEvH); window.removeEventListener('webbo-wv', this.wkEv); window.removeEventListener('scroll', this.wkScroll); window.removeEventListener('resize', this.wkScroll); cancelAnimationFrame(this.wkRaf); } catch (e) {} }
+  wkUnmount() { try { clearInterval(this.wkTimer); clearInterval(this.wkVidI); clearTimeout(this.wkVidT); document.removeEventListener('visibilitychange', this.wkVids); window.removeEventListener('webbo-wh', this.wkEvH); window.removeEventListener('webbo-wl', this.wkEvL); window.removeEventListener('webbo-wv', this.wkEv); window.removeEventListener('scroll', this.wkScroll); window.removeEventListener('resize', this.wkScroll); cancelAnimationFrame(this.wkRaf); } catch (e) {} }
 
   // ---- black hole hero ----
   hhSetup(ph) {

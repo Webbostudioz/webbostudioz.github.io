@@ -7,7 +7,9 @@ import re
 OUT = '/home/claude/webbo-canvas/project/'
 WV = 6  # which Work layout the site shows (0 = the old grid, 6 = Showcase)
 WH = 3  # which Work header the site shows (0 = the old one, 3 = Centered)
-PRUNE = True  # drop the layouts and headers that weren't picked (False keeps them all for a preview)
+import os as _os
+WL = int(_os.environ.get('WL', '0'))  # project list style in the Showcase: 0 current · 1 Index · 2 Cards · 3 Case study
+PRUNE = _os.environ.get('PRUNE', '1') == '1'  # drop the layouts and headers that weren't picked (0 keeps them all for a preview)
 
 
 ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg>'
@@ -198,6 +200,62 @@ CSS = r'''
 .wxp:focus .wx-open,.wxp:focus-within .wx-open,.wxp-list:not(:focus-within) .wxp:first-child .wx-open{opacity:1;transform:none;transition-delay:.2s;pointer-events:auto}
 .wxp .wx-open .wb-t{font-size:26px}
 
+/* project list styles (L0 current · L1 Index · L2 Cards · L3 Case study) */
+.wl-col{min-width:0}
+.wl-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}
+.wl-bar i{position:absolute;inset:0;background:#C8FF3D;transform:scaleX(0);transform-origin:left}
+.on>.wl-bar i{animation:wl-fill 6s linear forwards}.on.still>.wl-bar i{animation:none;transform:scaleX(1)}
+@keyframes wl-fill{to{transform:scaleX(1)}}
+.wl1{border-top:1px solid #26262D}
+.wl1-row{position:relative;padding:20px 4px 20px 0;border-bottom:1px solid #26262D;cursor:pointer;outline:none}
+.wl1-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;align-items:center;gap:12px}
+.wl1-n{font:600 13px/1 'Space Grotesk',monospace;color:#5C5C66;letter-spacing:.04em;transition:color .3s}
+.wl1-t{font:600 22px/1.15 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.02em;color:#7A7A84;transition:color .3s}
+.wl1-cat{font:500 13px Inter,'Hind Siliguri',sans-serif;color:#6A6A74}
+.wl1-ar{display:inline-flex;color:#3A3A44;transform:translateX(-4px);transition:transform .3s,color .3s}
+.wl1-row:hover .wl1-t,.wl1-row.on .wl1-t{color:#F4F4F0}.wl1-row.on .wl1-n{color:#C8FF3D}.wl1-row.on .wl1-ar,.wl1-row:hover .wl1-ar{color:#C8FF3D;transform:none}
+.wl1-row .wd-more{padding-left:56px}.wl1-row .wd-more p{margin-top:12px}
+.wl1-row.on .wd-more{grid-template-rows:1fr}
+.wl2{display:flex;flex-direction:column;gap:10px}
+.wl2-card{position:relative;overflow:hidden;padding:12px 16px 12px 12px;border-radius:16px;background:rgba(20,20,25,.72);border:1px solid #24242B;cursor:pointer;outline:none;transition:border-color .3s,background .3s}
+.wl2-card:hover{border-color:#34343D}.wl2-card.on{background:rgba(26,26,32,.9);border-color:rgba(200,255,61,.38)}
+.wl2-head{display:flex;align-items:center;gap:14px}
+.wl2-th{position:relative;flex-shrink:0;width:64px;height:44px;border-radius:9px;overflow:hidden;background:#141419;border:1px solid #2E2E36}
+.wl2-th .full{animation:none !important;background-size:cover !important;background-position:50% 0 !important}
+.wl2-tx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.wl2-t{font:600 17px/1.2 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.01em;color:#D8D8DE}.wl2-card.on .wl2-t{color:#F4F4F0}
+.wl2-m{font:500 12.5px Inter,'Hind Siliguri',sans-serif;color:#7A7A84}
+.wl2-n{font:600 12px 'Space Grotesk',monospace;color:#4A4A54}.wl2-card.on .wl2-n{color:#C8FF3D}
+.wl2-card .wd-more p{margin-top:12px;font-size:14.5px}
+.wl2-card.on .wd-more{grid-template-rows:1fr}
+.wl2-card .wl-bar{bottom:0}
+.wl3{display:flex;flex-direction:column;gap:22px}
+.wl3-top{display:flex;align-items:center;justify-content:space-between}
+.wl3-c{font:500 14px 'Space Grotesk',sans-serif;color:#6A6A74;letter-spacing:.04em}.wl3-c b{font-size:22px;color:#F4F4F0;font-weight:600}
+.wl3-nav{display:flex;gap:8px}
+.wl3-b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #2E2E36;background:rgba(20,20,25,.7);color:#E8E8EC;cursor:pointer;transition:border-color .25s,color .25s}
+.wl3-b:hover{border-color:#C8FF3D;color:#C8FF3D}
+.wl3-segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wl3-seg{position:relative;height:3px;padding:0;border:0;border-radius:2px;background:#26262D;overflow:hidden;cursor:pointer}
+.wl3-seg i{position:absolute;inset:0;background:#C8FF3D;transform:scaleX(0);transform-origin:left}
+.wl3-seg.done i{transform:scaleX(1);background:#5C6B2A}.wl3-seg.on i{animation:wl-fill 6s linear forwards}.wl3-seg.on.still i{animation:none;transform:scaleX(1)}
+.wl3-body{display:flex;flex-direction:column;gap:12px;animation:wl3-in .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes wl3-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wl3-k{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8FF3D}
+.wl3-t{margin:0;font:700 40px/1.05 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.035em;color:#F4F4F0}
+.wl3-d{margin:0;font:400 15.5px/1.6 Inter,'Hind Siliguri',sans-serif;color:#9A9AA3}
+.wl3-dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:6px 0 0;border-top:1px solid #26262D}
+.wl3-dl>div{padding:14px 0;border-bottom:1px solid #26262D}.wl3-wide{grid-column:1/-1}
+.wl3-dl dt{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5C5C66;margin:0 0 8px}
+.wl3-dl dd{margin:0;font:500 14px Inter,'Hind Siliguri',sans-serif;color:#D8D8DE}
+.wl3-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wl3-chip{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid #2E2E36;font:500 12.5px Inter,'Hind Siliguri',sans-serif;color:#C9C9CF}
+@media (prefers-reduced-motion:reduce){.on>.wl-bar i,.wl3-seg.on i{animation:none;transform:scaleX(1)}.wl3-body{animation:none}}
+
+/* moving previews: real video, only the one on show plays */
+.wk-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none}
+.wk-vid.wk-vm{object-position:50% 0}
+
 /* 6 · Showcase (tabs + devices) */
 .wd-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center;margin-top:48px}
 .wd-tabs{display:flex;flex-direction:column}
@@ -240,9 +298,14 @@ def chips(cls='wk-chip'):
 
 
 def media(cls_field='fcls', extra=''):
-    return '<div class="full {{p.' + cls_field + '}}" style="position: absolute; inset: 0' + extra + '"></div>'
+    # a still (poster) as the background; moving previews play as real video on top (smooth, hardware decoded)
+    vf, vc = ('fv', 'wk-vid') if cls_field == 'fcls' else ('mv', 'wk-vid wk-vm')
+    return ('<div class="full {{p.' + cls_field + '}}" style="position: absolute; inset: 0' + extra + '"></div>'
+            '<sc-if value="{{p.' + vf + '}}" hint-placeholder-val="{{ false }}"><video class="' + vc + '" src="{{p.' + vf + '}}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></sc-if>')
 
 
+ARROW_L = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>'
+ARROW_R = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>'
 STATUS = '<span class="wk-st {{p.stCls}}" style="--sd: {{p.stDot}}"><i></i>{{p.status}}</span>'
 OPEN_BTN = ('<sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><a class="wk-go" href="{{p.href}}" target="_blank" rel="noopener">{{p.openLabel}} ' + ARROW + '</a></sc-if>'
             '')  # private projects already say so in their status tag
@@ -313,10 +376,31 @@ DESK += (
     '<div class="wx-open"><span class="wb-n">{{p.n}} · {{p.cat}}</span><h3 class="wb-t">{{p.name}}</h3><p class="wb-d">{{p.desc}}</p><div style="display: flex; flex-wrap: wrap; gap: 8px">' + chips() + '</div><div style="display: flex; margin-top: 4px">' + OPEN_BTN + '</div></div>'
     '</article></sc-for></div></sc-if>\n'
     # 6 · Showcase
-    '<sc-if value="{{ wk.v6 }}" hint-placeholder-val="{{ false }}"><div class="wd-wrap" onMouseEnter="{{wk.hold}}" onMouseLeave="{{wk.free}}"><div class="wd-tabs">'
+    '<sc-if value="{{ wk.v6 }}" hint-placeholder-val="{{ false }}"><div class="wd-wrap" onMouseEnter="{{wk.hold}}" onMouseLeave="{{wk.free}}"><div class="wl-col">'
+    '<sc-if value="{{ wk.l0 }}" hint-placeholder-val="{{ false }}"><div class="wd-tabs">'
     '<sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-tab {{p.tOn}} {{wk.still}}" role="button" tabindex="0" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}">'
     '<span class="wi-n">{{p.n}} · {{p.cat}}</span><span class="wd-t">{{p.name}}</span>'
-    '<div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">' + STATUS + OPEN_BTN + '</div></div></div></div></sc-for></div>'
+    '<div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">' + STATUS + OPEN_BTN + '</div></div></div></div></sc-for></div></sc-if>'
+    # L1 · Index: numbered rows on hairlines, a thin lime progress line under the one on show
+    '<sc-if value="{{ wk.l1 }}" hint-placeholder-val="{{ false }}"><div class="wl1">'
+    '<sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wl1-row {{p.tOn}} {{wk.still}}" role="button" tabindex="0" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}">'
+    '<div class="wl1-head"><span class="wl1-n">{{p.n}}</span><span class="wl1-t">{{p.name}}</span><span class="wl1-cat">{{p.cat}}</span><span class="wl1-ar" aria-hidden="true">' + ARROW + '</span></div>'
+    '<div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">' + STATUS + OPEN_BTN + '</div></div></div><span class="wl-bar"><i></i></span></div></sc-for></div></sc-if>'
+    # L2 · Cards: a compact card per project with a small preview; the one on show opens up
+    '<sc-if value="{{ wk.l2 }}" hint-placeholder-val="{{ false }}"><div class="wl2">'
+    '<sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wl2-card {{p.tOn}} {{wk.still}}" role="button" tabindex="0" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}">'
+    '<div class="wl2-head"><span class="wl2-th"><span class="full {{p.fcls}}" style="position: absolute; inset: 0"></span></span><span class="wl2-tx"><span class="wl2-t">{{p.name}}</span><span class="wl2-m">{{p.cat}} · {{p.status}}</span></span><span class="wl2-n">{{p.n}}</span></div>'
+    '<div class="wd-more"><div><p>{{p.desc}}</p><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">' + OPEN_BTN + '</div></div></div><span class="wl-bar"><i></i></span></div></sc-for></div></sc-if>'
+    # L3 · Case study: one project at a time, with a counter, story-style progress and a small info table
+    '<sc-if value="{{ wk.l3 }}" hint-placeholder-val="{{ false }}"><div class="wl3">'
+    '<div class="wl3-top"><span class="wl3-c"><b>{{wk.curN}}</b> / {{wk.totN}}</span><span class="wl3-nav"><button type="button" class="wl3-b" aria-label="{{wk.prevL}}" onClick="{{wk.prev}}">' + ARROW_L + '</button><button type="button" class="wl3-b" aria-label="{{wk.nextL}}" onClick="{{wk.next}}">' + ARROW_R + '</button></span></div>'
+    '<div class="wl3-segs"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><button type="button" class="wl3-seg {{p.seg}} {{wk.still}}" aria-label="{{p.name}}" onClick="{{p.pick}}"><i></i></button></sc-for></div>'
+    '<sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><sc-if value="{{p.tShow}}" hint-placeholder-val="{{ false }}"><div class="wl3-body">'
+    '<span class="wl3-k">{{p.cat}}</span><h3 class="wl3-t">{{p.name}}</h3><p class="wl3-d">{{p.desc}}</p>'
+    '<dl class="wl3-dl"><div><dt>{{wk.lType}}</dt><dd>{{p.cat}}</dd></div><div><dt>{{wk.lStatus}}</dt><dd>' + STATUS + '</dd></div><div class="wl3-wide"><dt>{{wk.lInside}}</dt><dd class="wl3-chips">' + chips('wl3-chip') + '</dd></div></dl>'
+    '<div style="display: flex; gap: 10px; align-items: center; margin-top: 4px">' + OPEN_BTN + '</div>'
+    '</div></sc-if></sc-for></div></sc-if>'
+    '</div>'
     '<div class="wd-stage"><div class="wd-laptop"><div class="wd-screen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}">' + media() + '</div></sc-for></div><span class="wd-base"></span></div>'
     '<div class="wd-phone"><div class="wd-pscreen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}">' + media('mcls') + '</div></sc-for></div></div></div>'
     '</div></sc-if>\n'
@@ -350,10 +434,11 @@ JS = r'''
   wkVals(work, bn, st) {
     const L = (en, b) => (bn ? b : en);
     let wv = st.wv; try { if (wv === undefined) wv = window.__webboWv; } catch (e) {} if (wv === undefined) wv = __WV__;
+    const VID = { f3: '/_blob/2653f3d991265a8709e4e68c0b86bdd7', m3: '/_blob/ea60b3f85399011d298a2271194f965c', f4: '/_blob/f06a4d4b9a87be4c947ede9c35ad4f90', m4: '/_blob/feecc607f6522684dd29ca5d1c9e3e0e' };
     const CAT = { '01': L('Creator', 'ক্রিয়েটর'), '02': L('Event', 'ইভেন্ট'), '03': L('Online shop', 'অনলাইন শপ'), '04': L('Café', 'ক্যাফে') };
     const items = (work || []).map((p, k) => {
       const live = !!p.real && !!p.link, priv = !!p.real && !p.link, open = !!p.href && p.href !== '#work' && !priv;
-      return { n: p.n, k: String(k), name: p.name, desc: p.desc, url: p.url, fcls: p.fcls, mcls: p.mcls, chips: p.chips, href: p.href,
+      return { n: p.n, k: String(k), name: p.name, desc: p.desc, url: p.url, fcls: p.fcls, mcls: p.mcls, fv: VID[p.fcls] || '', mv: VID[p.mcls] || '', chips: p.chips, href: p.href,
         cat: CAT[p.n] || '', status: live ? L('Live', 'লাইভ') : (priv ? L('Private client', 'প্রাইভেট ক্লায়েন্ট') : L('Concept demo', 'কনসেপ্ট ডেমো')),
         stCls: live ? 'live' : '', stDot: live ? '#28C840' : (priv ? '#8A8A93' : '#FEBC2E'),
         open, priv, openLabel: live ? L('Visit site', 'সাইট দেখুন') : L('Open demo', 'ডেমো দেখুন'),
@@ -364,10 +449,15 @@ JS = r'''
     });
     let wh = st.wh; try { if (wh === undefined) wh = window.__webboWh; } catch (e) {} if (wh === undefined) wh = __WH__;
     const n = items.length || 1, wt = Math.min(st.wt || 0, n - 1);
-    items.forEach((it, k) => { it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); }; });
+    items.forEach((it, k) => { it.seg = k < wt ? 'done' : (k === wt ? 'on' : ''); it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); setTimeout(() => this.wkVids && this.wkVids(), 40); }; });
     const CNT = __CNT__;
     const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0') }));
-    return { v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
+    let wl = st.wkLs; try { if (wl === undefined) wl = window.__webboWl; } catch (e) {} if (wl === undefined) wl = __WL__;
+    const go = (d) => { this.wkLast = Date.now(); this.setState({ wt: ((st.wt || 0) + d + n) % n }); setTimeout(() => this.wkVids && this.wkVids(), 40); };
+    return { l0: wl === 0, l1: wl === 1, l2: wl === 2, l3: wl === 3, curN: String(wt + 1).padStart(2, '0'), totN: String(n).padStart(2, '0'),
+      prev: () => go(-1), next: () => go(1), prevL: L('Previous project', 'আগের প্রজেক্ট'), nextL: L('Next project', 'পরের প্রজেক্ট'),
+      lType: L('Type', 'ধরন'), lStatus: L('Status', 'অবস্থা'), lInside: L("What's inside", 'ভেতরে যা আছে'),
+      v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
       h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, filters, total: String(CNT[0]).padStart(2, '0'),
       titleA: L('Selected', 'বাছাই করা'), titleB: L('work', 'কাজ'), sub: L('Live sites for real clients, and concept demos that show what we can build.', 'আসল ক্লায়েন্টদের লাইভ সাইট, আর আমরা কী বানাতে পারি তা দেখাতে কনসেপ্ট ডেমো।'),
       still: st.wkH ? 'still' : '', hold: () => { this.wkHold = true; this.setState({ wkH: true }); }, free: () => { this.wkHold = false; this.wkLast = Date.now(); this.setState({ wkH: false }); },
@@ -376,7 +466,8 @@ JS = r'''
   }
   wkMount() {
     try { this.wkEv = (e) => { if (e && e.detail !== undefined) { this.setState({ wv: e.detail }); setTimeout(() => this.wkScroll && this.wkScroll(), 60); } }; window.addEventListener('webbo-wv', this.wkEv);
-      this.wkEvH = (e) => { if (e && e.detail !== undefined) this.setState({ wh: e.detail }); }; window.addEventListener('webbo-wh', this.wkEvH); } catch (e) {}
+      this.wkEvH = (e) => { if (e && e.detail !== undefined) this.setState({ wh: e.detail }); }; window.addEventListener('webbo-wh', this.wkEvH);
+      this.wkEvL = (e) => { if (e && e.detail !== undefined) this.setState({ wkLs: e.detail }); }; window.addEventListener('webbo-wl', this.wkEvL); } catch (e) {}
     // showcase tabs move on by themselves every 6s unless the visitor is pointing at them
     this.wkLast = Date.now();
     this.wkTimer = setInterval(() => { try { const n = this.wkN || 4; if (this.wkHold || document.hidden || Date.now() - this.wkLast < 5900) return; let wv = this.state.wv; try { if (wv === undefined) wv = window.__webboWv; } catch (e) {} if (wv === undefined) wv = __WV__; if (wv !== 6) return; const sec = document.getElementById('work'); if (sec) { const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; } this.wkLast = Date.now(); this.setState({ wt: ((this.state.wt || 0) + 1) % n }); } catch (e) {} }, 500);
@@ -387,11 +478,20 @@ JS = r'''
       try { const wraps = document.querySelectorAll('[data-ws]'); wraps.forEach((w) => { const cs = w.children; for (let i = 0; i < cs.length; i++) { const c = cs[i], nx = cs[i + 1]; if (!nx) { c.style.transform = ''; c.style.setProperty('--dim', '0'); continue; }
       const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect(); const h = a.height || 1; const p = Math.max(0, Math.min(1, 1 - (b.top - a.top) / h));
       c.style.transform = p > 0 ? 'scale(' + (1 - p * 0.06).toFixed(4) + ')' : ''; c.style.setProperty('--dim', (p * 0.55).toFixed(3)); } }); } catch (e) {} };
-    this.wkScroll = () => { if (!this.wkRaf) this.wkRaf = requestAnimationFrame(tick); };
+    // previews that move are videos: only the one on show plays, only while the Work section is on screen
+    this.wkVids = () => { try { const sec = document.getElementById('work'); let vis = false;
+      if (sec) { const r = sec.getBoundingClientRect(); vis = r.bottom > 0 && r.top < window.innerHeight && r.height > 0; }
+      document.querySelectorAll('video.wk-vid').forEach((v) => { const sl = v.closest('.wd-sl'); const on = vis && !document.hidden && (!sl || sl.classList.contains('on')) && v.offsetParent !== null;
+        v.muted = true; v.playsInline = true;
+        if (on) { if (v.preload !== 'auto') v.preload = 'auto'; if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+        else if (!v.paused) v.pause(); }); } catch (e) {} };
+    this.wkScroll = () => { if (!this.wkRaf) this.wkRaf = requestAnimationFrame(tick); this.wkVidT || (this.wkVidT = setTimeout(() => { this.wkVidT = 0; this.wkVids(); }, 150)); };
+    this.wkVidI = setInterval(() => this.wkVids(), 700);
+    document.addEventListener('visibilitychange', this.wkVids);
     window.addEventListener('scroll', this.wkScroll, { passive: true }); window.addEventListener('resize', this.wkScroll);
     setTimeout(() => this.wkScroll(), 80);
   }
-  wkUnmount() { try { clearInterval(this.wkTimer); window.removeEventListener('webbo-wh', this.wkEvH); window.removeEventListener('webbo-wv', this.wkEv); window.removeEventListener('scroll', this.wkScroll); window.removeEventListener('resize', this.wkScroll); cancelAnimationFrame(this.wkRaf); } catch (e) {} }
+  wkUnmount() { try { clearInterval(this.wkTimer); clearInterval(this.wkVidI); clearTimeout(this.wkVidT); document.removeEventListener('visibilitychange', this.wkVids); window.removeEventListener('webbo-wh', this.wkEvH); window.removeEventListener('webbo-wl', this.wkEvL); window.removeEventListener('webbo-wv', this.wkEv); window.removeEventListener('scroll', this.wkScroll); window.removeEventListener('resize', this.wkScroll); cancelAnimationFrame(this.wkRaf); } catch (e) {} }
 '''
 
 
@@ -423,6 +523,8 @@ def prune(sec):
         if k != WV: sec = drop_block(sec, 'wk.v%d' % k)
     for k in range(4):
         if k != WH: sec = drop_block(sec, 'wk.h%d' % k)
+    for k in range(4):
+        if k != WL and _os.environ.get('KEEP_L') != '1': sec = drop_block(sec, 'wk.l%d' % k)
     return sec
 
 def patch(name, phone):
@@ -453,11 +555,15 @@ def patch(name, phone):
         sec = sec[:g] + '    <sc-if value="{{ wk.v0 }}" hint-placeholder-val="{{ false }}">\n' + sec[g:e] + '    </sc-if>\n' + PHONE + sec[e:]
     if PRUNE: sec = prune(sec)
     s = s[:a] + sec + s[b:]
-    s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS.replace('__WV__', str(WV)).replace('__WH__', str(WH)).replace('__CNT__', CNT), 1)
+    s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS.replace('__WV__', str(WV)).replace('__WH__', str(WH)).replace('__WL__', str(WL)).replace('__CNT__', CNT), 1)
     s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    this.wkMount();\n', 1)
     s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { this.wkUnmount(); ', 1)
     k = s.index('  renderVals() {'); r = s.index('    return R;', k)
     s = s[:r] + "    this.wkFilters = R.filters; R.wk = this.wkVals(R.work, this.state.lang === 'bn', this.state); this.wkN = R.wk.n;\n" + s[r:]
+    # the heavy animated WebP backgrounds become light poster stills (the video plays on top)
+    for w, ps in [('ec0458bad25bbb71ef28d88f7793e03e', 'bc19064a11aa780fd690f0557a648a2e'), ('2b477d6f6d7c0075da3aaea40a5305e5', '32ba157c4f24748b0e61cfe2a29c0daa'),
+                  ('565f066e2bb5034791cb608ee63d477d', '466cbb55727203089a3d6ef6564a2318'), ('9647ccfa05801a468208f5f1361c4b5d', '80182fa54b39123c154cdf3c1d3b3478')]:
+        s = s.replace('/_blob/' + w, '/_blob/' + ps)
     open(p, 'w').write(s)
     print(name, len(s))
 
