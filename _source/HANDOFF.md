@@ -50,7 +50,7 @@ The background picks a level per device and never touches the page's own animati
 2. `python3 hero_live.py` takes those and writes the real `Main.dc.html` / `HomePhone.dc.html` with the black hole hero (classes prefixed `hh-`).
 3. `python3 work_alt.py` (Work section), then `python3 intro_logo.py` (the logo comes out of the blast: intro E, letters "thrown") and `python3 blackhole.py` (the real WebGL black hole: lime gas, supernova blast, "reveal" sky).
 4. Then `build.py`, `legal.py`, copy, commit, push as usual.
-To change a normal section, edit the files in `orig/` and rerun 1–3. The intro plays only on a visitor's first visit (`localStorage` key `webbo-intro-seen`) and reduce motion skips it; clicks, taps, scrolling and keys do NOT skip it (the page holds at the top until the hero lands, about 8 s).
+To change a normal section, edit the files in `orig/` and rerun 1–3. The intro plays only on a visitor's first visit (`localStorage` key `webbo-intro-seen`) and reduce motion skips it; clicks, taps, scrolling and keys do NOT skip it (the page holds at the top until the hero has landed, about 6.8 s). On phones the hero fits its content (no fixed height).
 Previews of the options: `introprev.py` (intro A–E) and `bhprev.py` (hole colour, letter style, blast, sky).
 Careful when copying the built site into this repo: `/home/claude/webbo-site/` may contain an old unrelated `.git`; always exclude `.git`, `README.md` and `.nojekyll`.
 

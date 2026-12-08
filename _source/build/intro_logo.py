@@ -97,11 +97,13 @@ ANIM = {
     # D, slowed down: the switch pops in OFF and holds a beat, flicks ON, "webb" slides in, the whole logo holds, then glides to the menu
     'D': dict(b=(T, .75), k=(T + .5, .7), w=(T + 1.15, .75), t=('hh-lgtd', T + 2.05, 2.1, 'cubic-bezier(.65,0,.25,1)')),
     # E: the blast writes the word: w, e, b, b one by one, then the switch pops in as the "o" and flicks on, then it glides to the menu
-    'E': dict(b=None, l=(T + .32, .17), s=(T + 1.06, .55), k=(T + 1.42, .6), w=None, t=('hh-lgtd', T + 2.25, 2.1, 'cubic-bezier(.65,0,.25,1)')),
+    'E': dict(b=None, l=(T + .32, .17), s=(T + 1.06, .55), k=(T + 1.42, .6), w=None, t=('hh-lgtd', T + 2.05, 2.1, 'cubic-bezier(.65,0,.25,1)')),
 }[IV]
 
 
-HOLD = 1.9 if IV == 'D' else 2.1 if IV == 'E' else 0
+HOLD = 1.9 if IV in ('D', 'E') else 0
+# E: once the logo leaves, the rest of the hero lands quickly (the gaps between reveals shrink to this share)
+COMP = .6 if IV == 'E' else 1
 
 
 def hold_reveals(s):
@@ -113,12 +115,14 @@ def hold_reveals(s):
         v = float(m.group(2))
         if v < after or v > T + 3: return m.group(0)
         n[0] += 1
-        return m.group(1) + ('%.2f' % (v + HOLD)).rstrip('0').rstrip('.') + 's'
+        nv = T + .62 + HOLD + (v - (T + .62)) * COMP
+        return m.group(1) + ('%.2f' % nv).rstrip('0').rstrip('.') + 's'
     s = re.sub(r'(animation-delay: ?)(\d+(?:\.\d+)?)s', bump, s)
     assert n[0] == 8, n[0]  # eyebrow, picker, CTA, motto, headline helpers (5 inline) + menu + WhatsApp button (CSS)
     for a, b in [('T + .62 + (n++)', 'T + .62 + %s + (n++)' % HOLD),
                  ('(%s + 2.4) * 1000' % T, '(%s + %s) * 1000' % (T, 2.4 + HOLD)),
-                 ('(%s + 3) * 1000' % T, '(%s + %s) * 1000' % (T, 3 + HOLD))]:
+                 # the page holds still until the hero's buttons are in, then scrolling is free
+                 ('(%s + 3) * 1000' % T, '(%s + %s) * 1000' % (T, round(3 + HOLD if COMP == 1 else .62 + HOLD + (1.94 - .62) * COMP + .05, 2)))]:
         assert s.count(a) == 1, a
         s = s.replace(a, b)
     return s
@@ -279,6 +283,11 @@ def patch(name, phone):
         s = s[:m.start()] + crown + m.group(1).replace('class="hh-up"', 'class="hh-up hh-crownE"') + s[m.end():]
         if not phone:
             s = s.replace("margin: 22px 0 0; font-family: 'Space Grotesk'", "margin: 26px 0 0; font-family: 'Space Grotesk'", 1)
+    # 4b) phone: no more fixed 900px hero (the hero cards used to fill the bottom); it fits its content, and the intro may spill below it
+    if phone:
+        a0 = 'height: 900px; clip-path: inset(-160px 0 -90px 0)'
+        assert s.count(a0) == 1, 'phone hero height'
+        s = s.replace(a0, 'padding-bottom: 20px; clip-path: inset(-160px 0 -120vh 0)')
     # 5) D: the rest of the hero waits for the logo
     s = hold_reveals(s)
     # 6) script
