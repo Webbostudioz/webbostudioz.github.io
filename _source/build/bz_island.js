@@ -26,12 +26,31 @@ const CSS = [
 '.ttl.in .dt{animation:drop 1s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*75ms + .3s) forwards,glow 3s ease-in-out 2.6s infinite}',
 '@keyframes drop{0%{opacity:0;transform:translateY(-1.3em) scale(.3)}30%{opacity:1}100%{opacity:1;transform:none}}',
 '@keyframes glow{50%{box-shadow:0 0 .65em .1em rgba(200,255,61,.95)}}',
-'.a1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}',
-'.a1-card{position:relative;z-index:1;width:min(430px,100%);margin-right:clamp(16px,3.5vw,44px);padding:22px 22px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#18181E,#111115);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:border-color .5s,box-shadow .6s}',
+'.a1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(18px,2.4vw,36px)}',
+'.a1-card{position:relative;z-index:1;width:min(430px,100%);padding:22px 22px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#18181E,#111115);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:border-color .5s,box-shadow .6s}',
 '.a1-card.fl{border-color:rgba(200,255,61,.5);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 46px rgba(200,255,61,.15)}',
 '.a1-card .rv{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .8s ease;transition-delay:calc(var(--k)*90ms)}',
 '.a1-card.go .rv{opacity:1;transform:none;filter:none}',
 '.hr{display:flex;align-items:center;gap:10px}',
+'.stk{width:min(290px,100%);padding:20px}',
+'.chip{margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font:600 10.5px var(--tx);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}',
+'.sk-r{position:relative;margin-top:18px}',
+'.sk-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 13.5px var(--tx)}',
+'.sk-t b{font:700 19px var(--hd);font-variant-numeric:tabular-nums;transition:color .4s}',
+'.sk-b{height:6px;margin-top:8px;border-radius:6px;background:#22222A;overflow:hidden}',
+'.sk-b i{display:block;height:100%;width:50%;border-radius:6px;background:var(--lime);transition:width .9s cubic-bezier(.16,1,.3,1),background .4s}',
+'.sk-r.low .sk-b i{background:var(--amber)}.sk-r.low .sk-t b{color:var(--amber)}',
+'.sk-lw{margin-left:8px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,176,32,.4);font:600 10px var(--tx);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);opacity:0;transition:opacity .4s}',
+'.sk-r.low .sk-lw{opacity:1}',
+'.sk-d{position:absolute;right:30px;top:-1px;font:700 12px var(--hd);color:var(--lime);opacity:0;pointer-events:none}',
+'.sk-d.go{animation:mnUp 1.4s ease-out}',
+'@keyframes mnUp{0%{opacity:0;transform:translateY(8px)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}',
+'.sk-n{margin:30px 0 0;font:400 12px/1.5 var(--tx);color:var(--dim)}',
+'.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1000px;margin:56px auto 0}',
+'.ft{display:flex;align-items:center;gap:13px;font:500 14.5px/1.4 var(--tx);color:#C9C9CF;opacity:0;transform:translateY(12px);transition:opacity .9s ease calc(1s + var(--k)*130ms),transform 1s cubic-bezier(.16,1,.3,1) calc(1s + var(--k)*130ms)}',
+'.bz.hin .ft{opacity:1;transform:none}',
+'.ft i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(200,255,61,.06)}',
+'.ft svg{width:18px;height:18px;stroke:var(--lime);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
 '.a1-card .lab{font:500 13px var(--tx);color:var(--mut)}',
 '.live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);color:var(--green);font:600 10.5px var(--tx);letter-spacing:.1em;text-transform:uppercase}',
 '.live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:blink 1.6s ease-in-out infinite}',
@@ -80,9 +99,9 @@ const CSS = [
 '.nt span{display:block;font:400 11.5px/1.3 var(--tx);color:#C4C4CB}',
 '.nt em{margin-left:auto;font:400 10.5px var(--tx);color:#8A8A93;font-style:normal;padding-top:1px}',
 '@keyframes fl{50%{transform:translateY(-9px)}}',
-'@media (max-width:767px){.hd{flex-direction:column;align-items:flex-start;gap:16px}.eb{font-size:11px}.hd h2{margin-top:14px;font-size:36px;line-height:1.05}.sub{font-size:14px}.stage{margin-top:30px}.a1-card{margin:0 0 22px}.phone{width:230px;height:430px}}',
+'@media (max-width:767px){.feat{grid-template-columns:1fr;gap:16px;margin-top:38px}.hd{flex-direction:column;align-items:flex-start;gap:16px}.eb{font-size:11px}.hd h2{margin-top:14px;font-size:36px;line-height:1.05}.sub{font-size:14px}.stage{margin-top:30px}.phone{width:230px;height:430px}.stk{width:100%}}',
 '@media (max-width:480px){.dl em{display:none}}',
-'@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a1-card .ln{stroke-dashoffset:0}.a1-card .ar,.a1-card .pt{opacity:1}.a1-card .rv{opacity:1;transform:none;filter:none}.ttl .w>span{transform:none;filter:none;opacity:1}.ttl .lm>span{color:#C8FF3D;background:none}.ttl .dt{opacity:1;transform:none}.eb,.sub{opacity:1;transform:none}.eb:before{transform:none}.nt{max-height:84px;opacity:1;margin-bottom:8px;padding:9px 10px}}'
+'@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a1-card .ln{stroke-dashoffset:0}.a1-card .ar,.a1-card .pt{opacity:1}.a1-card .rv{opacity:1;transform:none;filter:none}.ttl .w>span{transform:none;filter:none;opacity:1}.ttl .lm>span{color:#C8FF3D;background:none}.ttl .dt{opacity:1;transform:none}.eb,.sub{opacity:1;transform:none}.eb:before{transform:none}.nt{max-height:84px;opacity:1;margin-bottom:8px;padding:9px 10px}.ft{opacity:1;transform:none}}'
 ].join('\n');
 
 const ttl = (parts) => {
@@ -94,32 +113,47 @@ const ttl = (parts) => {
   return out.join('');
 };
 
+const ITEMS = () => [
+  { id: 'm', n: S('Monsoon Tee', 'মনসুন টি-শার্ট'), c: 18 },
+  { id: 'n', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), c: 5 },
+  { id: 'b', n: S('Block Hoodie', 'ব্লক হুডি'), c: 12 }
+];
+const stockCard = () => '<div class="a1-card stk"><div class="rv hr" style="--k:0"><span class="lab">' + S('Stock', 'স্টক') + '</span><span class="chip">' + S('One count', 'এক স্টক') + '</span></div>' +
+  ITEMS().map((it, k) => '<div class="rv sk-r" data-id="' + it.id + '" style="--k:' + (k + 1) + '"><div class="sk-t"><span>' + it.n + '<em class="sk-lw">' + S('Low', 'কম') + '</em></span><b></b></div><div class="sk-b"><i></i></div><i class="sk-d">−' + dg(1) + '</i></div>').join('') +
+  '<p class="rv sk-n" style="--k:4">' + S('Updates on every sale, online or at the counter.', 'অনলাইনে বা কাউন্টারে, প্রতিটি বিক্রিতে আপডেট হয়।') + '</p></div>';
+const feats = () => {
+  const ic = (d) => '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></i>';
+  return '<div class="feat">' +
+    '<div class="ft" style="--k:0">' + ic('M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0M9.5 20v-5h5v5') + '<span>' + S('Sell online and at the counter', 'অনলাইনে আর কাউন্টারে বিক্রি') + '</span></div>' +
+    '<div class="ft" style="--k:1">' + ic('M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10') + '<span>' + S('One stock count for both', 'দুই জায়গার জন্য একই স্টক') + '</span></div>' +
+    '<div class="ft" style="--k:2">' + ic('M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21a2 2 0 004 0') + '<span>' + S('An alert on your phone for every order', 'প্রতিটি অর্ডারে ফোনে নোটিফিকেশন') + '</span></div></div>';
+};
 const html = () => {
   const t1 = S('Your website can run', 'আপনার ওয়েবসাইটই চালাবে'), t2 = S('the whole shop.', 'পুরো দোকান।');
   const hrs = S(['10am', '11', '12', '1pm', '2', '3', '4', '5'], ['১০টা', '১১', '১২', '১টা', '২', '৩', '৪', '৫']);
   return '<div class="bz">' +
     '<div class="hd"><div><span class="eb">' + S('Business system', 'বিজনেস সিস্টেম') + '</span><h2 class="ttl" aria-label="' + t1 + ' ' + t2 + '">' + ttl([[t1, 0], [t2, 1]]) + '</h2></div>' +
-    '<p class="sub">' + S('Sell at the counter and online from one stock count, get an alert for every order, and see your numbers from anywhere. Built to order: we add only what your business needs.', 'কাউন্টারে আর অনলাইনে একই স্টক থেকে বিক্রি করুন, প্রতিটি অর্ডারে নোটিফিকেশন পান, আর যেকোনো জায়গা থেকে হিসাব দেখুন। অর্ডার অনুযায়ী তৈরি: শুধু আপনার ব্যবসার যা দরকার।') + '</p></div>' +
-    '<div class="stage"><div class="a1"><div class="a1-card">' +
+    '<p class="sub">' + S('One system for your counter and your website. Built to order: we add only what your business needs.', 'কাউন্টার আর ওয়েবসাইটের জন্য একটাই সিস্টেম। অর্ডার অনুযায়ী তৈরি: শুধু আপনার ব্যবসার যা দরকার।') + '</p></div>' +
+    '<div class="stage"><div class="a1">' + stockCard() + '<div class="a1-card sales">' +
     '<div class="rv hr" style="--k:0"><span class="lab">' + S("Today's sales", 'আজকের বিক্রি') + '</span><span class="live"><i></i>' + S('Live', 'লাইভ') + '</span></div>' +
     '<div class="rv nr" style="--k:1"><b class="odo" aria-label="' + S("Today's sales", 'আজকের বিক্রি') + '"></b><span class="dl">▲ ' + dg('12.4') + '% <em>' + S('vs yesterday', 'গতকালের চেয়ে') + '</em></span></div>' +
     '<div class="rv ch" style="--k:2"><svg viewBox="0 0 360 120" aria-hidden="true"><defs><linearGradient id="bzag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FF3D" stop-opacity=".30"/><stop offset="1" stop-color="#C8FF3D" stop-opacity="0"/></linearGradient></defs><g stroke="#24242B" stroke-width="1" stroke-dasharray="3 5"><path d="M0 24H360M0 60H360M0 96H360"/></g><path class="ar" d="" fill="url(#bzag)"/><path class="ln" d="" pathLength="1" fill="none" stroke="#C8FF3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="pr" r="5" fill="none" stroke="#C8FF3D" stroke-width="1.5"/><circle class="pt" r="4.5" fill="#C8FF3D"/></svg><div class="tip"></div></div>' +
     '<div class="rv xl" style="--k:3">' + hrs.map((h) => '<span>' + h + '</span>').join('') + '</div>' +
     '<div class="rv sp" style="--k:4"><div class="sp-bar"><i class="sw"></i><i class="sc"></i></div><div class="sp-k"><span><i class="d1"></i>' + S('Website', 'ওয়েবসাইট') + '<b class="vw"></b></span><span><i class="d2"></i>' + S('Counter', 'কাউন্টার') + '<b class="vc"></b></span></div></div>' +
-    '</div><div class="phone" aria-hidden="true"><div class="phone-s"><div class="clock"></div><div class="date"></div><div class="notifs"></div></div></div></div></div></div>';
+    '</div><div class="phone" aria-hidden="true"><div class="phone-s"><div class="clock"></div><div class="date"></div><div class="notifs"></div></div></div></div>' + feats() + '</div></div>';
 };
 
 const mkA1 = (rt) => {
   const q = (s) => rt.querySelector(s);
-  const card = q('.a1-card'), odo = q('.odo'), list = q('.notifs'), tip = q('.tip'), ln = q('.ln'), ar = q('.ar'), pt = q('.pt'), pr = q('.pr'), sw = q('.sw'), vw = q('.vw'), vc = q('.vc'), clock = q('.clock'), date = q('.date');
+  const card = q('.a1-card.sales'), cards = rt.querySelectorAll('.a1-card'), odo = q('.odo'), list = q('.notifs'), tip = q('.tip'), ln = q('.ln'), ar = q('.ar'), pt = q('.pt'), pr = q('.pr'), sw = q('.sw'), vw = q('.vw'), vc = q('.vc'), clock = q('.clock'), date = q('.date');
   const data = [
-    { k: 'o', n: S('Monsoon Tee', 'মনসুন টি-শার্ট'), v: 1450, m: S('bKash', 'বিকাশ'), s: 'w' },
-    { k: 'o', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), v: 2950, m: S('Card', 'কার্ড'), s: 'w' },
-    { k: 'c', n: S('Block Hoodie', 'ব্লক হুডি'), v: 3200, m: S('Cash', 'ক্যাশ'), s: 'c' },
+    { k: 'o', id: 'm', n: S('Monsoon Tee', 'মনসুন টি-শার্ট'), v: 1450, m: S('bKash', 'বিকাশ'), s: 'w' },
+    { k: 'o', id: 'n', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), v: 2950, m: S('Card', 'কার্ড'), s: 'w' },
+    { k: 'c', id: 'b', n: S('Block Hoodie', 'ব্লক হুডি'), v: 3200, m: S('Cash', 'ক্যাশ'), s: 'c' },
     { k: 'l', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), left: 4 }
   ];
   const base = [4, 9, 7, 12, 15, 13, 18, 10], VM = 64, W = 360, H = 120;
-  let tm = null, i = 0, total = 0, web = 0, cnt = 0, last = 0, raf = 0, run = false, tos = [];
+  const SMAX = 20; let stock = {}; let tm = null, i = 0, total = 0, web = 0, cnt = 0, last = 0, raf = 0, run = false, tos = [];
   const TO = (f, ms) => { const id = setTimeout(f, ms); tos.push(id); return id; };
   const build = (str) => {
     odo.innerHTML = '';
@@ -141,9 +175,11 @@ const mkA1 = (rt) => {
   const path = (p) => { let d = 'M' + p[0][0] + ',' + p[0][1]; for (let k = 0; k < p.length - 1; k++) { const a = p[k - 1] || p[k], b = p[k], c = p[k + 1], e = p[k + 2] || c; d += ' C' + (b[0] + (c[0] - a[0]) / 6) + ',' + (b[1] + (c[1] - a[1]) / 6) + ' ' + (c[0] - (e[0] - b[0]) / 6) + ',' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ',' + c[1]; } return d; };
   const draw = (l) => { const p = pts(base.slice(0, 7).concat([l])), d = path(p), qq = p[7]; ln.setAttribute('d', d); ar.setAttribute('d', d + ' L' + qq[0] + ',' + H + ' L8,' + H + ' Z'); [pt, pr].forEach((c) => { c.setAttribute('cx', qq[0]); c.setAttribute('cy', qq[1]); }); tip.style.left = (qq[0] / W * 100) + '%'; tip.style.top = (qq[1] / H * 100) + '%'; };
   const chart = (to) => { cancelAnimationFrame(raf); const from = last, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); last = from + (to - from) * e; draw(last); if (k < 1) raf = requestAnimationFrame(f); })(t0); };
+  const row = (id) => rt.querySelector('.sk-r[data-id="' + id + '"]');
+  const setRow = (id) => { const r = row(id), n = stock[id]; r.querySelector('b').textContent = dg(n); r.querySelector('.sk-b i').style.width = (n / SMAX * 100) + '%'; r.classList.toggle('low', n <= 4); };
   const split = () => { sw.style.flexBasis = (web / (web + cnt) * 100) + '%'; vw.textContent = fmt(web); vc.textContent = fmt(cnt); };
   const tick = () => { const d = new Date(), z = (n) => (n < 10 ? '0' : '') + n; clock.textContent = dg(z(d.getHours()) + ':' + z(d.getMinutes())); try { date.textContent = d.toLocaleDateString(bn ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { date.textContent = ''; } };
-  const reset = () => { card.classList.remove('go', 'fl'); total = 88160; web = 74910; cnt = 13250; last = base[7]; i = 0; setOdo(total, true); draw(last); split(); list.innerHTML = ''; tip.className = 'tip'; void card.offsetWidth; };
+  const reset = () => { cards.forEach((c) => c.classList.remove('go')); card.classList.remove('fl'); ITEMS().forEach((it) => { stock[it.id] = it.c; setRow(it.id); }); total = 88160; web = 74910; cnt = 13250; last = base[7]; i = 0; setOdo(total, true); draw(last); split(); list.innerHTML = ''; tip.className = 'tip'; void card.offsetWidth; };
   const step = () => {
     const o = data[i % data.length]; i++;
     const warn = o.k === 'l', ttxt = o.k === 'o' ? S('New online order', 'নতুন অনলাইন অর্ডার') : (o.k === 'c' ? S('Counter sale', 'কাউন্টারে বিক্রি') : S('Low stock', 'স্টক কমে গেছে'));
@@ -155,6 +191,7 @@ const mkA1 = (rt) => {
     if (all.length > 3) { const l = all[all.length - 1]; l.classList.add('out'); TO(() => l.remove(), 520); }
     if (o.v) {
       total += o.v; if (o.s === 'w') web += o.v; else cnt += o.v;
+      stock[o.id]--; setRow(o.id); { const dd = row(o.id).querySelector('.sk-d'); dd.classList.remove('go'); void dd.offsetWidth; dd.classList.add('go'); }
       setOdo(total); split(); chart(last + o.v / 150);
       tip.textContent = '+' + fmt(o.v) + ' · ' + o.n; tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
       card.classList.add('fl'); TO(() => card.classList.remove('fl'), 1100);
@@ -165,8 +202,8 @@ const mkA1 = (rt) => {
     start() {
       api.stop(); run = true; reset(); tick();
       clockT = setInterval(tick, 20000);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('go'); step(); step(); return; }
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (run) card.classList.add('go'); }));
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach((c) => c.classList.add('go')); step(); step(); return; }
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (run) cards.forEach((c) => c.classList.add('go')); }));
       TO(() => { if (run) step(); }, 2600);
       tm = setInterval(step, 2900);
     },
