@@ -71,7 +71,7 @@ def css():
     s += ('@media (max-width: 767px){@keyframes hh-slam{0%{opacity:0;transform:scale(1.8)}55%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}'
           '.hh-slam,.hh-up,.hh-sh,.hh-spk{backface-visibility:hidden}.hh-flash,.hh-ring{will-change:transform,opacity}}')
     s += ('.hh-rbox{display:inline-block;box-sizing:border-box;vertical-align:baseline;padding:0 .2em .04em;margin:0 .03em;border-radius:.16em;background:#C8FF3D;color:#0B0B0E;overflow:hidden;overflow:clip;white-space:nowrap;line-height:1.02;'
-          'transition:width .6s cubic-bezier(.34,1.3,.64,1);box-shadow:0 10px 40px rgba(200,255,61,.18)}'
+          'transition:width .7s cubic-bezier(.7,0,.2,1);box-shadow:0 10px 40px rgba(200,255,61,.18)}'
           '.hh-rtx{display:inline-block;white-space:nowrap}'
           '.hh-rin1,.hh-rin2{display:inline-block;white-space:pre;animation-duration:.55s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}'
           '.hh-rin1{animation-name:hh-rin1}.hh-rin2{animation-name:hh-rin2}'
@@ -90,8 +90,8 @@ def css():
           'background:conic-gradient(from 0deg,rgba(200,255,61,0) 0deg,rgba(200,255,61,0) 230deg,rgba(200,255,61,.55) 300deg,#F6FFE0 336deg,rgba(200,255,61,0) 350deg);animation:hh-orbit 3.6s linear infinite;will-change:transform}'
           '@keyframes hh-orbit{to{transform:rotate(360deg)}}'
           '.hh-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}.hh-actsp{flex-direction:column;align-items:stretch;gap:10px}'
-          '.hh-ghost{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:1px solid rgba(244,244,240,.22);background:rgba(14,14,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F4F0;text-decoration:none;font-size:16px;font-weight:600;transition:border-color .3s,background .3s}'
-          '.hh-ghost:hover{border-color:rgba(200,255,61,.6);background:rgba(200,255,61,.06);color:#F4F4F0}.hh-ghost svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.hh-ghost:hover svg{transform:translateY(3px)}.hh-actsp .hh-ghost{min-height:58px;font-size:15px}'
+          '.hh-ghost{position:relative;overflow:hidden;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:1px solid rgba(244,244,240,.22);background:rgba(14,14,18,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F4F4F0;text-decoration:none;font-size:16px;font-weight:600;transition:border-color .3s,background .3s}'
+          '.hh-ghost:hover{border-color:#C8FF3D;color:#0B0B0E}.hh-ghost svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.hh-ghost:hover svg{transform:translateY(3px)}.hh-actsp .hh-ghost{min-height:58px;font-size:15px}'
           '.hh-url{margin-top:30px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 16px;border-radius:999px;border:1px solid #2A2A33;background:rgba(14,14,18,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 15px Inter,sans-serif;color:#8A8A93;white-space:nowrap}'
           '.hh-urlp{margin-top:18px;align-self:stretch;font-size:14px;height:44px}.hh-urlt b{display:inline-block;color:#F4F4F0;font-weight:600}.hh-caret{display:inline-block;width:2px;height:18px;background:#C8FF3D;margin-left:-7px;animation:hh-caret 1s steps(1) infinite}@keyframes hh-caret{50%{opacity:0}}'
           '.hh-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(200,255,61,.12);color:#C8FF3D;font-size:12px;font-weight:600}.hh-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 4px rgba(200,255,61,.18)}'
@@ -100,6 +100,16 @@ def css():
           '.hh-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9998;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8FB23A,#C8FF3D);box-shadow:0 0 12px rgba(200,255,61,.6);pointer-events:none;transition:opacity .35s}'
           '.hh-arrive h2{animation:hh-land .8s cubic-bezier(.16,1,.3,1)}@keyframes hh-land{from{transform:translateY(16px);opacity:.35}to{transform:none;opacity:1}}'
           '#mockup.hh-arrive > div{animation:hh-glow 1.6s ease-out}@keyframes hh-glow{0%{box-shadow:0 0 0 1px rgba(200,255,61,.9),0 0 70px rgba(200,255,61,.35)}100%{box-shadow:0 0 0 1px rgba(200,255,61,0),0 0 70px rgba(200,255,61,0)}}'
+          '.hh-bt{position:relative;z-index:2;display:inline-grid;align-items:center;justify-items:center}'
+          '.hh-bt>span{grid-area:1/1;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .4s}'
+          '.hh-bt .hh-lb{transform:translateY(220%);opacity:0}'
+          '.hh-bx:hover .hh-la,.hh-bx:focus-visible .hh-la{transform:translateY(-220%);opacity:0}.hh-bx:hover .hh-lb,.hh-bx:focus-visible .hh-lb{transform:none;opacity:1}'
+          '.hh-ar{display:inline-block;font-weight:600;transition:transform .45s cubic-bezier(.16,1,.3,1)}.hh-bx:hover .hh-lb .hh-ar{transform:translateX(4px)}'
+          '.hh-bf{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}'
+          '.hh-bf:before{content:"";position:absolute;left:-2%;right:-2%;bottom:-2%;height:0;border-radius:50% 50% 0 0/22% 22% 0 0;transition:height .55s cubic-bezier(.65,0,.25,1)}'
+          '.hh-cta .hh-bf:before{background:#F4F4F0}.hh-ghost .hh-bf:before{background:#C8FF3D}'
+          '.hh-bx:hover .hh-bf:before,.hh-bx:focus-visible .hh-bf:before{height:106%;border-radius:0}.hh-cta:active{transform:scale(.97)}'
+          '@media (prefers-reduced-motion: reduce){.hh-bt>span,.hh-bf:before,.hh-ar{transition:none}}'
           '@supports not (overflow:clip){.hh-rbox{vertical-align:-.2em}}'
           '@media (prefers-reduced-motion: reduce){.hh-orbit{animation:none;opacity:0}.hh-thumb{transition:none}.hh-rbox{transition:none}}')
     return s
@@ -151,7 +161,7 @@ def intro(cy, hole_scale, cap_size):
 
 def headline(size, lh, gap):
     return ('''<h1 aria-label="{{hh.h1}}" style="margin: 22px 0 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: ''' + size + '''; font-weight: 700; letter-spacing: -.05em; line-height: ''' + lh + '''">
-        <span aria-hidden="true" style="display: block"><span style="display: {{hh.preD}}"><span class="hh-slam" style="animation-delay: {{hh.d0}}; margin: 0 ''' + gap + ''' 0 0">{{hh.pre}}</span></span><span style="white-space: nowrap"><span class="hh-slam" style="animation-delay: {{hh.d1}}"><span class="hh-rbox" id="hh-rbox"><span class="hh-rtx"><sc-for list="{{ hh.word }}" as="c" hint-placeholder-count="6"><span class="{{hh.rcls}}" style="animation-delay: {{c.d}}">{{c.t}}</span></sc-for></span></span></span><span class="hh-slam" style="animation-delay: {{hh.d2}}; margin-left: {{hh.postGap}}">{{hh.post}}</span></span></span>
+        <span aria-hidden="true" style="display: block"><span style="display: {{hh.preD}}"><span class="hh-slam" style="animation-delay: {{hh.d0}}; margin: 0 ''' + gap + ''' 0 0">{{hh.pre}}</span></span><span style="white-space: nowrap"><span class="hh-slam" style="animation-delay: {{hh.d1}}"><span class="hh-rbox" id="hh-rbox"><span class="hh-rtx" id="hh-rhost"></span></span></span><span class="hh-slam" style="animation-delay: {{hh.d2}}; margin-left: {{hh.postGap}}">{{hh.post}}</span></span></span>
         <span aria-hidden="true" style="display: block; color: #8A8A93"><sc-for list="{{ hh.l2 }}" as="w" hint-placeholder-count="5"><span class="hh-slam" style="animation-delay: {{w.d}}; margin: 0 ''' + gap + ''' 0 0; color: {{w.c}}">{{w.t}}</span></sc-for></span>
       </h1>''')
 
@@ -166,15 +176,11 @@ HERO_D = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
   </div>
   <section id="top" class="{{hh.skip}}" style="position: relative; height: 760px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(380, '1', '34px') + '''    <div style="position: absolute; left: 0; right: 0; top: 171px; z-index: 4; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 40px">
-      <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">{{t.eyebrow}}</span>
+      <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: #C8FF3D">{{hh.eyebrow}}</span>
       ''' + headline('84px', '1.04', '.22em') + '''
-      <div class="hh-up hh-seg" id="hh-seg" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 36px; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 5px; border-radius: 999px; border: 1px solid #2A2A33; background: rgba(14,14,18,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px)">
-        <span class="hh-thumb" aria-hidden="true" style="border-radius: 999px"></span>
-        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sb" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
-      </div>
       <sc-if value="{{ hh.vB }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-url" aria-hidden="true" style="animation-delay: ''' + f(E + 1.95) + '''"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="hh-urlt">https://<b class="{{hh.rcls}}">{{hh.dom}}</b>.com.bd</span><i class="hh-caret"></i><span class="hh-live">{{hh.live}}</span></div></sc-if>
-      <div class="hh-acts" style="margin-top: {{hh.actMt}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18)">{{cur.cta}} →</a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost" style="animation-delay: ''' + f(E + 2.15) + '''">{{hh.seeWork}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a></sc-if></div>
-      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks" style="animation-delay: ''' + f(E + 2.15) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
+      <div class="hh-acts" style="margin-top: {{hh.actMt}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 1.85) + '''"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta hh-bx" style="position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 16px; font-weight: 600; box-shadow: 0 10px 40px rgba(200,255,61,.18); overflow: hidden"><i class="hh-bf" aria-hidden="true"></i><span class="hh-bt"><span class="hh-la">{{hh.ctaA}} <b class="hh-ar" aria-hidden="true">→</b></span><span class="hh-lb" aria-hidden="true">{{hh.ctaB}} <b class="hh-ar">→</b></span></span></a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost hh-bx" style="animation-delay: ''' + f(E + 1.95) + '''"><i class="hh-bf" aria-hidden="true"></i><span class="hh-bt"><span class="hh-la">{{hh.seeA}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="hh-lb" aria-hidden="true">{{hh.seeB}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></span></a></sc-if></div>
+      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks" style="animation-delay: ''' + f(E + 2.05) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
     </div>
   </section>''')
 
@@ -183,15 +189,11 @@ HERO_P = ('''  <div aria-hidden="true" class="hh-bd {{hh.skip}}" style="position
   </div>
   <section id="top" class="{{hh.skip}}" style="position: relative; height: 900px; clip-path: inset(-160px 0 -90px 0); --hcy: {{hh.cy}}">
 ''' + intro(400, '.42', '22px') + '''    <div style="position: relative; z-index: 4; padding: 40px 18px 0; display: flex; flex-direction: column; gap: 0">
-      <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">{{t.eyebrow}}</span>
+      <span class="hh-up" style="animation-delay: ''' + f(E + 1.05) + '''; font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #C8FF3D">{{hh.eyebrow}}</span>
       ''' + headline('42px', '1.08', '.2em').replace('margin: 22px 0 0', 'margin: 16px 0 0') + '''
-      <div class="hh-up hh-seg" id="hh-seg" role="group" aria-label="{{t.pickLabel}}" style="animation-delay: ''' + f(E + 1.85) + '''; margin-top: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-        <span class="hh-thumb" aria-hidden="true" style="border-radius: 14px"></span>
-        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4"><button type="button" class="hh-sbp" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span aria-hidden="true" class="hh-ib"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>{{o.label}}</button></sc-for>
-      </div>
       <sc-if value="{{ hh.vB }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-url hh-urlp" aria-hidden="true" style="animation-delay: ''' + f(E + 1.95) + '''"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="hh-urlt">https://<b class="{{hh.rcls}}">{{hh.dom}}</b>.com.bd</span><i class="hh-caret"></i><span class="hh-live">{{hh.live}}</span></div></sc-if>
-      <div class="hh-acts hh-actsp" style="margin-top: {{hh.actMtP}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 2.05) + '''; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600">{{cur.cta}} →</a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost" style="animation-delay: ''' + f(E + 2.15) + '''">{{hh.seeWork}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a></sc-if></div>
-      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks hh-ticksp" style="animation-delay: ''' + f(E + 2.15) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
+      <div class="hh-acts hh-actsp" style="margin-top: {{hh.actMtP}}"><span class="hh-up hh-star" style="animation-delay: ''' + f(E + 1.85) + '''; display: flex"><span class="hh-orbit" aria-hidden="true"></span><a href="#mockup" class="hh-cta hh-bx" style="position: relative; z-index: 1; flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; text-decoration: none; font-size: 15px; font-weight: 600; overflow: hidden"><i class="hh-bf" aria-hidden="true"></i><span class="hh-bt"><span class="hh-la">{{hh.ctaA}} <b class="hh-ar" aria-hidden="true">→</b></span><span class="hh-lb" aria-hidden="true">{{hh.ctaB}} <b class="hh-ar">→</b></span></span></a></span><sc-if value="{{ hh.vA }}" hint-placeholder-val="{{ false }}"><a href="#work" class="hh-up hh-ghost hh-bx" style="animation-delay: ''' + f(E + 1.95) + '''"><i class="hh-bf" aria-hidden="true"></i><span class="hh-bt"><span class="hh-la">{{hh.seeA}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span><span class="hh-lb" aria-hidden="true">{{hh.seeB}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span></span></a></sc-if></div>
+      <sc-if value="{{ hh.vC }}" hint-placeholder-val="{{ false }}"><div class="hh-up hh-ticks hh-ticksp" style="animation-delay: ''' + f(E + 2.05) + '''"><sc-for list="{{ hh.ticks }}" as="k" hint-placeholder-count="3"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{k.t}}</span></sc-for></div></sc-if>
     </div>
   </section>''')
 
@@ -275,12 +277,11 @@ JS = r'''
     const D = this.hhD, X = this.hhText(L), T = __T__;
     let n = 0; const w = (t, c) => ({ t, c: c || 'inherit', d: (T + .62 + (n++) * 0.09).toFixed(2) + 's' });
     const pi = this.state.pi || 0, bn = L(0, 1) === 1;
-    const WORDS = bn ? ['দোকান', 'ক্যাফে', 'ইভেন্ট', 'চ্যানেল'] : ['a shop', 'a café', 'an event', 'a channel'];
+    const WORDS = bn ? ['ওয়েবসাইট', 'সফটওয়্যার', 'সোশ্যাল মিডিয়া', 'ইভেন্ট টিম'] : ['a website', 'software', 'social media', 'an event team'];
+    this.hhWordSync(WORDS, pi % 4, bn ? 'bn' : 'en');
     const d0 = w('').d, d1 = w('').d, d2 = w('').d;
-    // Bangla letters join into one shape, so Bangla rolls in as a whole word; English rolls letter by letter
-    const word = bn ? [{ t: WORDS[pi % 4], d: '0s' }] : Array.from(WORDS[pi % 4]).map((t, i) => ({ t, d: (i * 0.022).toFixed(3) + 's' }));
-    const p2 = L("We'll show you its website.", 'আমরা দেখাব তার ওয়েবসাইট।').split(' ');
-    const l2 = p2.map((t, i) => w(t, i === p2.length - 1 ? '#C8FF3D' : ''));
+    const p2 = L("We'll handle it.", 'আমরা সামলে নেব।').split(' ');
+    const l2 = p2.map((t, i) => w(t, i >= 1 ? '#C8FF3D' : ''));
     const CL = [[L('Online shop', 'অনলাইন শপ'), L('bKash checkout', 'বিকাশ চেকআউট')], [L('Café', 'ক্যাফে'), L('Order + pay', 'অর্ডার + পেমেন্ট')], [L('Creator', 'ক্রিয়েটর'), L('Reels + stats', 'রিলস + স্ট্যাটস')], [L('Event', 'ইভেন্ট'), L('Tickets + QR', 'টিকিট + QR')]];
     const chipT = [L('New order · ৳1,450', 'নতুন অর্ডার · ৳১,৪৫০'), L('Table booked', 'টেবিল বুকড'), L('1.7M views', '১৭ লাখ ভিউ'), L('QR check-in', 'QR চেক-ইন')];
     let hv = this.state.hv; try { hv = hv || window.__webboHv; } catch (e) {} hv = hv || '__HV__';
@@ -288,19 +289,18 @@ JS = r'''
       skip: this.hhSeen || this.state.hhSkip ? 'hh-skip' : '',
       stars: D.stars, sparks: D.sparks, embers: D.embers, rings: D.rings, l2,
       cards: D.cards.map((c, i) => ({ ...c, n: CL[i][0], s: CL[i][1] })),
-      pre: L('Run', 'আপনার'), post: L('?', 'আছে?'), postGap: bn ? '.22em' : '.02em', preD: ph ? 'block' : 'inline', d0, d1, d2, word, rcls: (this.state.pk || 0) % 2 ? 'hh-rin2' : 'hh-rin1',
+      pre: L('Need', ''), post: L('?', 'দরকার?'), postGap: bn ? '.22em' : '.02em', preD: bn ? 'none' : (ph ? 'block' : 'inline'), d0, d1, d2,
+      eyebrow: L('DIGITAL STUDIO · DHAKA', 'ডিজিটাল স্টুডিও · ঢাকা'),
+      ctaA: L('Tell us what you need', 'আপনার দরকারটা বলুন'), ctaB: L('It\u2019s free to ask', 'জিজ্ঞেস করা ফ্রি'),
+      seeA: L('See our work', 'আমাদের কাজ দেখুন'), seeB: L('Worth a scroll', 'একবার দেখেই নিন'),
       cy: D.cy,
       vA: hv !== 'B', vB: hv === 'B' || hv === 'D', vC: hv === 'C',
       actMt: (hv === 'B' || hv === 'D') ? '18px' : '40px', actMtP: (hv === 'B' || hv === 'D') ? '12px' : '22px',
-      dom: ['yourshop', 'yourcafe', 'yourevent', 'yourchannel'][pi % 4], live: L('Live preview', 'লাইভ প্রিভিউ'), seeWork: L('See our work', 'আমাদের কাজ দেখুন'),
-      ticks: (() => { let hm = this.state.hm; try { if (hm === undefined) hm = window.__webboHm; } catch (e) {} if (hm === undefined) hm = __HM__;
-        const M = [[L('Designed with care', 'যত্নে ডিজাইন'), L('Built to perform', 'দারুণ পারফরম্যান্স'), L('Made to grow', 'বেড়ে ওঠার জন্য তৈরি')],
-                   [L('Clean design', 'পরিচ্ছন্ন ডিজাইন'), L('Fast performance', 'দ্রুত পারফরম্যান্স'), L('Real results', 'সত্যিকারের ফলাফল')],
-                   [L('Thoughtful design', 'ভেবেচিন্তে ডিজাইন'), L('Solid code', 'মজবুত কোড'), L('Lasting support', 'দীর্ঘমেয়াদি সাপোর্ট')]];
-        return (M[hm] || M[0]).map((t) => ({ t })); })(),
+      dom: ['yourshop', 'yourcafe', 'yourevent', 'yourchannel'][pi % 4], live: L('Live preview', 'লাইভ প্রিভিউ'), 
+      ticks: [L('Websites', 'ওয়েবসাইট'), L('Software', 'সফটওয়্যার'), L('Social & events', 'সোশ্যাল ও ইভেন্ট')].map((t) => ({ t })),
       chips: D.chipPos.map(([dx, dy, fx, fy], i) => ({ t: chipT[i], dx: dx + 'px', dy: (dy + 380 - parseInt(D.cy, 10)) + 'px', fx: fx + 'px', fy: fy + 'px', d: (T + .07).toFixed(2) + 's' })),
       clutter: D.clutter.map((c) => Object.assign({}, X[c.k], c)),
-      h1: L('Run ' + WORDS[pi % 4] + "? We'll show you its website.", 'আপনার ' + WORDS[pi % 4] + ' আছে? আমরা দেখাব তার ওয়েবসাইট।'),
+      h1: L('Need ' + WORDS[pi % 4] + "? We'll handle it.", WORDS[pi % 4] + ' দরকার? আমরা সামলে নেব।'),
       capA: L('Your business is', 'আপনার ব্যবসা এখন'), capB: L('everywhere.', 'সব জায়গায়।')
     };
   }
@@ -337,7 +337,7 @@ JS = r'''
         this.hhAutoT = setTimeout(() => {
           if (this.state.pk !== pk0) return;  // they already picked one
           clearInterval(this.t); this.setState({ auto: true });
-          this.t = setInterval(() => { if (this.state.auto) this.setState({ pi: (this.state.pi + 1) % 4, pk: this.state.pk + 1 }); }, 4500);
+          this.t = setInterval(() => { if (this.state.auto) this.setState({ pi: (this.state.pi + 1) % 4, pk: this.state.pk + 1 }); }, 3600);
         }, (__T__ + 2.4) * 1000);
       }
       this.hhHoldT = setTimeout(() => { try { window.__webboHold = false; } catch (e) {} }, (__T__ + .2) * 1000);
@@ -369,18 +369,53 @@ JS = r'''
           this.hhThumb = { l, t, r, b };
         }
       }
-      // Rotating Text: the lime box eases to the width of the new word
+      // the lime box eases to the width of the current word (the roll itself lives in the word island)
       const box = document.getElementById('hh-rbox'), tx = box && box.querySelector('.hh-rtx');
-      if (box && tx) {
-        // measured in layout pixels: the intro scales the headline up while it lands, so the on-screen size is not the real size
-        const cs = getComputedStyle(box), br = box.getBoundingClientRect().width, k = br > 0 && box.offsetWidth > 0 ? br / box.offsetWidth : 1;
-        const wpx = Math.ceil(tx.getBoundingClientRect().width / k + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + .5);
-        if (Math.abs((parseFloat(box.style.width) || 0) - wpx) > .5) {
-          if (!this.hhBoxSet) { box.style.transition = 'none'; box.style.width = wpx + 'px'; void box.offsetWidth; box.style.transition = ''; this.hhBoxSet = true; }
-          else box.style.width = wpx + 'px';
-        }
-      }
+      if (tx && tx.__hw) tx.__hw.fit(false);
     } catch (e) {}
+  }
+  hhWordSync(words, idx, key) {
+    // the business word: rolls up out of the lime box while the next one rolls in (Shadow DOM island, so re-renders leave it alone)
+    cancelAnimationFrame(this.hhWsRaf);
+    this.hhWsRaf = requestAnimationFrame(() => { try {
+      const host = document.getElementById('hh-rhost'); if (!host) return;
+      if (!host.__hw) host.__hw = this.hhWordMount(host);
+      host.__hw.set(words, idx, key);
+    } catch (e) {} });
+  }
+  hhWordMount(host) {
+    const box = host.parentNode, root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>:host{display:inline-block;position:relative;white-space:nowrap}span{display:inline-block;white-space:nowrap}.n{position:absolute;left:0;top:0}.z{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}</style><span class="c"></span><span class="n"></span><span class="z"></span>';
+    const c = root.querySelector('.c'), n = root.querySelector('.n'), z = root.querySelector('.z');
+    const hw = { idx: -1, key: '', txt: undefined, fitted: false };
+    const wpx = (txt) => { z.textContent = txt; const cs = getComputedStyle(box), br = box.getBoundingClientRect().width, k = br > 0 && box.offsetWidth > 0 ? br / box.offsetWidth : 1; return Math.ceil(z.getBoundingClientRect().width / k + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + .5); };
+    hw.fit = (instant) => {
+      if (hw.txt === undefined) return;
+      const w = wpx(hw.txt);
+      if (Math.abs((parseFloat(box.style.width) || 0) - w) <= .5) return;
+      if (instant || !hw.fitted) { box.style.transition = 'none'; box.style.width = w + 'px'; void box.offsetWidth; box.style.transition = ''; hw.fitted = true; }
+      else box.style.width = w + 'px';
+    };
+    hw.set = (words, idx, key) => {
+      const txt = words[idx]; let reduce = false;
+      try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      clearTimeout(hw.T);
+      if (hw.key !== key || hw.idx < 0 || reduce || document.hidden) {
+        c.style.cssText = ''; n.style.cssText = ''; n.textContent = ''; c.textContent = txt; hw.key = key; hw.idx = idx; hw.txt = txt; hw.fit(true); return;
+      }
+      if (hw.idx === idx) return;
+      const D = 620, tr = 'transform ' + D + 'ms cubic-bezier(.7,0,.2,1),opacity ' + D + 'ms ease,filter ' + D + 'ms ease';
+      c.textContent = hw.txt; n.textContent = txt;
+      n.style.transition = 'none'; n.style.transform = 'translateY(115%)'; n.style.opacity = '0'; n.style.filter = 'blur(5px)';
+      c.style.transition = 'none'; c.style.transform = 'none'; c.style.opacity = '1'; c.style.filter = 'none';
+      void n.offsetWidth;
+      n.style.transition = tr; c.style.transition = tr;
+      n.style.transform = 'none'; n.style.opacity = '1'; n.style.filter = 'none';
+      c.style.transform = 'translateY(-115%)'; c.style.opacity = '0'; c.style.filter = 'blur(5px)';
+      hw.idx = idx; hw.txt = txt; hw.fit(false);
+      hw.T = setTimeout(() => { c.style.cssText = ''; c.textContent = txt; n.style.cssText = ''; n.textContent = ''; }, D + 60);
+    };
+    return hw;
   }
   hhSpark(x, y) {
     // Click Spark: a short burst of lime sparks where the button was pressed
@@ -508,6 +543,7 @@ def build(base, out, hero, phone):
     w = '<section id="work"'; assert s.count(w) == 1
     s = s.replace(w, '<section id="work" class="hh-nav {{hh.skip}}"', 1)
     nav = s.index('<nav aria-label="Main" '); s = s[:nav] + '<nav class="hh-nav {{hh.skip}}" aria-label="Main" ' + s[nav + len('<nav aria-label="Main" '):]
+    tick = 'pk: this.state.pk + 1 }); }, 4500);'; assert s.count(tick) == 1, 'rotation timer'; s = s.replace(tick, tick.replace('4500', '3600'))
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS, 1)
     s = s.replace('  componentDidMount() {\n', '  componentDidMount() {\n    this.hhMount();\n', 1)
     s = s.replace('  componentWillUnmount() { ', '  componentWillUnmount() { this.hhUnmount(); ', 1)

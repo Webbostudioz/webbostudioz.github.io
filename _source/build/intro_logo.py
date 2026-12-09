@@ -118,7 +118,7 @@ def hold_reveals(s):
         nv = T + .62 + HOLD + (v - (T + .62)) * COMP
         return m.group(1) + ('%.2f' % nv).rstrip('0').rstrip('.') + 's'
     s = re.sub(r'(animation-delay: ?)(\d+(?:\.\d+)?)s', bump, s)
-    assert n[0] == 8, n[0]  # eyebrow, picker, CTA, motto, headline helpers (5 inline) + menu + WhatsApp button (CSS)
+    assert n[0] == 7, n[0]  # eyebrow, address bar (hidden variant), main button, second button, ticks (5 inline) + menu + WhatsApp button (CSS)
     for a, b in [('T + .62 + (n++)', 'T + .62 + %s + (n++)' % HOLD),
                  ('(%s + 2.4) * 1000' % T, '(%s + %s) * 1000' % (T, 2.4 + HOLD)),
                  # the page holds still until the hero's buttons are in, then scrolling is free

@@ -98,3 +98,11 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - Built by `_source/build/biz_slim.py` (reads `bz_island.js`), run after `blackhole.py` and before `build.py` (order: bgmock, hero_live, work_alt, intro_logo, blackhole, **biz_slim**, build, legal). Idempotent.
 - The card lives in a Shadow DOM island (`#bzHost`) because the page renderer re-patches children on every render; `bzSync` / `bzMount` are methods on the page class (both Main and HomePhone), language is passed in from `renderVals`.
 - The security section ("Built safe from day one") stays; the owner wants to rework it next.
+
+## New hero wording (10 Dec 2026)
+- The site is no longer web-design only (websites, software, social media, events). Hero: eyebrow "Digital studio · Dhaka", headline "Need [a website / software / social media / an event team]? We'll handle it." (বাংলা: "[ওয়েবসাইট / সফটওয়্যার / সোশ্যাল মিডিয়া / ইভেন্ট টিম] দরকার? আমরা সামলে নেব।"), buttons "Tell us what you need" and "See our work", ticks "Websites · Software · Social & events".
+- The shop / café / event / creator picker is gone. The word cycles every 3.6 s; the old word rolls up and fades while the new one rolls in and the lime box eases to the new width (Shadow DOM island `#hh-rhost`, `hhWordSync` / `hhWordMount` in `hero_live.py`).
+- Buttons: fill rises from the bottom and the label slides to a new one on hover ("It's free to ask", "Worth a scroll"). The `.hh-bx` / `.hh-bt` / `.hh-bf` classes in `hero_live.py`.
+- `intro_logo.py` now expects 7 timed reveals (was 8, the picker is gone).
+- The four corner cards were already removed (the logo comes out of the blast), so there was nothing to relabel.
+- Still website-biased and to do next: services list, process, FAQ, terms, footer, page title / OG text, the free-mockup form and the CTA target, the security section.
