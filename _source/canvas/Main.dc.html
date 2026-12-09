@@ -514,184 +514,10 @@ html{scroll-behavior:smooth}
   </section>
 
   <section id="biz" style="position: relative; max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
-    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden"><sc-for list="{{ bizDots }}" as="d" hint-placeholder-count="12"><span class="orb" style="position: absolute; bottom: -10px; left: {{d.x}}; width: {{d.s}}; height: {{d.s}}; border-radius: 50%; background: {{d.c}}; animation-duration: {{d.du}}; animation-delay: {{d.de}}"></span></sc-for></div>
-    <div style="position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-      <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.bizEyebrow}}</span><h2 style="margin: 0; max-width: 760px; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.bizTitleA}} <span class="chrome">{{t.bizTitleB}}</span></h2></div>
-      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.bizSub}}</p>
-    </div>
-    <div style="position: relative; margin-top: 64px; display: flex; flex-direction: column; gap: 18px">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-        <div role="tablist" aria-label="{{t.bizEyebrow}}" style="display: flex; gap: 4px; padding: 5px; border-radius: 999px; border: 1px solid #22222A; background: rgba(18,18,23,.7)">
-          <sc-for list="{{ bizTabs }}" as="b" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{b.on}}" onClick="{{b.pick}}" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: {{b.bg}}; color: {{b.fg}}; cursor: pointer; font: 600 14px Inter, 'Hind Siliguri', sans-serif; white-space: nowrap; transition: background .35s ease, color .35s ease"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.icon}}"></path></svg>{{b.t}}<sc-if value="{{b.prog}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 18px; right: 18px; bottom: 6px; height: 2px; border-radius: 1px; background: rgba(11,11,14,.12); overflow: hidden"><span class="{{b.pcls}}" style="position: absolute; inset: 0; background: #0B0B0E; transform-origin: left center"></span></span></sc-if></button></sc-for>
-        </div>
-        <button type="button" onClick="{{ toggleTour }}" aria-pressed="{{tourOn}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #2E2E36; background: transparent; color: #9A9AA3; font: 600 12px Inter, 'Hind Siliguri', sans-serif; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="{{tourIcon}}"></path></svg>{{tourLabel}}</button>
-      </div>
-      <p style="margin: 0 0 10px; padding-left: 8px; font-size: 14px; color: #8A8A93">{{bizTabSub}}</p>
-      <div onMouseMove="{{ stageMove }}" onMouseLeave="{{ stageLeave }}" style="position: relative; height: 600px; perspective: 1800px">
-        <div class="cin" onPointerDown="{{ stopTour }}" style="position: absolute; left: 0; top: 0; right: 280px; height: 560px; border-radius: 18px; overflow: hidden; background: #121217; border: 1px solid #26262D; box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 80px rgba(200,255,61,.05); display: flex; flex-direction: column; transform: {{winTf}}; transition: transform .35s ease-out; transform-style: preserve-3d">
-          <span class="bbeam" aria-hidden="true"></span>
-          <div style="flex-shrink: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; background: #1C1C22">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF5F57"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #28C840"></span>
-            <span style="margin-left: 8px; flex: 1; min-width: 0; height: 26px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8A8A93; white-space: nowrap; overflow: hidden"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg>osthir.com/dashboard · {{t.bizOwner}}</span>
-            <span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(40,200,64,.12); color: #7BE08C; font-size: 11px; font-weight: 700; letter-spacing: .08em"><span style="position: relative; width: 7px; height: 7px"><span class="ping" style="position: absolute; inset: 0; border-radius: 50%; background: #28C840"></span><span style="position: absolute; inset: 0; border-radius: 50%; background: #28C840"></span></span>{{t.live}}</span>
-            <span style="height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #3A3A44; display: inline-flex; align-items: center; font-size: 11px; color: #9A9AA3">{{t.bizDemo}}</span>
-          </div>
-          <div style="position: relative; flex: 1; min-height: 0; padding: 22px">
-
-            <sc-if value="{{ bv0 }}" hint-placeholder-val="{{ true }}"><div class="fadein" style="height: 100%; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px">
-              <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-                <div style="display: flex; align-items: center; gap: 10px"><button type="button" onClick="{{ scan }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #3A3A44; background: #1C1C22; color: #F4F4F0; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8v8M11 8v8M14 8v8M17 8v8"></path></svg>{{t.scanBtn}}</button><span style="font-size: 12px; color: #8A8A93">{{scanLine}}</span></div>
-                <div style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-                  <sc-for list="{{ posItems }}" as="p" hint-placeholder-count="6"><button type="button" class="tile" onClick="{{p.add}}" aria-label="{{p.n}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid {{p.bd}}; background: {{p.bg}}; color: #F4F4F0; cursor: {{p.cur}}; opacity: {{p.op}}; text-align: left; font-family: Inter, 'Hind Siliguri', sans-serif; transition: border-color .25s ease, background .25s ease, transform .3s cubic-bezier(.16,1,.3,1)"><span style="width: 100%; height: 62px; border-radius: 10px; background: {{p.tile}}; display: flex; align-items: center; justify-content: center"><span style="width: 30px; height: 30px; border-radius: 8px; background: {{p.c}}; box-shadow: 0 6px 14px rgba(0,0,0,.35)"></span></span><b style="font-size: 13px; font-weight: 600; line-height: 1.25">{{p.n}}</b><span style="display: flex; justify-content: space-between; width: 100%; font-size: 12px"><span style="color: #C9C9CF">{{p.p}}</span><span style="color: {{p.lc}}">{{p.left}}</span></span></button></sc-for>
-                  <sc-if value="{{ scanning }}" hint-placeholder-val="{{ false }}"><div class="fadein" style="position: absolute; inset: -6px; border-radius: 16px; background: rgba(11,11,14,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px"><div style="position: relative; width: 200px; height: 110px; border-radius: 12px; border: 2px solid #F4F4F0; overflow: hidden"><span style="position: absolute; left: 20px; right: 20px; top: 26px; bottom: 26px; background: repeating-linear-gradient(90deg, #F4F4F0 0 3px, transparent 3px 6px, #F4F4F0 6px 7px, transparent 7px 11px)"></span><span class="scanl" style="position: absolute; left: 0; right: 0; height: 2px; background: #FF5F57; box-shadow: 0 0 12px #FF5F57"></span></div><span style="font-size: 13px; color: #C9C9CF">{{t.scanning}}</span></div></sc-if>
-                </div>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: #0F0F13; border: 1px solid #26262D; min-width: 0">
-                <b style="font-size: 14px; font-weight: 600">{{t.curSale}}</b>
-                <sc-if value="{{ saleEmpty }}" hint-placeholder-val="{{ false }}"><span style="flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; line-height: 1.5; color: #6E6E78">{{t.saleEmpty}}</span></sc-if>
-                <sc-if value="{{ saleList }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; display: flex; flex-direction: column; gap: 8px; overflow: hidden"><sc-for list="{{ saleRows }}" as="r" hint-placeholder-count="2"><div class="fadein" style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="flex: 1; min-width: 0; color: #C9C9CF">{{r.n}} <span style="color: #6E6E78">×{{r.q}}</span></span><b style="font-weight: 600">{{r.p}}</b><button type="button" aria-label="{{t.remove}} {{r.n}}" onClick="{{r.rm}}" style="width: 26px; height: 26px; border-radius: 50%; border: 0; background: #1C1C22; color: #9A9AA3; font-size: 11px; cursor: pointer">✕</button></div></sc-for></div></sc-if>
-                <sc-if value="{{ saleDoneOn }}" hint-placeholder-val="{{ false }}"><div class="pop1" role="status" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center"><span style="position: relative; width: 52px; height: 52px"><span class="ping" style="position: absolute; inset: 0; border-radius: 50%; background: #28C840"></span><svg aria-hidden="true" width="52" height="52" viewBox="0 0 52 52" style="position: relative"><circle cx="26" cy="26" r="25" fill="#28C840"></circle><path class="tickd" d="M16 27 l7 7 l13 -15" fill="none" stroke="#0B0B0E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><b style="font-size: 15px; font-weight: 600">{{saleDone}}</b><span style="font-size: 12px; color: #9A9AA3">{{t.receiptSms}}</span></div></sc-if>
-                <div role="group" aria-label="{{t.payBy}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ posPays }}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="min-height: 36px; border-radius: 10px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.fg}}; font: 600 12px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">{{m.t}}</button></sc-for></div>
-                <button type="button" onClick="{{ charge }}" style="min-height: 46px; border: 0; border-radius: 12px; background: {{chargeBg}}; color: {{chargeFg}}; font: 700 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: background .25s ease">{{chargeLabel}}</button>
-              </div>
-            </div></sc-if>
-
-            <sc-if value="{{ bv1 }}" hint-placeholder-val="{{ false }}"><div class="fadein" style="display: flex; flex-direction: column; gap: 12px">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 16px; font-weight: 600">{{t.stockTitle}}</b><span style="font-size: 12px; color: #8A8A93">{{t.stockNote}}</span></div>
-              <div style="border-radius: 14px; border: 1px solid #26262D; overflow: hidden">
-                <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) 70px 96px; gap: 12px; padding: 10px 16px; background: #1C1C22; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: #8A8A93"><span>{{t.colItem}}</span><span>{{t.colLevel}}</span><span>{{t.colLeft}}</span><span>{{t.colStatus}}</span></div>
-                <sc-for list="{{ stockRows }}" as="s" hint-placeholder-count="6"><div class="{{s.fl}}" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) 70px 96px; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid #1F1F26; background: {{s.bg}}; transition: background .6s ease; font-size: 13px"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; border-radius: 4px; background: {{s.c}}"></span>{{s.n}}</span><span style="position: relative; height: 6px; border-radius: 3px; background: #1F1F26; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{s.w}}; background: {{s.bar}}; transition: width .8s cubic-bezier(.16,1,.3,1)"></span></span><b style="font-weight: 600">{{s.left}}</b><span style="justify-self: start; height: 24px; padding: 0 10px; border-radius: 999px; background: {{s.chipBg}}; color: {{s.chipFg}}; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700">{{s.chip}}</span></div></sc-for>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ stockFacts }}" as="f" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #26262D; font-size: 12px; color: #C9C9CF"><span style="width: 6px; height: 6px; border-radius: 50%; background: #28C840"></span>{{f}}</span></sc-for></div>
-            </div></sc-if>
-
-            <sc-if value="{{ bv2 }}" hint-placeholder-val="{{ false }}"><div class="fadein" style="display: flex; flex-direction: column; gap: 12px">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 16px; font-weight: 600">{{t.alertsTitle}}</b><span style="font-size: 12px; color: #8A8A93">{{t.alertsNote}}</span></div>
-              <sc-for list="{{ feedRows }}" as="a" hint-placeholder-count="6"><div class="{{a.cls}}" style="display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; background: #16161C; border: 1px solid #22222A"><span style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: {{a.ib}}; color: {{a.ic}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.icon}}"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px; font-weight: 600">{{a.t}}</b><span style="font-size: 12px; color: #9A9AA3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.s}}</span></span><span style="flex-shrink: 0; font-size: 11px; color: #6E6E78">{{a.ago}}</span></div></sc-for>
-            </div></sc-if>
-
-            <sc-if value="{{ bv3 }}" hint-placeholder-val="{{ false }}"><div class="fadein" style="display: flex; flex-direction: column; gap: 14px">
-              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><sc-for list="{{ kpis }}" as="k" hint-placeholder-count="3"><div style="padding: 16px; border-radius: 14px; background: #16161C; border: 1px solid #22222A; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #8A8A93">{{k.l}}</span><b class="{{kpc}}" style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em">{{k.v}}</b><span style="font-size: 12px; color: #7BE08C">{{k.d}}</span></div></sc-for></div>
-              <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px">
-                <div style="padding: 16px; border-radius: 14px; background: #16161C; border: 1px solid #22222A; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; color: #8A8A93">{{t.byHour}}</span><div style="height: 150px; display: flex; align-items: flex-end; gap: 8px"><sc-for list="{{ hourBars }}" as="h" hint-placeholder-count="8"><span style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end"><span class="grow" style="animation-delay: {{h.d}}; width: 100%; height: {{h.h}}; border-radius: 6px 6px 2px 2px; background: {{h.c}}; transform-origin: bottom center; transition: height .8s cubic-bezier(.16,1,.3,1)"></span><span style="font-size: 10px; color: #6E6E78">{{h.l}}</span></span></sc-for></div></div>
-                <div style="padding: 16px; border-radius: 14px; background: #16161C; border: 1px solid #22222A; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; color: #8A8A93">{{t.split}}</span><div style="display: flex; height: 10px; border-radius: 5px; overflow: hidden"><span style="width: {{onW}}; background: #F4F4F0; transition: width .8s ease"></span><span style="flex: 1; background: #4A4A55"></span></div><div style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: #C9C9CF">{{t.online}} · <b>{{onlineAmt}}</b></span><span style="color: #9A9AA3">{{t.counter}} · <b>{{counterAmt}}</b></span></div><span style="margin-top: 4px; font-size: 12px; color: #8A8A93">{{t.topItems}}</span><sc-for list="{{ topItems }}" as="x" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: #C9C9CF">{{x.n}}</span><b style="font-weight: 600">{{x.q}}</b></div></sc-for></div>
-              </div>
-            </div></sc-if>
-
-            <sc-if value="{{ bv4 }}" hint-placeholder-val="{{ false }}"><div class="fadein" style="display: flex; flex-direction: column; gap: 12px">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><b style="font-size: 16px; font-weight: 600">{{t.teamTitle}}</b><span style="font-size: 12px; color: #8A8A93">{{t.teamNote}}</span></div>
-              <div style="border-radius: 14px; border: 1px solid #26262D; overflow: hidden">
-                <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 16px; background: #1C1C22; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8A8A93"><span>{{t.colPerson}}</span><sc-for list="{{ permCols }}" as="c" hint-placeholder-count="4"><span style="text-align: center">{{c}}</span></sc-for></div>
-                <sc-for list="{{ team }}" as="m" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; padding: 14px 16px; border-top: 1px solid #1F1F26"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 50%; background: {{m.av}}; color: #0B0B0E; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700">{{m.i}}</span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 13px; font-weight: 600">{{m.r}}</b><span style="font-size: 11px; color: {{m.lc}}">{{m.l}}</span></span></span><sc-for list="{{m.perms}}" as="x" hint-placeholder-count="4"><button type="button" aria-pressed="{{x.on}}" aria-label="{{x.lab}}" onClick="{{x.flip}}" style="justify-self: center; width: 40px; height: 24px; border-radius: 999px; border: 0; padding: 2px; background: {{x.bg}}; cursor: {{x.cur}}; transition: background .25s ease"><span style="display: block; width: 20px; height: 20px; border-radius: 50%; background: #F4F4F0; transform: translateX({{x.tx}}); transition: transform .25s cubic-bezier(.16,1,.3,1)"></span></button></sc-for></div></sc-for>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ secFacts }}" as="f" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #26262D; font-size: 12px; color: #C9C9CF"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7BE08C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>{{f}}</span></sc-for></div>
-              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: .1em; color: #8A8A93">{{t.logTitle}}</span><sc-for list="{{ logRows }}" as="g" hint-placeholder-count="3"><div class="{{g.cls}}" style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: #16161C; font-size: 12px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{g.c}}"></span><span style="flex: 1; min-width: 0; color: #C9C9CF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{g.t}}</span><span style="color: #6E6E78">{{g.ago}}</span></div></sc-for></div>
-            </div></sc-if>
-          </div>
-        </div>
-        <sc-if value="{{ chipA }}" hint-placeholder-val="{{ false }}"><div class="fu1" aria-hidden="true" style="position: absolute; z-index: 6; right: 310px; top: -22px; padding: 8px 14px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; font: 700 13px Inter, 'Hind Siliguri', sans-serif; box-shadow: 0 12px 30px rgba(200,255,61,.25)">{{chipText}}</div></sc-if>
-        <sc-if value="{{ chipB }}" hint-placeholder-val="{{ false }}"><div class="fu2" aria-hidden="true" style="position: absolute; z-index: 6; right: 310px; top: -22px; padding: 8px 14px; border-radius: 999px; background: #C8FF3D; color: #0B0B0E; font: 700 13px Inter, 'Hind Siliguri', sans-serif; box-shadow: 0 12px 30px rgba(200,255,61,.25)">{{chipText}}</div></sc-if>
-
-        <div style="position: absolute; z-index: 5; right: 0; bottom: 0; width: 236px; height: 480px; transform: {{phTf}}; transition: transform .4s ease-out">
-        <span class="{{prc}}" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 38px; border: 2px solid #C8FF3D; pointer-events: none"></span>
-        <div class="pfloat" aria-label="{{t.phoneAlerts}}" style="position: relative; width: 100%; height: 100%; border-radius: 36px; padding: 8px; box-sizing: border-box; background: #0B0B0E; border: 1px solid #3A3A44; box-shadow: 0 30px 80px rgba(0,0,0,.6)">
-          <div style="position: relative; height: 100%; border-radius: 29px; overflow: hidden; background: #17171D; padding: 16px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
-            <span style="position: absolute; left: 50%; top: 8px; width: 70px; height: 18px; margin-left: -35px; border-radius: 999px; background: #0B0B0E"></span>
-            <div style="margin-top: 26px; text-align: center; display: flex; flex-direction: column; gap: 2px"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -.03em">{{clock}}</b><span style="font-size: 11px; color: #9A9AA3">{{t.lockDate}}</span></div>
-            <sc-if value="{{ na }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px"><sc-for list="{{ phoneFeed }}" as="a" hint-placeholder-count="3"><div class="{{a.cls}}" style="padding: 9px 10px; border-radius: 14px; background: rgba(255,255,255,.08); display: flex; gap: 8px; align-items: flex-start"><span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: #F4F4F0; color: #0B0B0E; display: flex; align-items: center; justify-content: center; font: 700 11px 'Space Grotesk', sans-serif">w</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 1px"><b style="font-size: 11px; font-weight: 600">{{a.t}}</b><span style="font-size: 11px; line-height: 1.35; color: #C9C9CF">{{a.s}}</span></span></div></sc-for></div></sc-if>
-            <sc-if value="{{ nb }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px"><sc-for list="{{ phoneFeed }}" as="a" hint-placeholder-count="3"><div class="{{a.cls}}" style="padding: 9px 10px; border-radius: 14px; background: rgba(255,255,255,.08); display: flex; gap: 8px; align-items: flex-start"><span style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 6px; background: #F4F4F0; color: #0B0B0E; display: flex; align-items: center; justify-content: center; font: 700 11px 'Space Grotesk', sans-serif">w</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 1px"><b style="font-size: 11px; font-weight: 600">{{a.t}}</b><span style="font-size: 11px; line-height: 1.35; color: #C9C9CF">{{a.s}}</span></span></div></sc-for></div></sc-if>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
+    <div id="bzHost"></div>
   </section>
 
-  <section id="why" style="max-width: 1440px; margin: 0 auto; padding: 150px 56px 0; box-sizing: border-box">
-    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-      <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.whyEyebrow}}</span><h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.whyTitle}}</h2></div>
-      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.whySub}}</p>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; margin-top: 64px">
-
-      <div class="pcard cin" style="grid-column: span 7; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 30px; border-radius: 22px; background: linear-gradient(180deg, #15151A 0%, #101014 100%); border: 1px solid #24242B; transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .35s ease">
-        <span class="pbeam bbeam" aria-hidden="true"></span>
-        <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(244,244,240,0), rgba(244,244,240,.18), rgba(244,244,240,0))"></span>
-        <div style="display: flex; align-items: flex-start; gap: 28px">
-          <span class="pnum" style="flex-shrink: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -.045em; line-height: .9; color: #F4F4F0">{{p0.big}}</span>
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700">{{p0.t}}</h3><span class="pdot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3A3A44; transition: background .35s ease, box-shadow .35s ease"></span></div><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #8A8A93">{{p0.d2}}</p></div>
-        </div>
-        <div style="position: relative; flex: 1; min-height: 210px; border-radius: 16px; background: #0E0E12; border: 1px solid #22222A; overflow: hidden">
-          <div style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #16161C"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5F57"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #28C840"></span><span style="margin-left: 8px; height: 16px; padding: 0 8px; border-radius: 4px; background: #0E0E12; display: inline-flex; align-items: center; font-size: 10px; color: #6E6E78">{{t.mockUrl}}</span></div>
-          <sc-if value="{{ mIdle }}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 16px; right: 16px; top: 46px; bottom: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 18px 60px minmax(0, 1fr); gap: 10px">
-            <span style="grid-column: span 2; border-radius: 5px; border: 1px dashed #2E2E36"></span><span style="border-radius: 5px; border: 1px dashed #2E2E36"></span>
-            <span style="grid-column: span 3; border-radius: 8px; border: 1px dashed #2E2E36"></span>
-            <span style="border-radius: 8px; border: 1px dashed #2E2E36"></span><span style="border-radius: 8px; border: 1px dashed #2E2E36"></span><span style="border-radius: 8px; border: 1px dashed #2E2E36"></span>
-          </div>
-          <div style="position: absolute; inset: 30px 0 0; display: flex; align-items: center; justify-content: center"><button type="button" onClick="{{ makeMock }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #F4F4F0; color: #0B0B0E; font: 600 14px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.5)">{{t.mockBtn}} →</button></div></sc-if>
-          <sc-if value="{{ mA }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 18px; right: 18px; top: 48px; bottom: 18px"><span class="mockin" style="position: absolute; left: 0%; top: 0%; width: 14%; height: 7%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 44%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 55%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 66%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 84%; top: 0%; width: 16%; height: 7%; border-radius: 999px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 0%; top: 17%; width: 46%; height: 8%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 0%; top: 28%; width: 34%; height: 8%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 0%; top: 40%; width: 40%; height: 4%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 0%; top: 49%; width: 18%; height: 8%; border-radius: 999px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 54%; top: 15%; width: 46%; height: 43%; border-radius: 10px; background: linear-gradient(135deg, #3A3A44, #24242C)"></span><span class="mockin" style="position: absolute; left: 0%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 34.5%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 69%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 0%; top: 92%; width: 20%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 34.5%; top: 92%; width: 14%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 69%; top: 92%; width: 17%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 70%; top: 24%; width: 14%; height: 25%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E4FF8A, #C8FF3D 60%, #8FB82A)"></span><span class="mockin" style="position: absolute; left: 24%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 58.5%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 93%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span></div><div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; top: 48px; bottom: 18px"><sc-for list="{{ mParts }}" as="q" hint-placeholder-count="40"><span class="ptc" style="left: {{q.x}}; top: {{q.y}}; width: {{q.s}}; height: {{q.s}}; border-radius: {{q.br}}; background: {{q.c}}; --dx: {{q.dx}}; --dy: {{q.dy}}; --r: {{q.r}}; animation-delay: {{q.d}}"></span></sc-for></div><span class="stampin" style="animation-delay: 2s; position: absolute; right: 30px; top: 70px; padding: 6px 14px; border-radius: 10px; border: 2px solid #C8FF3D; color: #C8FF3D; background: rgba(11,11,14,.85); font: 700 15px 'Space Grotesk', 'Hind Siliguri', sans-serif; letter-spacing: .08em">{{t.freeStamp}}</span><button type="button" class="mockin" onClick="{{ makeMock }}" style="animation-delay: 2.2s; position: absolute; right: 12px; bottom: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A3A44; background: rgba(11,11,14,.85); color: #C9C9CF; font: 600 12px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">↻ {{t.mockAgain}}</button></sc-if>
-          <sc-if value="{{ mB }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 18px; right: 18px; top: 48px; bottom: 18px"><span class="mockin" style="position: absolute; left: 0%; top: 0%; width: 14%; height: 7%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 44%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 55%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 66%; top: 1.5%; width: 8%; height: 4%; border-radius: 2px; background: #4A4A55"></span><span class="mockin" style="position: absolute; left: 84%; top: 0%; width: 16%; height: 7%; border-radius: 999px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 0%; top: 17%; width: 46%; height: 8%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 0%; top: 28%; width: 34%; height: 8%; border-radius: 3px; background: #F4F4F0"></span><span class="mockin" style="position: absolute; left: 0%; top: 40%; width: 40%; height: 4%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 0%; top: 49%; width: 18%; height: 8%; border-radius: 999px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 54%; top: 15%; width: 46%; height: 43%; border-radius: 10px; background: linear-gradient(135deg, #3A3A44, #24242C)"></span><span class="mockin" style="position: absolute; left: 0%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 34.5%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 69%; top: 64%; width: 31%; height: 25%; border-radius: 8px; background: linear-gradient(135deg, #2E2E37, #22222A)"></span><span class="mockin" style="position: absolute; left: 0%; top: 92%; width: 20%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 34.5%; top: 92%; width: 14%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 69%; top: 92%; width: 17%; height: 5%; border-radius: 2px; background: #6E6E78"></span><span class="mockin" style="position: absolute; left: 70%; top: 24%; width: 14%; height: 25%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #E4FF8A, #C8FF3D 60%, #8FB82A)"></span><span class="mockin" style="position: absolute; left: 24%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 58.5%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span><span class="mockin" style="position: absolute; left: 93%; top: 92%; width: 6%; height: 5%; border-radius: 2px; background: #C8FF3D"></span></div><div aria-hidden="true" style="position: absolute; left: 18px; right: 18px; top: 48px; bottom: 18px"><sc-for list="{{ mParts }}" as="q" hint-placeholder-count="40"><span class="ptc" style="left: {{q.x}}; top: {{q.y}}; width: {{q.s}}; height: {{q.s}}; border-radius: {{q.br}}; background: {{q.c}}; --dx: {{q.dx}}; --dy: {{q.dy}}; --r: {{q.r}}; animation-delay: {{q.d}}"></span></sc-for></div><span class="stampin" style="animation-delay: 2s; position: absolute; right: 30px; top: 70px; padding: 6px 14px; border-radius: 10px; border: 2px solid #C8FF3D; color: #C8FF3D; background: rgba(11,11,14,.85); font: 700 15px 'Space Grotesk', 'Hind Siliguri', sans-serif; letter-spacing: .08em">{{t.freeStamp}}</span><button type="button" class="mockin" onClick="{{ makeMock }}" style="animation-delay: 2.2s; position: absolute; right: 12px; bottom: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #3A3A44; background: rgba(11,11,14,.85); color: #C9C9CF; font: 600 12px Inter, 'Hind Siliguri', sans-serif; cursor: pointer">↻ {{t.mockAgain}}</button></sc-if>
-        </div>
-      </div>
-
-      <div class="pcard cin" style="animation-delay: .1s; grid-column: span 5; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 30px; border-radius: 22px; background: linear-gradient(180deg, #15151A 0%, #101014 100%); border: 1px solid #24242B; transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .35s ease">
-        <span class="pbeam bbeam" aria-hidden="true"></span>
-        <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(244,244,240,0), rgba(244,244,240,.18), rgba(244,244,240,0))"></span>
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><span class="pnum" style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -.045em; line-height: .9; color: #F4F4F0">{{p1.big}}</span><span class="pdot" aria-hidden="true" style="margin-top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #3A3A44; transition: background .35s ease, box-shadow .35s ease"></span></div>
-        <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700">{{p1.t}}</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #8A8A93">{{p1.d2}}</p></div>
-        <div style="margin-top: auto; padding: 18px; border-radius: 16px; background: #0E0E12; border: 1px solid #22222A; display: flex; flex-direction: column; gap: 14px">
-          <div style="display: flex; justify-content: space-between; align-items: baseline"><label for="w-custom" style="font-size: 13px; font-weight: 600; color: #C9C9CF">{{t.customQ}}</label><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 22px; font-weight: 700; color: #C8FF3D">{{wDays}}</b></div>
-          <input id="w-custom" class="wr" type="range" min="0" max="100" step="1" value="{{wc}}" onInput="{{ setCustom }}" style="--p: {{wcp}}">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; color: #6E6E78"><span>{{t.simple}}</span><span>{{t.fullCustom}}</span></div>
-          <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px"><sc-for list="{{ dayDots }}" as="d" hint-placeholder-count="15"><span style="height: 18px; border-radius: 4px; background: {{d.c}}; transition: background .3s ease {{d.dl}}"></span></sc-for></div>
-          <span style="font-size: 12px; color: #9A9AA3">{{wReady}}</span>
-        </div>
-      </div>
-
-      <div class="pcard cin" style="animation-delay: .2s; grid-column: span 5; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 30px; border-radius: 22px; background: linear-gradient(180deg, #15151A 0%, #101014 100%); border: 1px solid #24242B; transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .35s ease">
-        <span class="pbeam bbeam" aria-hidden="true"></span>
-        <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(244,244,240,0), rgba(244,244,240,.18), rgba(244,244,240,0))"></span>
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><span class="pnum" style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -.045em; line-height: .9; color: #F4F4F0">{{p2.big}}</span><span class="pdot" aria-hidden="true" style="margin-top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #3A3A44; transition: background .35s ease, box-shadow .35s ease"></span></div>
-        <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700">{{p2.t}}</h3><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #8A8A93">{{p2.d2}}</p></div>
-        <div style="margin-top: auto; position: relative; padding: 18px 20px; border-radius: 14px; background: #F4F4F0; color: #0B0B0E; transform: rotate(-1.2deg); box-shadow: 0 18px 40px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 10px">
-          <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 15px">{{t.agTitle}}</b><span style="font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #6E6E78">WEBBO</span></div>
-          <sc-for list="{{ agItems }}" as="a" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #3A3A44"><span style="width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid {{a.bd}}; background: {{a.bg}}; color: #0B0B0E; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; transition: background .3s ease {{a.dl}}, border-color .3s ease {{a.dl}}">{{a.mark}}</span>{{a.t}}</div></sc-for>
-          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 4px">
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><div style="position: relative; height: 40px; border-bottom: 1px solid #B9B9C0"><sc-if value="{{ wsig }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 210 44" style="position: absolute; left: 0; bottom: 2px; width: 150px; height: 36px"><path class="sig" d="M6 34 C18 6 26 40 38 22 S52 8 60 28 S76 40 88 18 S104 6 112 30 S130 36 142 20 S168 14 176 26 S196 30 204 18" fill="none" stroke="#1A1F71" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if></div><span style="font-size: 10px; color: #8A8A93">{{t.sigLabel}}</span></div>
-            <button type="button" onClick="{{ toggleSign }}" style="flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{signBg}}; color: {{signFg}}; font: 700 12px Inter, 'Hind Siliguri', sans-serif; cursor: pointer; transition: background .3s ease">{{signLabel}}</button>
-          </div>
-          <sc-if value="{{ wsig }}" hint-placeholder-val="{{ false }}"><span class="stampin" style="animation-delay: 1.2s; position: absolute; right: 18px; top: 46px; padding: 4px 10px; border-radius: 8px; border: 2px solid #3F7D3A; color: #3F7D3A; font: 800 13px 'Space Grotesk', 'Hind Siliguri', sans-serif; letter-spacing: .08em">{{t.signedStamp}}</span></sc-if>
-        </div>
-      </div>
-
-      <div class="pcard cin" style="animation-delay: .3s; grid-column: span 7; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 30px; border-radius: 22px; background: linear-gradient(180deg, #15151A 0%, #101014 100%); border: 1px solid #24242B; transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .35s ease">
-        <span class="pbeam bbeam" aria-hidden="true"></span>
-        <span aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, rgba(244,244,240,0), rgba(244,244,240,.18), rgba(244,244,240,0))"></span>
-        <div style="display: flex; align-items: flex-start; gap: 28px">
-          <span class="pnum" style="flex-shrink: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: -.045em; line-height: .9; color: #F4F4F0">{{p3.big}}</span>
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700">{{p3.t}}</h3><span class="pdot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #3A3A44; transition: background .35s ease, box-shadow .35s ease"></span></div><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #8A8A93">{{p3.d2}}</p></div>
-        </div>
-        <div style="flex: 1; position: relative; display: flex; flex-direction: column; border-radius: 16px; background: #0E0E12; border: 1px solid #22222A; overflow: hidden">
-          <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 8px 0 14px; background: #16161C">
-            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #6E6E78"><span style="width: 7px; height: 7px; border-radius: 50%; background: #FF5F57"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #28C840"></span><span style="margin-left: 6px">aambari.com</span></span>
-            <div role="group" aria-label="{{t.sampleLang}}" style="position: relative; display: inline-flex; padding: 3px; border-radius: 999px; background: #0E0E12; border: 1px solid #2E2E36"><span aria-hidden="true" style="position: absolute; top: 3px; left: 3px; width: 44px; height: 28px; border-radius: 999px; background: #F4F4F0; transform: translateX({{wlX}}); transition: transform .45s cubic-bezier(.16,1,.3,1)"></span><button type="button" aria-pressed="{{wlEn}}" onClick="{{ wToEn }}" style="position: relative; width: 44px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: {{wlEnFg}}; font: 700 11px Inter, sans-serif; cursor: pointer; transition: color .3s ease">EN</button><button type="button" aria-pressed="{{wlBn}}" onClick="{{ wToBn }}" style="position: relative; width: 44px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: {{wlBnFg}}; font: 700 12px 'Hind Siliguri', sans-serif; cursor: pointer; transition: color .3s ease">বাং</button></div>
-          </div>
-          <div style="position: relative; flex: 1; min-height: 170px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 18px 26px">
-            <sc-if value="{{ lA }}" hint-placeholder-val="{{ true }}"><div class="swap" style="display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15">{{sample.h}}</b><span style="font-size: 13px; line-height: 1.5; color: #9A9AA3">{{sample.s}}</span><span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: #F4B53F; color: #2B1D14; font: 700 12px Inter, 'Hind Siliguri', sans-serif">{{sample.b}}</span></div></sc-if>
-            <sc-if value="{{ lB }}" hint-placeholder-val="{{ false }}"><div class="swap" style="display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15">{{sample.h}}</b><span style="font-size: 13px; line-height: 1.5; color: #9A9AA3">{{sample.s}}</span><span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; background: #F4B53F; color: #2B1D14; font: 700 12px Inter, 'Hind Siliguri', sans-serif">{{sample.b}}</span></div></sc-if>
-            <div aria-hidden="true" style="position: relative; height: 100%; min-height: 130px; border-radius: 14px; background: radial-gradient(circle at 40% 40%, #F7C948, #E0902A 70%); overflow: hidden"><span style="position: absolute; left: 22%; top: 20%; width: 56%; height: 62%; border-radius: 50% 55% 45% 50%; background: radial-gradient(circle at 35% 30%, #FFE08A, #F2A93B 60%, #D97A1E); transform: rotate(-18deg)"></span><span style="position: absolute; left: 47%; top: 12%; width: 16px; height: 10px; border-radius: 50% 0; background: #5C8A2E; transform: rotate(-30deg)"></span></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div style="margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-      <span style="font-size: 15px; color: #8A8A93">{{t.checkLine}}</span>
-      <a href="https://thenooutsiders.github.io/event/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #3A3A44; color: #F4F4F0; text-decoration: none; font-size: 15px; font-weight: 600">{{t.checkBtn}} ↗</a>
-    </div>
-  </section>
-
-  <section id="services" style="max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
+      <section id="services" style="max-width: 1440px; margin: 0 auto; padding: 150px 56px 150px; box-sizing: border-box">
     <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
       <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.lvEyebrow}}</span><h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04">{{t.lvTitleA}}<br><span class="chrome">{{t.lvTitleB}}</span></h2></div>
       <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.lvSub}}</p>
@@ -1824,9 +1650,6 @@ void main(){
     this.t = setInterval(() => { if (this.state.auto) this.setState({ pi: (this.state.pi + 1) % 4, pk: this.state.pk + 1 }); }, 4500);
     this.t2 = setInterval(() => { if (this.state.pAuto) this.setState({ pstep: (this.state.pstep + 1) % 4, pk2: this.state.pk2 + 1 }); }, 6000);
     this.simN = 0;
-    this.startTour();
-    this.t5 = setInterval(() => { if (this.state.wAuto) this.setState({ wl: this.state.wl === 'en' ? 'bn' : 'en', wlk: this.state.wlk + 1 }); }, 3500);
-    this.t3 = setInterval(() => { if (this.simN < 30) { this.simN += 1; this.bizOrder(); } }, 7000);
   }
   componentWillUnmount() { this.glStop(); try { window.removeEventListener('resize', this.ilM); } catch (e) {} this.wkUnmount(); this.hhUnmount(); cancelAnimationFrame(this.raf); (this.sfT || []).forEach(clearTimeout); clearInterval(this.t); clearInterval(this.t2); clearInterval(this.t3); clearInterval(this.t4); clearInterval(this.t5); clearTimeout(this.scT); clearTimeout(this.sdT); }
   startTour() { clearInterval(this.t4); this.t4 = setInterval(() => { if (this.state.bAuto) this.setState({ biz: (this.state.biz + 1) % 5, bk: this.state.bk + 1 }); }, 8000); }
@@ -2066,8 +1889,224 @@ void main(){
       phoneFeed: st.feed.slice(0, 4).map((a, i) => Object.assign(feedText(a), { cls: i === 0 ? 'nin' : '' }))
     };
   }
+  bzSync(bn) {
+    this._bzBn = bn;
+    if (this._bzq) return;
+    this._bzq = requestAnimationFrame(() => {
+      this._bzq = 0;
+      const host = document.getElementById('bzHost');
+      if (!host) return;
+      if (host.__bz) { if (host.__bz.bn !== this._bzBn) host.__bz.setLang(this._bzBn); return; }
+      try { host.__bz = this.bzMount(host, this._bzBn); } catch (e) { try { console.error(e); } catch (e2) {} }
+    });
+  }
+  bzMount(host, bn0) {
+    const sh = host.attachShadow({ mode: 'open' });
+    let bn = !!bn0, vis = false, A1 = null, ioV = null, clockT = 0, root = null;
+    const BND = '০১২৩৪৫৬৭৮৯';
+    const dg = (s) => (bn ? String(s).replace(/[0-9]/g, (d) => BND[d]) : String(s));
+    const fmt = (v) => '৳' + dg(Math.round(v).toLocaleString('en-US'));
+    const S = (en, b) => (bn ? b : en);
+    const CSS = [
+    ':host{display:block}',
+    '*{box-sizing:border-box}',
+    '.bz{--bg:#0B0B0E;--lime:#C8FF3D;--ink:#F4F4F0;--mut:#9A9AA3;--dim:#6A6A74;--line:#26262D;--amber:#FFB020;--green:#4ADE80;--hd:"Space Grotesk","Hind Siliguri",system-ui,sans-serif;--tx:Inter,"Hind Siliguri",system-ui,sans-serif;position:relative;color:var(--ink);font:400 16px/1.55 var(--tx)}',
+    '.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}',
+    '.eb{display:inline-flex;align-items:center;gap:12px;font:600 13px var(--tx);letter-spacing:.16em;text-transform:uppercase;color:#8A8A93;opacity:0;transition:opacity .8s ease .15s}',
+    '.eb:before{content:"";width:28px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}',
+    '.bz.hin .eb{opacity:1}.bz.hin .eb:before{transform:none}',
+    '.hd h2{margin:16px 0 0;max-width:760px;font:700 56px/1.04 var(--hd);letter-spacing:-.04em}',
+    '.sub{margin:0;max-width:420px;color:#9A9AA3;font-size:16px;line-height:1.6;opacity:0;transform:translateY(12px);transition:opacity .9s ease .55s,transform 1s cubic-bezier(.16,1,.3,1) .55s}',
+    '.bz.hin .sub{opacity:1;transform:none}',
+    '.stage{position:relative;margin-top:64px}',
+    '.ttl .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .03em .16em;margin:-.04em -.03em -.16em}',
+    '.ttl .w>span{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;filter:blur(8px);opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),filter .9s ease,opacity .7s ease;transition-delay:calc(var(--k)*75ms)}',
+    '.ttl.in .w>span{transform:none;filter:none;opacity:1}',
+    '.ttl .lm>span{color:transparent;background:linear-gradient(100deg,#C8FF3D 38%,#F6FFD6 50%,#C8FF3D 62%) 100% 0/260% 100% no-repeat;-webkit-background-clip:text;background-clip:text}',
+    '.ttl.in .lm>span{animation:shim 6.5s ease-in-out calc(1.4s + var(--k)*110ms) infinite}',
+    '@keyframes shim{0%,55%{background-position:100% 0}82%,100%{background-position:0 0}}',
+    '.ttl .dt{display:inline-block;width:.15em;height:.15em;margin-left:.05em;border-radius:50%;background:var(--lime);box-shadow:0 0 .35em rgba(200,255,61,.7);opacity:0;transform:translateY(-1.3em) scale(.3)}',
+    '.ttl.in .dt{animation:drop 1s cubic-bezier(.3,1.5,.5,1) calc(var(--k)*75ms + .3s) forwards,glow 3s ease-in-out 2.6s infinite}',
+    '@keyframes drop{0%{opacity:0;transform:translateY(-1.3em) scale(.3)}30%{opacity:1}100%{opacity:1;transform:none}}',
+    '@keyframes glow{50%{box-shadow:0 0 .65em .1em rgba(200,255,61,.95)}}',
+    '.a1{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}',
+    '.a1-card{position:relative;z-index:1;width:min(430px,100%);margin-right:clamp(16px,3.5vw,44px);padding:22px 22px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#18181E,#111115);box-shadow:0 30px 70px rgba(0,0,0,.45);transition:border-color .5s,box-shadow .6s}',
+    '.a1-card.fl{border-color:rgba(200,255,61,.5);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 46px rgba(200,255,61,.15)}',
+    '.a1-card .rv{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .8s ease;transition-delay:calc(var(--k)*90ms)}',
+    '.a1-card.go .rv{opacity:1;transform:none;filter:none}',
+    '.hr{display:flex;align-items:center;gap:10px}',
+    '.a1-card .lab{font:500 13px var(--tx);color:var(--mut)}',
+    '.live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.08);color:var(--green);font:600 10.5px var(--tx);letter-spacing:.1em;text-transform:uppercase}',
+    '.live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:blink 1.6s ease-in-out infinite}',
+    '@keyframes blink{50%{opacity:.35}}',
+    '.nr{display:flex;align-items:flex-end;gap:14px;margin-top:6px}',
+    '.odo{display:inline-flex;align-items:flex-start;font:700 clamp(42px,6vw,56px)/1.1 var(--hd);letter-spacing:-.04em;font-variant-numeric:tabular-nums}',
+    '.odo .dg{display:inline-block;height:1.1em;overflow:hidden}',
+    '.odo .st{display:block;transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}',
+    '.odo .st span{display:block;height:1.1em;line-height:1.1}',
+    '.dl{margin-bottom:12px;font:600 12.5px var(--tx);color:var(--green);white-space:nowrap}',
+    '.dl em{color:var(--dim);font-style:normal;font-weight:400}',
+    '.ch{position:relative;margin-top:12px}',
+    '.ch svg{display:block;width:100%;height:auto;overflow:visible}',
+    '.ch .ln{stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(200,255,61,.45))}',
+    '.a1-card.go .ln{animation:draw 1.8s cubic-bezier(.5,0,.2,1) .35s forwards}',
+    '@keyframes draw{to{stroke-dashoffset:0}}',
+    '.ch .ar{opacity:0;transition:opacity 1.2s ease 1.1s}.a1-card.go .ar{opacity:1}',
+    '.ch .pt,.ch .pr{opacity:0;transition:opacity .6s ease 1.9s}.a1-card.go .pt,.a1-card.go .pr{opacity:1}',
+    '.a1-card.go .pr{animation:ping 2.2s ease-out 2s infinite;transform-box:fill-box;transform-origin:center}',
+    '@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}',
+    '.tip{position:absolute;z-index:2;padding:6px 10px;border-radius:10px;background:#F4F4F0;color:#0B0B0E;font:600 12px var(--hd);white-space:nowrap;opacity:0;pointer-events:none;transform:translate(calc(-100% - 16px),-50%)}',
+    '.tip.show{animation:tip 2.4s cubic-bezier(.16,1,.3,1) forwards}',
+    '@keyframes tip{0%{opacity:0;transform:translate(calc(-100% - 6px),-50%) scale(.7)}12%{opacity:1;transform:translate(calc(-100% - 16px),-50%) scale(1)}80%{opacity:1;transform:translate(calc(-100% - 16px),-50%) scale(1)}100%{opacity:0;transform:translate(calc(-100% - 22px),-50%) scale(.96)}}',
+    '.xl{display:flex;justify-content:space-between;margin-top:8px;padding:0 2px;font:500 11px var(--tx);color:var(--dim)}',
+    '.sp{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}',
+    '.sp-bar{display:flex;gap:3px;height:8px}',
+    '.sp-bar i{display:block;height:100%;border-radius:8px;transition:flex-basis 1.1s cubic-bezier(.16,1,.3,1)}',
+    '.sw{flex:0 0 85%;background:var(--lime)}.sc{flex:1;background:#5E6A3E}',
+    '.sp-k{display:flex;justify-content:space-between;margin-top:11px;font:500 12.5px var(--tx);color:var(--mut)}',
+    '.sp-k b{margin-left:7px;color:var(--ink);font:600 12.5px var(--hd)}',
+    '.sp-k i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%}',
+    '.sp-k .d1{background:var(--lime)}.sp-k .d2{background:#5E6A3E}',
+    '.phone{position:relative;z-index:2;animation:fl 7s ease-in-out infinite;width:250px;height:470px;padding:11px;border-radius:44px;background:#0A0A0D;border:1px solid #2C2C34;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 2px #17171C;flex:none}',
+    '.phone:before{content:"";position:absolute;top:18px;left:50%;width:78px;height:22px;margin-left:-39px;border-radius:999px;background:#000;z-index:2}',
+    '.phone-s{position:relative;height:100%;border-radius:34px;overflow:hidden;padding:56px 12px 14px;background:radial-gradient(260px 220px at 50% 0,#2a3a12,#0f1208 70%)}',
+    '.clock{text-align:center;font:600 54px/1 var(--hd);letter-spacing:-.04em}',
+    '.date{text-align:center;margin:6px 0 16px;font:500 12px var(--tx);color:#B9C0A8}',
+    '.notifs{display:flex;flex-direction:column}',
+    '.nt{display:flex;align-items:flex-start;gap:9px;overflow:hidden;max-height:0;opacity:0;margin-bottom:0;padding:0 10px;border-radius:15px;background:rgba(44,44,50,.82);backdrop-filter:blur(6px);animation:ntIn .7s cubic-bezier(.16,1,.3,1) forwards}',
+    '.nt.out{animation:ntOut .5s ease forwards}',
+    '@keyframes ntIn{to{max-height:84px;opacity:1;margin-bottom:8px;padding:9px 10px}}',
+    '@keyframes ntOut{from{max-height:84px;opacity:1;margin-bottom:8px;padding:9px 10px}to{max-height:0;opacity:0;margin-bottom:0;padding:0 10px}}',
+    '.nt .ic{flex:none;width:22px;height:22px;border-radius:6px;background:#F4F4F0;color:#0B0B0E;display:grid;place-items:center;font:700 12px var(--hd);font-style:normal}',
+    '.nt.warn .ic{background:var(--amber)}',
+    '.nt b{display:block;font:600 12px/1.25 var(--tx)}',
+    '.nt span{display:block;font:400 11.5px/1.3 var(--tx);color:#C4C4CB}',
+    '.nt em{margin-left:auto;font:400 10.5px var(--tx);color:#8A8A93;font-style:normal;padding-top:1px}',
+    '@keyframes fl{50%{transform:translateY(-9px)}}',
+    '@media (max-width:767px){.hd{flex-direction:column;align-items:flex-start;gap:16px}.eb{font-size:11px}.hd h2{margin-top:14px;font-size:36px;line-height:1.05}.sub{font-size:14px}.stage{margin-top:30px}.a1-card{margin:0 0 22px}.phone{width:230px;height:430px}}',
+    '@media (max-width:480px){.dl em{display:none}}',
+    '@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a1-card .ln{stroke-dashoffset:0}.a1-card .ar,.a1-card .pt{opacity:1}.a1-card .rv{opacity:1;transform:none;filter:none}.ttl .w>span{transform:none;filter:none;opacity:1}.ttl .lm>span{color:#C8FF3D;background:none}.ttl .dt{opacity:1;transform:none}.eb,.sub{opacity:1;transform:none}.eb:before{transform:none}.nt{max-height:84px;opacity:1;margin-bottom:8px;padding:9px 10px}}'
+    ].join('\n');
+
+    const ttl = (parts) => {
+      let k = 0; const out = [];
+      parts.forEach((p) => p[0].split(/\s+/).filter(Boolean).forEach((w) => {
+        const dot = /\.$/.test(w); if (dot) w = w.slice(0, -1);
+        out.push('<span class="w' + (p[1] ? ' lm' : '') + '" style="--k:' + (k++) + '"><span>' + w + '</span></span>' + (dot ? '<i class="dt" style="--k:' + k + '"></i>' : '') + ' ');
+      }));
+      return out.join('');
+    };
+
+    const html = () => {
+      const t1 = S('Your website can run', 'আপনার ওয়েবসাইটই চালাবে'), t2 = S('the whole shop.', 'পুরো দোকান।');
+      const hrs = S(['10am', '11', '12', '1pm', '2', '3', '4', '5'], ['১০টা', '১১', '১২', '১টা', '২', '৩', '৪', '৫']);
+      return '<div class="bz">' +
+        '<div class="hd"><div><span class="eb">' + S('Business system', 'বিজনেস সিস্টেম') + '</span><h2 class="ttl" aria-label="' + t1 + ' ' + t2 + '">' + ttl([[t1, 0], [t2, 1]]) + '</h2></div>' +
+        '<p class="sub">' + S('Sell at the counter and online from one stock count, get an alert for every order, and see your numbers from anywhere. Built to order: we add only what your business needs.', 'কাউন্টারে আর অনলাইনে একই স্টক থেকে বিক্রি করুন, প্রতিটি অর্ডারে নোটিফিকেশন পান, আর যেকোনো জায়গা থেকে হিসাব দেখুন। অর্ডার অনুযায়ী তৈরি: শুধু আপনার ব্যবসার যা দরকার।') + '</p></div>' +
+        '<div class="stage"><div class="a1"><div class="a1-card">' +
+        '<div class="rv hr" style="--k:0"><span class="lab">' + S("Today's sales", 'আজকের বিক্রি') + '</span><span class="live"><i></i>' + S('Live', 'লাইভ') + '</span></div>' +
+        '<div class="rv nr" style="--k:1"><b class="odo" aria-label="' + S("Today's sales", 'আজকের বিক্রি') + '"></b><span class="dl">▲ ' + dg('12.4') + '% <em>' + S('vs yesterday', 'গতকালের চেয়ে') + '</em></span></div>' +
+        '<div class="rv ch" style="--k:2"><svg viewBox="0 0 360 120" aria-hidden="true"><defs><linearGradient id="bzag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8FF3D" stop-opacity=".30"/><stop offset="1" stop-color="#C8FF3D" stop-opacity="0"/></linearGradient></defs><g stroke="#24242B" stroke-width="1" stroke-dasharray="3 5"><path d="M0 24H360M0 60H360M0 96H360"/></g><path class="ar" d="" fill="url(#bzag)"/><path class="ln" d="" pathLength="1" fill="none" stroke="#C8FF3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="pr" r="5" fill="none" stroke="#C8FF3D" stroke-width="1.5"/><circle class="pt" r="4.5" fill="#C8FF3D"/></svg><div class="tip"></div></div>' +
+        '<div class="rv xl" style="--k:3">' + hrs.map((h) => '<span>' + h + '</span>').join('') + '</div>' +
+        '<div class="rv sp" style="--k:4"><div class="sp-bar"><i class="sw"></i><i class="sc"></i></div><div class="sp-k"><span><i class="d1"></i>' + S('Website', 'ওয়েবসাইট') + '<b class="vw"></b></span><span><i class="d2"></i>' + S('Counter', 'কাউন্টার') + '<b class="vc"></b></span></div></div>' +
+        '</div><div class="phone" aria-hidden="true"><div class="phone-s"><div class="clock"></div><div class="date"></div><div class="notifs"></div></div></div></div></div></div>';
+    };
+
+    const mkA1 = (rt) => {
+      const q = (s) => rt.querySelector(s);
+      const card = q('.a1-card'), odo = q('.odo'), list = q('.notifs'), tip = q('.tip'), ln = q('.ln'), ar = q('.ar'), pt = q('.pt'), pr = q('.pr'), sw = q('.sw'), vw = q('.vw'), vc = q('.vc'), clock = q('.clock'), date = q('.date');
+      const data = [
+        { k: 'o', n: S('Monsoon Tee', 'মনসুন টি-শার্ট'), v: 1450, m: S('bKash', 'বিকাশ'), s: 'w' },
+        { k: 'o', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), v: 2950, m: S('Card', 'কার্ড'), s: 'w' },
+        { k: 'c', n: S('Block Hoodie', 'ব্লক হুডি'), v: 3200, m: S('Cash', 'ক্যাশ'), s: 'c' },
+        { k: 'l', n: S('Night Shift Hoodie', 'নাইট শিফট হুডি'), left: 4 }
+      ];
+      const base = [4, 9, 7, 12, 15, 13, 18, 10], VM = 64, W = 360, H = 120;
+      let tm = null, i = 0, total = 0, web = 0, cnt = 0, last = 0, raf = 0, run = false, tos = [];
+      const TO = (f, ms) => { const id = setTimeout(f, ms); tos.push(id); return id; };
+      const build = (str) => {
+        odo.innerHTML = '';
+        for (let k = 0; k < str.length; k++) {
+          const ch = str[k], e = document.createElement('span');
+          if (/[0-9০-৯]/.test(ch)) { e.className = 'dg'; let h = '<span class="st">'; for (let d = 0; d < 10; d++) h += '<span>' + (bn ? BND[d] : d) + '</span>'; e.innerHTML = h + '</span>'; } else { e.textContent = ch; }
+          odo.appendChild(e);
+        }
+      };
+      const num = (c) => { const p = BND.indexOf(c); return p >= 0 ? p : +c; };
+      const setOdo = (v, inst) => {
+        const str = fmt(v);
+        if (str.length !== odo.children.length) build(str);
+        for (let k = 0; k < str.length; k++) {
+          if (/[0-9০-৯]/.test(str[k])) { const st = odo.children[k].firstChild; st.style.transition = inst ? 'none' : ''; st.style.transitionDelay = inst ? '0ms' : ((str.length - 1 - k) * 45) + 'ms'; st.style.transform = 'translateY(-' + (num(str[k]) * 1.1) + 'em)'; }
+        }
+      };
+      const pts = (v) => v.map((y, k) => [8 + k * ((W - 16) / 7), H - 12 - (Math.min(y, VM) / VM) * (H - 24)]);
+      const path = (p) => { let d = 'M' + p[0][0] + ',' + p[0][1]; for (let k = 0; k < p.length - 1; k++) { const a = p[k - 1] || p[k], b = p[k], c = p[k + 1], e = p[k + 2] || c; d += ' C' + (b[0] + (c[0] - a[0]) / 6) + ',' + (b[1] + (c[1] - a[1]) / 6) + ' ' + (c[0] - (e[0] - b[0]) / 6) + ',' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ',' + c[1]; } return d; };
+      const draw = (l) => { const p = pts(base.slice(0, 7).concat([l])), d = path(p), qq = p[7]; ln.setAttribute('d', d); ar.setAttribute('d', d + ' L' + qq[0] + ',' + H + ' L8,' + H + ' Z'); [pt, pr].forEach((c) => { c.setAttribute('cx', qq[0]); c.setAttribute('cy', qq[1]); }); tip.style.left = (qq[0] / W * 100) + '%'; tip.style.top = (qq[1] / H * 100) + '%'; };
+      const chart = (to) => { cancelAnimationFrame(raf); const from = last, t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); last = from + (to - from) * e; draw(last); if (k < 1) raf = requestAnimationFrame(f); })(t0); };
+      const split = () => { sw.style.flexBasis = (web / (web + cnt) * 100) + '%'; vw.textContent = fmt(web); vc.textContent = fmt(cnt); };
+      const tick = () => { const d = new Date(), z = (n) => (n < 10 ? '0' : '') + n; clock.textContent = dg(z(d.getHours()) + ':' + z(d.getMinutes())); try { date.textContent = d.toLocaleDateString(bn ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { date.textContent = ''; } };
+      const reset = () => { card.classList.remove('go', 'fl'); total = 88160; web = 74910; cnt = 13250; last = base[7]; i = 0; setOdo(total, true); draw(last); split(); list.innerHTML = ''; tip.className = 'tip'; void card.offsetWidth; };
+      const step = () => {
+        const o = data[i % data.length]; i++;
+        const warn = o.k === 'l', ttxt = o.k === 'o' ? S('New online order', 'নতুন অনলাইন অর্ডার') : (o.k === 'c' ? S('Counter sale', 'কাউন্টারে বিক্রি') : S('Low stock', 'স্টক কমে গেছে'));
+        const dtxt = warn ? o.n + ' · ' + S(o.left + ' left', dg(o.left) + 'টি বাকি') : o.n + ' · ' + fmt(o.v) + ' · ' + o.m;
+        const d = document.createElement('div'); d.className = 'nt' + (warn ? ' warn' : '');
+        d.innerHTML = '<i class="ic">' + (warn ? '!' : 'w') + '</i><div><b>' + ttxt + '</b><span>' + dtxt + '</span></div><em>' + S('now', 'এখন') + '</em>';
+        list.insertBefore(d, list.firstChild);
+        const all = list.querySelectorAll('.nt');
+        if (all.length > 3) { const l = all[all.length - 1]; l.classList.add('out'); TO(() => l.remove(), 520); }
+        if (o.v) {
+          total += o.v; if (o.s === 'w') web += o.v; else cnt += o.v;
+          setOdo(total); split(); chart(last + o.v / 150);
+          tip.textContent = '+' + fmt(o.v) + ' · ' + o.n; tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
+          card.classList.add('fl'); TO(() => card.classList.remove('fl'), 1100);
+        }
+        if (i >= 5) { clearInterval(tm); TO(() => { if (run) api.start(); }, 3600); }
+      };
+      const api = {
+        start() {
+          api.stop(); run = true; reset(); tick();
+          clockT = setInterval(tick, 20000);
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('go'); step(); step(); return; }
+          requestAnimationFrame(() => requestAnimationFrame(() => { if (run) card.classList.add('go'); }));
+          TO(() => { if (run) step(); }, 2600);
+          tm = setInterval(step, 2900);
+        },
+        stop() { run = false; clearInterval(tm); clearInterval(clockT); cancelAnimationFrame(raf); tos.forEach(clearTimeout); tos = []; }
+      };
+      reset(); tick();
+      return api;
+    };
+
+    const onVis = () => { if (!A1) return; if (document.hidden) A1.stop(); else if (vis) A1.start(); };
+    const render = () => {
+      if (A1) A1.stop();
+      if (ioV) ioV.disconnect();
+      sh.innerHTML = '<style>' + CSS + '</style>' + html();
+      root = sh.querySelector('.bz');
+      const h2 = root.querySelector('h2');
+      A1 = mkA1(root);
+      ioV = new IntersectionObserver((es) => es.forEach((e) => {
+        const r = e.intersectionRatio;
+        if (r >= 0.2) { root.classList.add('hin'); h2.classList.add('in'); }
+        else if (r === 0) { root.classList.remove('hin'); h2.classList.remove('in'); }
+        const was = vis; vis = e.isIntersecting && r > 0.18;
+        if (vis && !was && !document.hidden) A1.start(); else if (!vis && was) A1.stop();
+      }), { threshold: [0, 0.18, 0.2, 0.4] });
+      ioV.observe(root);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    render();
+    return {
+      get bn() { return bn; },
+      setLang(b) { bn = !!b; vis = false; render(); },
+      destroy() { if (A1) A1.stop(); if (ioV) ioV.disconnect(); document.removeEventListener('visibilitychange', onVis); sh.innerHTML = ''; }
+    };
+  }
   renderVals() {
     const st = this.state, bn = st.lang === 'bn';
+    this.bzSync(bn);
     const L = (en, b) => (bn ? b : en);
     const t = {
       nWork: L('Work', 'কাজ'), nServices: L('Services', 'সার্ভিস'), nProcess: L('Process', 'প্রক্রিয়া'), wa: L('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'),

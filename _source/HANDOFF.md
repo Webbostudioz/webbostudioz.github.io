@@ -92,3 +92,9 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - Without WebGL the old drawn hole is used. Slow devices drop resolution automatically.
 
 - Work section list styles: `work_alt.py` has `WL` (0 current, 1 Index, 2 Cards, 3 Case study — live); `wlprev.py` builds a preview of all four. The state key is `wkLs` (the page already uses `wl` for the language).
+
+## Business system slide (9 Dec 2026)
+- The old 5-tab Business system demo and the Promises ("why") section are gone. Business system is now one slide: animated headline + the "Order lands" card (live sales odometer, chart, website/counter split) beside a phone lock screen with order and low-stock alerts. EN / বাংলা.
+- Built by `_source/build/biz_slim.py` (reads `bz_island.js`), run after `blackhole.py` and before `build.py` (order: bgmock, hero_live, work_alt, intro_logo, blackhole, **biz_slim**, build, legal). Idempotent.
+- The card lives in a Shadow DOM island (`#bzHost`) because the page renderer re-patches children on every render; `bzSync` / `bzMount` are methods on the page class (both Main and HomePhone), language is passed in from `renderVals`.
+- The security section ("Built safe from day one") stays; the owner wants to rework it next.
