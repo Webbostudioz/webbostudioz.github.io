@@ -31,7 +31,7 @@
 
 body{margin:0;background:#09090B}
 a{color:#F4F4F0}a:hover{color:#C8FF3D}
-.f1{background-image:url(assets/img/anon-full.jpg)}.f2{background-image:url(assets/img/tno-full.jpg)}.m1{background-image:url(assets/img/anon-mfull.jpg)}.m2{background-image:url(assets/img/tno-mfull.jpg)}.f3{background-image:url(assets/img/osthir-desk-poster.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(assets/img/osthir-mob-poster.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(assets/img/nasta-desk-poster.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(assets/img/nasta-mob-poster.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
+.f1{background-image:url(assets/img/anon-full.jpg)}.f2{background-image:url(assets/img/tno-full.jpg)}.m1{background-image:url(assets/img/anon-mfull.jpg)}.m2{background-image:url(assets/img/tno-mfull.jpg)}.f3{background-image:url(assets/img/osthir-desk-v2.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(assets/img/osthir-mob-v2.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(assets/img/nasta-desk-v2.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(assets/img/nasta-mob-v2.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
 .full{background-size:100% auto;background-position:50% 0%;background-repeat:no-repeat;background-color:#141419;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}.full.go,.full.auto{animation:pan 11s ease-in-out .2s infinite alternate}@keyframes pan{from{background-position:50% 0%}to{background-position:50% 100%}}
 .swap{animation:swap .6s cubic-bezier(.16,1,.3,1) both}@keyframes swap{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -271,6 +271,43 @@ html{scroll-behavior:smooth}
 .wxp:focus .wx-open,.wxp:focus-within .wx-open,.wxp-list:not(:focus-within) .wxp:first-child .wx-open{opacity:1;transform:none;transition-delay:.2s;pointer-events:auto}
 .wxp .wx-open .wb-t{font-size:26px}
 
+/* Work header styles 4 · Editorial split, 5 · Stats, 6 · Sliding switch */
+.wkh4{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh4-l{display:flex;flex-direction:column;gap:18px}
+.wkh4-eb{display:inline-flex;align-items:center;gap:12px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A8A93}
+.wkh4-eb i{width:28px;height:2px;border-radius:2px;background:#C8FF3D}
+.wkh4-t{margin:0;font:700 84px/.95 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.05em;color:#F4F4F0}
+.wkh4-t em{font-style:normal;color:#C8FF3D}
+.wkh4-t sup{font:600 20px 'Space Grotesk',sans-serif;letter-spacing:0;color:#6A6A74;vertical-align:top;margin-left:10px;position:relative;top:8px}
+.wkh4-r{display:flex;flex-direction:column;gap:22px;padding-bottom:6px}
+.wkh4-sub{margin:0;max-width:400px;font:400 16px/1.6 Inter,'Hind Siliguri',sans-serif;color:#9A9AA3}
+.wkh4-tabs{display:flex;gap:26px}
+.wkh4-tab{position:relative;display:inline-flex;align-items:baseline;gap:7px;padding:0 0 8px;border:0;background:none;color:#7A7A84;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .25s}
+.wkh4-tab b{font:600 11px 'Space Grotesk',sans-serif;color:#4A4A54}
+.wkh4-tab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#C8FF3D;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wkh4-tab:hover{color:#D8D8DE}.wkh4-tab[aria-pressed="true"]{color:#F4F4F0}.wkh4-tab[aria-pressed="true"] b{color:#C8FF3D}.wkh4-tab[aria-pressed="true"]:after{transform:none}
+.wkh5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh5-l{display:flex;flex-direction:column;gap:18px}.wkh5 .wkh4-t{font-size:76px}
+.wkh5-stats{display:flex;gap:10px}
+.wkh5-st{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:132px;padding:16px 18px 14px;border:1px solid #24242B;border-radius:16px;background:rgba(20,20,25,.6);color:#7A7A84;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,color .25s}
+.wkh5-st b{font:600 40px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#5C5C66;transition:color .25s}
+.wkh5-st span{font:500 13px Inter,'Hind Siliguri',sans-serif}
+.wkh5-st:hover{border-color:#34343D;color:#C9C9CF}
+.wkh5-st[aria-pressed="true"]{border-color:rgba(200,255,61,.45);background:rgba(26,26,32,.9);color:#F4F4F0}.wkh5-st[aria-pressed="true"] b{color:#C8FF3D}
+.wkh6{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.wkh6-eb{display:inline-flex;align-items:center;gap:14px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C8FF3D}
+.wkh6-eb:before,.wkh6-eb:after{content:"";width:36px;height:1px;background:linear-gradient(90deg,rgba(200,255,61,0),rgba(200,255,61,.7))}.wkh6-eb:after{transform:scaleX(-1)}
+.wkh6-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;margin-top:6px;border-radius:999px;border:1px solid #26262D;background:rgba(14,14,18,.8)}
+.wkh6-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:999px;background:#C8FF3D;box-shadow:0 6px 24px rgba(200,255,61,.25);transform:translateX(calc(var(--i, 0) * 100%));transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.wkh6-b{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:118px;height:46px;padding:0 20px;border:0;border-radius:999px;background:none;color:#B4B4BC;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .3s}
+.wkh6-b b{font:600 11px 'Space Grotesk',sans-serif;color:#5C5C66;transition:color .3s}
+.wkh6-b[aria-pressed="true"]{color:#0B0B0E}.wkh6-b[aria-pressed="true"] b{color:rgba(11,11,14,.55)}
+.wkh4p{grid-template-columns:1fr;gap:18px;padding-bottom:22px}.wkh4p .wkh4-t{font-size:48px}.wkh4p .wkh4-t sup{font-size:14px;top:4px}.wkh4p .wkh4-sub{font-size:15px}.wkh4p .wkh4-tabs{gap:20px}
+.wkh5p{grid-template-columns:1fr;gap:20px;padding-bottom:22px}.wkh5p .wkh4-t{font-size:46px}.wkh5p .wkh4-sub{font-size:15px}
+.wkh5p .wkh5-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wkh5p .wkh5-st{min-width:0;padding:12px 12px 10px;border-radius:14px}.wkh5p .wkh5-st b{font-size:28px}.wkh5p .wkh5-st span{font-size:11.5px}
+.wkh6p{gap:16px}.wkh6p .wkh-t{font-size:48px}.wkh6p .wkh-sub{font-size:15px}.wkh6p .wkh6-b{min-width:0;height:42px;padding:0 12px;font-size:14px}.wkh6p .wkh6-seg{width:100%;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.wkh6-ind,.wkh4-tab:after{transition:none}}
+
 /* project list styles (L0 current · L1 Index · L2 Cards · L3 Case study) */
 .wl-col{min-width:0}
 .wl-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}
@@ -383,7 +420,7 @@ html{scroll-behavior:smooth}
 
 body{margin:0;background:#09090B}
 a{color:#F4F4F0}a:hover{color:#C8FF3D}
-.f1{background-image:url(assets/img/anon-full.jpg)}.f2{background-image:url(assets/img/tno-full.jpg)}.m1{background-image:url(assets/img/anon-mfull.jpg)}.m2{background-image:url(assets/img/tno-mfull.jpg)}.f3{background-image:url(assets/img/osthir-desk-poster.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(assets/img/osthir-mob-poster.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(assets/img/nasta-desk-poster.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(assets/img/nasta-mob-poster.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
+.f1{background-image:url(assets/img/anon-full.jpg)}.f2{background-image:url(assets/img/tno-full.jpg)}.m1{background-image:url(assets/img/anon-mfull.jpg)}.m2{background-image:url(assets/img/tno-mfull.jpg)}.f3{background-image:url(assets/img/osthir-desk-v2.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m3{background-image:url(assets/img/osthir-mob-v2.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}.f4{background-image:url(assets/img/nasta-desk-v2.jpg);background-size:cover !important;background-position:50% 50% !important;animation:none !important}.m4{background-image:url(assets/img/nasta-mob-v2.jpg);background-size:cover !important;background-position:50% 0 !important;animation:none !important}
 .full{background-size:100% auto;background-position:50% 0%;background-repeat:no-repeat;background-color:#141419;transition:background-position 1.2s cubic-bezier(.16,1,.3,1)}.full.go,.full.auto{animation:pan 11s ease-in-out .2s infinite alternate}@keyframes pan{from{background-position:50% 0%}to{background-position:50% 100%}}
 .swap{animation:swap .6s cubic-bezier(.16,1,.3,1) both}@keyframes swap{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .rise{animation:rise .9s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -620,6 +657,43 @@ html{scroll-behavior:smooth}
 .wxp .wx-open{left:18px;right:18px;bottom:18px}
 .wxp:focus .wx-open,.wxp:focus-within .wx-open,.wxp-list:not(:focus-within) .wxp:first-child .wx-open{opacity:1;transform:none;transition-delay:.2s;pointer-events:auto}
 .wxp .wx-open .wb-t{font-size:26px}
+
+/* Work header styles 4 · Editorial split, 5 · Stats, 6 · Sliding switch */
+.wkh4{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh4-l{display:flex;flex-direction:column;gap:18px}
+.wkh4-eb{display:inline-flex;align-items:center;gap:12px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A8A93}
+.wkh4-eb i{width:28px;height:2px;border-radius:2px;background:#C8FF3D}
+.wkh4-t{margin:0;font:700 84px/.95 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.05em;color:#F4F4F0}
+.wkh4-t em{font-style:normal;color:#C8FF3D}
+.wkh4-t sup{font:600 20px 'Space Grotesk',sans-serif;letter-spacing:0;color:#6A6A74;vertical-align:top;margin-left:10px;position:relative;top:8px}
+.wkh4-r{display:flex;flex-direction:column;gap:22px;padding-bottom:6px}
+.wkh4-sub{margin:0;max-width:400px;font:400 16px/1.6 Inter,'Hind Siliguri',sans-serif;color:#9A9AA3}
+.wkh4-tabs{display:flex;gap:26px}
+.wkh4-tab{position:relative;display:inline-flex;align-items:baseline;gap:7px;padding:0 0 8px;border:0;background:none;color:#7A7A84;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .25s}
+.wkh4-tab b{font:600 11px 'Space Grotesk',sans-serif;color:#4A4A54}
+.wkh4-tab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#C8FF3D;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wkh4-tab:hover{color:#D8D8DE}.wkh4-tab[aria-pressed="true"]{color:#F4F4F0}.wkh4-tab[aria-pressed="true"] b{color:#C8FF3D}.wkh4-tab[aria-pressed="true"]:after{transform:none}
+.wkh5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh5-l{display:flex;flex-direction:column;gap:18px}.wkh5 .wkh4-t{font-size:76px}
+.wkh5-stats{display:flex;gap:10px}
+.wkh5-st{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:132px;padding:16px 18px 14px;border:1px solid #24242B;border-radius:16px;background:rgba(20,20,25,.6);color:#7A7A84;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,color .25s}
+.wkh5-st b{font:600 40px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#5C5C66;transition:color .25s}
+.wkh5-st span{font:500 13px Inter,'Hind Siliguri',sans-serif}
+.wkh5-st:hover{border-color:#34343D;color:#C9C9CF}
+.wkh5-st[aria-pressed="true"]{border-color:rgba(200,255,61,.45);background:rgba(26,26,32,.9);color:#F4F4F0}.wkh5-st[aria-pressed="true"] b{color:#C8FF3D}
+.wkh6{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.wkh6-eb{display:inline-flex;align-items:center;gap:14px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C8FF3D}
+.wkh6-eb:before,.wkh6-eb:after{content:"";width:36px;height:1px;background:linear-gradient(90deg,rgba(200,255,61,0),rgba(200,255,61,.7))}.wkh6-eb:after{transform:scaleX(-1)}
+.wkh6-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;margin-top:6px;border-radius:999px;border:1px solid #26262D;background:rgba(14,14,18,.8)}
+.wkh6-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:999px;background:#C8FF3D;box-shadow:0 6px 24px rgba(200,255,61,.25);transform:translateX(calc(var(--i, 0) * 100%));transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.wkh6-b{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:118px;height:46px;padding:0 20px;border:0;border-radius:999px;background:none;color:#B4B4BC;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .3s}
+.wkh6-b b{font:600 11px 'Space Grotesk',sans-serif;color:#5C5C66;transition:color .3s}
+.wkh6-b[aria-pressed="true"]{color:#0B0B0E}.wkh6-b[aria-pressed="true"] b{color:rgba(11,11,14,.55)}
+.wkh4p{grid-template-columns:1fr;gap:18px;padding-bottom:22px}.wkh4p .wkh4-t{font-size:48px}.wkh4p .wkh4-t sup{font-size:14px;top:4px}.wkh4p .wkh4-sub{font-size:15px}.wkh4p .wkh4-tabs{gap:20px}
+.wkh5p{grid-template-columns:1fr;gap:20px;padding-bottom:22px}.wkh5p .wkh4-t{font-size:46px}.wkh5p .wkh4-sub{font-size:15px}
+.wkh5p .wkh5-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wkh5p .wkh5-st{min-width:0;padding:12px 12px 10px;border-radius:14px}.wkh5p .wkh5-st b{font-size:28px}.wkh5p .wkh5-st span{font-size:11.5px}
+.wkh6p{gap:16px}.wkh6p .wkh-t{font-size:48px}.wkh6p .wkh-sub{font-size:15px}.wkh6p .wkh6-b{min-width:0;height:42px;padding:0 12px;font-size:14px}.wkh6p .wkh6-seg{width:100%;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.wkh6-ind,.wkh4-tab:after{transition:none}}
 
 /* project list styles (L0 current · L1 Index · L2 Cards · L3 Case study) */
 .wl-col{min-width:0}
@@ -1805,7 +1879,7 @@ void main(){
   wkVals(work, bn, st) {
     const L = (en, b) => (bn ? b : en);
     let wv = st.wv; try { if (wv === undefined) wv = window.__webboWv; } catch (e) {} if (wv === undefined) wv = 6;
-    const VID = { f3: 'assets/img/osthir-desk.mp4', m3: 'assets/img/osthir-mob.mp4', f4: 'assets/img/nasta-desk.mp4', m4: 'assets/img/nasta-mob.mp4' };
+    const VID = { f3: 'assets/img/osthir-desk-v2.mp4', m3: 'assets/img/osthir-mob-v2.mp4', f4: 'assets/img/nasta-desk-v2.mp4', m4: 'assets/img/nasta-mob-v2.mp4' };
     const CAT = { '01': L('Creator', 'ক্রিয়েটর'), '02': L('Event', 'ইভেন্ট'), '03': L('Online shop', 'অনলাইন শপ'), '04': L('Café', 'ক্যাফে') };
     const items = (work || []).map((p, k) => {
       const live = !!p.real && !!p.link, priv = !!p.real && !p.link, open = !!p.href && p.href !== '#work' && !priv;
@@ -1822,14 +1896,16 @@ void main(){
     const n = items.length || 1, wt = Math.min(st.wt || 0, n - 1);
     items.forEach((it, k) => { it.seg = k < wt ? 'done' : (k === wt ? 'on' : ''); it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); setTimeout(() => this.wkVids && this.wkVids(), 40); }; });
     const CNT = [4, 2, 2];
-    const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0') }));
+    const SL = [L('All projects', 'সব প্রজেক্ট'), L('Live sites', 'লাইভ সাইট'), L('Concept demos', 'কনসেপ্ট ডেমো')];
+    const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0'), sl: SL[i] || f.label }));
+    const fIdx = String(Math.max(0, filters.findIndex((f) => f.on === true || f.on === 'true')));
     let wl = st.wkLs; try { if (wl === undefined) wl = window.__webboWl; } catch (e) {} if (wl === undefined) wl = 3;
     const go = (d) => { this.wkLast = Date.now(); this.setState({ wt: ((st.wt || 0) + d + n) % n }); setTimeout(() => this.wkVids && this.wkVids(), 40); };
     return { l0: wl === 0, l1: wl === 1, l2: wl === 2, l3: wl === 3, curN: String(wt + 1).padStart(2, '0'), totN: String(n).padStart(2, '0'),
       prev: () => go(-1), next: () => go(1), prevL: L('Previous project', 'আগের প্রজেক্ট'), nextL: L('Next project', 'পরের প্রজেক্ট'),
       lType: L('Type', 'ধরন'), lStatus: L('Status', 'অবস্থা'), lInside: L("What's inside", 'ভেতরে যা আছে'),
       v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
-      h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, filters, total: String(CNT[0]).padStart(2, '0'),
+      h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, h4: wh === 4, h5: wh === 5, h6: wh === 6, fIdx, filters, total: String(CNT[0]).padStart(2, '0'),
       titleA: L('Selected', 'বাছাই করা'), titleB: L('work', 'কাজ'), sub: L('Live sites for real clients, and concept demos that show what we can build.', 'আসল ক্লায়েন্টদের লাইভ সাইট, আর আমরা কী বানাতে পারি তা দেখাতে কনসেপ্ট ডেমো।'),
       still: st.wkH ? 'still' : '', hold: () => { this.wkHold = true; this.setState({ wkH: true }); }, free: () => { this.wkHold = false; this.wkLast = Date.now(); this.setState({ wkH: false }); },
       follow: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); const f = el.querySelector('.wi-float'); if (!f || !r.width) return;
