@@ -5,9 +5,9 @@ WV picks which one the site shows; a preview page can switch with the 'webbo-wv'
 import re
 
 OUT = '/home/claude/webbo-canvas/project/'
-WV = 6  # which Work layout the site shows (0 = the old grid, 6 = Showcase)
-WH = 3  # which Work header the site shows (0 = the old one, 3 = Centered)
 import os as _os
+WV = 6  # which Work layout the site shows (0 = the old grid, 6 = Showcase)
+WH = int(_os.environ.get('WH', '10'))  # which Work header the site shows (0 old, 3 Centered, 4 Editorial split, 5 Stats, 6 Sliding switch, 7 Big number, 8 Marquee, 9 Status dots, 10 Folder tabs)
 WL = int(_os.environ.get('WL', '3'))  # live: 3 (Case study) · project list style in the Showcase: 0 current · 1 Index · 2 Cards · 3 Case study
 PRUNE = _os.environ.get('PRUNE', '1') == '1'  # drop the layouts and headers that weren't picked (0 keeps them all for a preview)
 
@@ -199,6 +199,87 @@ CSS = r'''
 .wxp .wx-open{left:18px;right:18px;bottom:18px}
 .wxp:focus .wx-open,.wxp:focus-within .wx-open,.wxp-list:not(:focus-within) .wxp:first-child .wx-open{opacity:1;transform:none;transition-delay:.2s;pointer-events:auto}
 .wxp .wx-open .wb-t{font-size:26px}
+
+/* Work header styles 4 · Editorial split, 5 · Stats, 6 · Sliding switch */
+.wkh4{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh4-l{display:flex;flex-direction:column;gap:18px}
+.wkh4-eb{display:inline-flex;align-items:center;gap:12px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A8A93}
+.wkh4-eb i{width:28px;height:2px;border-radius:2px;background:#C8FF3D}
+.wkh4-t{margin:0;font:700 84px/.95 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.05em;color:#F4F4F0}
+.wkh4-t em{font-style:normal;color:#C8FF3D}
+.wkh4-t sup{font:600 20px 'Space Grotesk',sans-serif;letter-spacing:0;color:#6A6A74;vertical-align:top;margin-left:10px;position:relative;top:8px}
+.wkh4-r{display:flex;flex-direction:column;gap:22px;padding-bottom:6px}
+.wkh4-sub{margin:0;max-width:400px;font:400 16px/1.6 Inter,'Hind Siliguri',sans-serif;color:#9A9AA3}
+.wkh4-tabs{display:flex;gap:26px}
+.wkh4-tab{position:relative;display:inline-flex;align-items:baseline;gap:7px;padding:0 0 8px;border:0;background:none;color:#7A7A84;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .25s}
+.wkh4-tab b{font:600 11px 'Space Grotesk',sans-serif;color:#4A4A54}
+.wkh4-tab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#C8FF3D;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.wkh4-tab:hover{color:#D8D8DE}.wkh4-tab[aria-pressed="true"]{color:#F4F4F0}.wkh4-tab[aria-pressed="true"] b{color:#C8FF3D}.wkh4-tab[aria-pressed="true"]:after{transform:none}
+.wkh5{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh5-l{display:flex;flex-direction:column;gap:18px}.wkh5 .wkh4-t{font-size:76px}
+.wkh5-stats{display:flex;gap:10px}
+.wkh5-st{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:132px;padding:16px 18px 14px;border:1px solid #24242B;border-radius:16px;background:rgba(20,20,25,.6);color:#7A7A84;cursor:pointer;text-align:left;transition:border-color .25s,background .25s,color .25s}
+.wkh5-st b{font:600 40px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#5C5C66;transition:color .25s}
+.wkh5-st span{font:500 13px Inter,'Hind Siliguri',sans-serif}
+.wkh5-st:hover{border-color:#34343D;color:#C9C9CF}
+.wkh5-st[aria-pressed="true"]{border-color:rgba(200,255,61,.45);background:rgba(26,26,32,.9);color:#F4F4F0}.wkh5-st[aria-pressed="true"] b{color:#C8FF3D}
+.wkh6{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.wkh6-eb{display:inline-flex;align-items:center;gap:14px;font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C8FF3D}
+.wkh6-eb:before,.wkh6-eb:after{content:"";width:36px;height:1px;background:linear-gradient(90deg,rgba(200,255,61,0),rgba(200,255,61,.7))}.wkh6-eb:after{transform:scaleX(-1)}
+.wkh6-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;margin-top:6px;border-radius:999px;border:1px solid #26262D;background:rgba(14,14,18,.8)}
+.wkh6-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:999px;background:#C8FF3D;box-shadow:0 6px 24px rgba(200,255,61,.25);transform:translateX(calc(var(--i, 0) * 100%));transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.wkh6-b{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:118px;height:46px;padding:0 20px;border:0;border-radius:999px;background:none;color:#B4B4BC;font:600 15px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .3s}
+.wkh6-b b{font:600 11px 'Space Grotesk',sans-serif;color:#5C5C66;transition:color .3s}
+.wkh6-b[aria-pressed="true"]{color:#0B0B0E}.wkh6-b[aria-pressed="true"] b{color:rgba(11,11,14,.55)}
+.wkh4p{grid-template-columns:1fr;gap:18px;padding-bottom:22px}.wkh4p .wkh4-t{font-size:48px}.wkh4p .wkh4-t sup{font-size:14px;top:4px}.wkh4p .wkh4-sub{font-size:15px}.wkh4p .wkh4-tabs{gap:20px}
+.wkh5p{grid-template-columns:1fr;gap:20px;padding-bottom:22px}.wkh5p .wkh4-t{font-size:46px}.wkh5p .wkh4-sub{font-size:15px}
+.wkh5p .wkh5-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.wkh5p .wkh5-st{min-width:0;padding:12px 12px 10px;border-radius:14px}.wkh5p .wkh5-st b{font-size:28px}.wkh5p .wkh5-st span{font-size:11.5px}
+.wkh6p{gap:16px}.wkh6p .wkh-t{font-size:48px}.wkh6p .wkh-sub{font-size:15px}.wkh6p .wkh6-b{min-width:0;height:42px;padding:0 12px;font-size:14px}.wkh6p .wkh6-seg{width:100%;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.wkh6-ind,.wkh4-tab:after{transition:none}}
+/* Work header styles 7 · Big number, 8 · Marquee, 9 · Status dots, 10 · Folder tabs */
+.wkh7{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 40px;align-items:end;padding-bottom:30px;border-bottom:1px solid #26262D}
+.wkh7-l{display:flex;flex-direction:column;gap:22px}
+.wkh7-t{margin:0;font:700 108px/.88 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.058em;color:#F4F4F0}
+.wkh7-t em{display:block;font-style:normal;color:#C8FF3D}
+.wkh7-n{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.wkh7-n b{font:700 176px/.78 'Space Grotesk',sans-serif;letter-spacing:-.065em;color:transparent;-webkit-text-stroke:1.5px rgba(200,255,61,.75)}
+.wkh7-n span{font:600 12px Inter,'Hind Siliguri',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8A8A93}
+.wkh7-b{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.wkh8{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.wkh8-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wkh8-m{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.wkh8-k{display:flex;width:max-content;animation:wkh8 46s linear infinite}
+.wkh8-k span{flex:none;display:inline-flex;align-items:center;gap:44px;padding-right:44px;font:700 118px/1.05 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,240,.34);white-space:nowrap}
+.wkh8-k span em{font-style:normal;color:#C8FF3D;-webkit-text-stroke:0}
+.wkh8-k span i{width:20px;height:20px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 28px rgba(200,255,61,.55)}
+@keyframes wkh8{to{transform:translateX(-50%)}}
+.wkh9{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-bottom:28px;border-bottom:1px solid #26262D}
+.wkh9-l{display:flex;flex-direction:column;gap:16px}
+.wkh9-t{margin:0;display:flex;align-items:center;gap:18px;font:700 68px/1 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.048em;color:#F4F4F0}
+.wkh9-t:before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 7px rgba(200,255,61,.14),0 0 26px rgba(200,255,61,.65)}
+.wkh9-t em{font-style:normal;color:#C8FF3D}
+.wkh9-f{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.wkh9-c{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:13px;border:1px solid #26262D;background:rgba(20,20,25,.6);color:#B4B4BC;font:600 14.5px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+.wkh9-c i{width:9px;height:9px;border-radius:50%;background:var(--d,#F4F4F0);box-shadow:0 0 10px var(--d,#F4F4F0)}
+.wkh9-c b{font:600 11px 'Space Grotesk',sans-serif;color:#5C5C66}
+.wkh9-c:nth-child(1){--d:#F4F4F0}.wkh9-c:nth-child(2){--d:#4ADE80}.wkh9-c:nth-child(3){--d:#FFB020}
+.wkh9-c:hover{border-color:#3A3A44;color:#E4E4E8}
+.wkh9-c[aria-pressed="true"]{border-color:rgba(200,255,61,.5);background:#17171C;color:#F4F4F0}.wkh9-c[aria-pressed="true"] b{color:#C8FF3D}
+.wkh10{display:flex;flex-direction:column;gap:30px}
+.wkh10-top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.wkh10-l{display:flex;flex-direction:column;gap:18px}
+.wkh10-t{margin:0;font:700 76px/.95 'Space Grotesk','Hind Siliguri',sans-serif;letter-spacing:-.05em;color:#F4F4F0}
+.wkh10-t em{font-style:normal;color:#C8FF3D}
+.wkh10-tabs{display:flex;gap:6px;padding-left:8px;border-bottom:1px solid #26262D}
+.wkh10-tab{position:relative;display:inline-flex;align-items:center;gap:10px;height:50px;margin-bottom:-1px;padding:0 26px;border:1px solid transparent;border-bottom:0;border-radius:14px 14px 0 0;background:none;color:#7A7A84;font:600 15.5px 'Space Grotesk','Hind Siliguri',sans-serif;cursor:pointer;transition:color .25s,background .25s}
+.wkh10-tab b{font:600 11px 'Space Grotesk',sans-serif;color:#4A4A54}
+.wkh10-tab:hover{color:#D8D8DE;background:rgba(20,20,25,.55)}
+.wkh10-tab[aria-pressed="true"]{color:#F4F4F0;background:#0B0B0E;border-color:#26262D;box-shadow:inset 0 2px 0 #C8FF3D}.wkh10-tab[aria-pressed="true"] b{color:#C8FF3D}
+.wkh7p{grid-template-columns:1fr;gap:20px;padding-bottom:22px}.wkh7p .wkh7-t{font-size:60px}.wkh7p .wkh7-t em{display:inline}.wkh7p .wkh7-n{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}.wkh7p .wkh7-n b{font-size:84px}.wkh7p .wkh7-b{flex-direction:column;align-items:stretch;gap:18px}
+.wkh8p{gap:18px}.wkh8p .wkh8-k span{font-size:60px;gap:26px;padding-right:26px}.wkh8p .wkh8-k span i{width:12px;height:12px}
+.wkh9p{flex-direction:column;align-items:stretch;gap:20px;padding-bottom:22px}.wkh9p .wkh9-t{font-size:46px;gap:14px}.wkh9p .wkh9-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}.wkh9p .wkh9-c{height:42px;padding:0 8px;gap:7px;font-size:13px;justify-content:center;border-radius:12px}
+.wkh10p{gap:22px}.wkh10p .wkh10-top{flex-direction:column;align-items:flex-start;gap:16px}.wkh10p .wkh10-t{font-size:50px}.wkh10p .wkh10-tabs{padding-left:0}.wkh10p .wkh10-tab{flex:1;justify-content:center;padding:0 6px;gap:6px;height:46px;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.wkh8-k{animation:none}}
 
 /* project list styles (L0 current · L1 Index · L2 Cards · L3 Case study) */
 .wl-col{min-width:0}
@@ -428,7 +509,11 @@ PHONE += (
     '</div></sc-if>\n'
 )
 HDR_D = '<sc-if value="{{ wk.h1 }}" hint-placeholder-val="{{ false }}"><div class="wkh"><div style="display: flex; flex-direction: column; gap: 18px"><span class="wkh-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh-t">{{t.workTitle}}<sup>({{wk.total}})</sup></h2></div><div class="wkh-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h2 }}" hint-placeholder-val="{{ false }}"><div class="wkh" style="align-items: flex-end"><div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.workEyebrow}}</span><h2 class="wkh-t" style="font-size: 76px">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start"><p class="wkh-sub">{{wk.sub}}</p><div class="wkh-pills" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh-pill" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></div></sc-if>\n<sc-if value="{{ wk.h3 }}" hint-placeholder-val="{{ false }}"><div class="wkh wkh-c"><span class="wkh-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub" style="margin-top: -4px">{{wk.sub}}</p><div class="wkh-seg" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
+HDR_D += '<sc-if value="{{ wk.h4 }}" hint-placeholder-val="{{ false }}"><div class="wkh4"><div class="wkh4-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh4-t">{{wk.titleA}} <em>{{wk.titleB}}</em><sup>({{wk.total}})</sup></h2></div><div class="wkh4-r"><p class="wkh4-sub">{{wk.sub}}</p><div class="wkh4-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh4-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></div></sc-if>\n<sc-if value="{{ wk.h5 }}" hint-placeholder-val="{{ false }}"><div class="wkh5"><div class="wkh5-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh4-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh5-stats" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh5-st" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.count}}</b><span>{{f.sl}}</span></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h6 }}" hint-placeholder-val="{{ false }}"><div class="wkh6"><span class="wkh6-eb">{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub">{{wk.sub}}</p><div class="wkh6-seg" role="group" aria-label="Filter projects" style="--i: {{wk.fIdx}}"><span class="wkh6-ind" aria-hidden="true"></span><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh6-b" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
+HDR_D += '<sc-if value="{{ wk.h7 }}" hint-placeholder-val="{{ false }}"><div class="wkh7"><div class="wkh7-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh7-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><div class="wkh7-n" aria-hidden="true"><b>{{wk.total}}</b><span>{{wk.projLabel}}</span></div><div class="wkh7-b"><p class="wkh4-sub">{{wk.sub}}</p><div class="wkh4-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh4-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></div></sc-if>\n<sc-if value="{{ wk.h8 }}" hint-placeholder-val="{{ false }}"><div class="wkh8"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh8-h">{{wk.titleA}} {{wk.titleB}}</h2><div class="wkh8-m" aria-hidden="true"><div class="wkh8-k"><span>{{wk.titleA}} <em>{{wk.titleB}}</em> <i></i> {{wk.titleA}} <em>{{wk.titleB}}</em> <i></i></span><span>{{wk.titleA}} <em>{{wk.titleB}}</em> <i></i> {{wk.titleA}} <em>{{wk.titleB}}</em> <i></i></span></div></div><p class="wkh-sub">{{wk.sub}}</p><div class="wkh-seg" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h9 }}" hint-placeholder-val="{{ false }}"><div class="wkh9"><div class="wkh9-l"><h2 class="wkh9-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh9-f" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh9-c" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><i></i>{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h10 }}" hint-placeholder-val="{{ false }}"><div class="wkh10"><div class="wkh10-top"><div class="wkh10-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh10-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh10-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh10-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
 HDR_P = '<sc-if value="{{ wk.h1 }}" hint-placeholder-val="{{ false }}"><div class="wkhp"><span class="wkh-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh-t">{{t.workTitle}}<sup>({{wk.total}})</sup></h2><div class="wkh-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h2 }}" hint-placeholder-val="{{ false }}"><div class="wkhp"><span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub">{{wk.sub}}</p><div class="wkh-pills" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh-pill" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h3 }}" hint-placeholder-val="{{ false }}"><div class="wkhp wkh-c"><span class="wkh-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub">{{wk.sub}}</p><div class="wkh-seg" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
+HDR_P += '<sc-if value="{{ wk.h4 }}" hint-placeholder-val="{{ false }}"><div class="wkh4 wkh4p"><div class="wkh4-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh4-t">{{wk.titleA}} <em>{{wk.titleB}}</em><sup>({{wk.total}})</sup></h2></div><div class="wkh4-r"><p class="wkh4-sub">{{wk.sub}}</p><div class="wkh4-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh4-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></div></sc-if>\n<sc-if value="{{ wk.h5 }}" hint-placeholder-val="{{ false }}"><div class="wkh5 wkh5p"><div class="wkh5-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh4-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh5-stats" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh5-st" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.count}}</b><span>{{f.sl}}</span></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h6 }}" hint-placeholder-val="{{ false }}"><div class="wkh6 wkh6p"><span class="wkh6-eb">{{t.workEyebrow}}</span><h2 class="wkh-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh-sub">{{wk.sub}}</p><div class="wkh6-seg" role="group" aria-label="Filter projects" style="--i: {{wk.fIdx}}"><span class="wkh6-ind" aria-hidden="true"></span><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh6-b" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
+HDR_P += '<sc-if value="{{ wk.h7 }}" hint-placeholder-val="{{ false }}"><div class="wkh7 wkh7p"><div class="wkh7-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh7-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><div class="wkh7-n" aria-hidden="true"><b>{{wk.total}}</b><span>{{wk.projLabel}}</span></div><div class="wkh7-b"><p class="wkh4-sub">{{wk.sub}}</p><div class="wkh4-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh4-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></div></sc-if>\n<sc-if value="{{ wk.h8 }}" hint-placeholder-val="{{ false }}"><div class="wkh8 wkh8p"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh8-h">{{wk.titleA}} {{wk.titleB}}</h2><div class="wkh8-m" aria-hidden="true"><div class="wkh8-k"><span>{{wk.titleA}} <em>{{wk.titleB}}</em> <i></i> {{wk.titleA}} <em>{{wk.titleB}}</em> <i></i></span><span>{{wk.titleA}} <em>{{wk.titleB}}</em> <i></i> {{wk.titleA}} <em>{{wk.titleB}}</em> <i></i></span></div></div><p class="wkh-sub">{{wk.sub}}</p><div class="wkh-seg" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h9 }}" hint-placeholder-val="{{ false }}"><div class="wkh9 wkh9p"><div class="wkh9-l"><h2 class="wkh9-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh9-f" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh9-c" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><i></i>{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n<sc-if value="{{ wk.h10 }}" hint-placeholder-val="{{ false }}"><div class="wkh10 wkh10p"><div class="wkh10-top"><div class="wkh10-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh10-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh10-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh10-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>\n'
 
 JS = r'''
   wkVals(work, bn, st) {
@@ -451,14 +536,16 @@ JS = r'''
     const n = items.length || 1, wt = Math.min(st.wt || 0, n - 1);
     items.forEach((it, k) => { it.seg = k < wt ? 'done' : (k === wt ? 'on' : ''); it.tOn = k === wt ? 'on' : ''; it.tPressed = k === wt ? 'true' : 'false'; it.tShow = k === wt; it.pick = () => { this.wkLast = Date.now(); this.setState({ wt: k }); setTimeout(() => this.wkVids && this.wkVids(), 40); }; });
     const CNT = __CNT__;
-    const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0') }));
+    const SL = [L('All projects', 'সব প্রজেক্ট'), L('Live sites', 'লাইভ সাইট'), L('Concept demos', 'কনসেপ্ট ডেমো')];
+    const filters = (this.wkFilters || []).map((f, i) => Object.assign({}, f, { count: String(CNT[i] || 0).padStart(2, '0'), sl: SL[i] || f.label }));
+    const fIdx = String(Math.max(0, filters.findIndex((f) => f.on === true || f.on === 'true')));
     let wl = st.wkLs; try { if (wl === undefined) wl = window.__webboWl; } catch (e) {} if (wl === undefined) wl = __WL__;
     const go = (d) => { this.wkLast = Date.now(); this.setState({ wt: ((st.wt || 0) + d + n) % n }); setTimeout(() => this.wkVids && this.wkVids(), 40); };
     return { l0: wl === 0, l1: wl === 1, l2: wl === 2, l3: wl === 3, curN: String(wt + 1).padStart(2, '0'), totN: String(n).padStart(2, '0'),
       prev: () => go(-1), next: () => go(1), prevL: L('Previous project', 'আগের প্রজেক্ট'), nextL: L('Next project', 'পরের প্রজেক্ট'),
       lType: L('Type', 'ধরন'), lStatus: L('Status', 'অবস্থা'), lInside: L("What's inside", 'ভেতরে যা আছে'),
       v0: wv === 0, v1: wv === 1, v2: wv === 2, v3: wv === 3, v4: wv === 4, v5: wv === 5, v6: wv === 6, items, n,
-      h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, filters, total: String(CNT[0]).padStart(2, '0'),
+      h0: wh === 0, h1: wh === 1, h2: wh === 2, h3: wh === 3, h4: wh === 4, h5: wh === 5, h6: wh === 6, h7: wh === 7, h8: wh === 8, h9: wh === 9, h10: wh === 10, projLabel: L('Projects', 'প্রজেক্ট'), fIdx, filters, total: String(CNT[0]).padStart(2, '0'),
       titleA: L('Selected', 'বাছাই করা'), titleB: L('work', 'কাজ'), sub: L('Live sites for real clients, and concept demos that show what we can build.', 'আসল ক্লায়েন্টদের লাইভ সাইট, আর আমরা কী বানাতে পারি তা দেখাতে কনসেপ্ট ডেমো।'),
       still: st.wkH ? 'still' : '', hold: () => { this.wkHold = true; this.setState({ wkH: true }); }, free: () => { this.wkHold = false; this.wkLast = Date.now(); this.setState({ wkH: false }); },
       follow: (e) => { const el = e.currentTarget, r = el.getBoundingClientRect(); const f = el.querySelector('.wi-float'); if (!f || !r.width) return;
@@ -521,8 +608,8 @@ def drop_block(t, key):
 def prune(sec):
     for k in range(7):
         if k != WV: sec = drop_block(sec, 'wk.v%d' % k)
-    for k in range(4):
-        if k != WH: sec = drop_block(sec, 'wk.h%d' % k)
+    for k in range(11):
+        if k != WH and _os.environ.get('KEEP_H') != '1': sec = drop_block(sec, 'wk.h%d' % k)
     for k in range(4):
         if k != WL and _os.environ.get('KEEP_L') != '1': sec = drop_block(sec, 'wk.l%d' % k)
     return sec
