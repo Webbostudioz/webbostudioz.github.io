@@ -132,3 +132,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - legal.py: "Who we are", timeline and privacy form text now cover software, social media and events; last-updated date 10 Dec 2026.
 - build.py: tab title "Webbo — Digital Studio, Dhaka", new meta description and share text; og.png regenerated (make_og.py, N5 Switch logo).
 - Open for the owner to confirm: the free preview promise for software / social / events, and "FREE, NO COMMITMENT".
+- FAQ: added software, social media and event questions (wording.py).
