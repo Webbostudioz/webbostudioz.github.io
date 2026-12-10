@@ -1477,7 +1477,7 @@ class HomeComp extends DCLogic {
         + '<div class="hint" id="hint" aria-live="polite">' + (on ? '' : S('↑ tap the switch', '↑ সুইচটা টিপুন')) + '</div>'
         + '<div class="acts">' + btn('', WA, ICO.wa, S('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'), S('Say hello', 'হ্যালো বলুন'), ' target="_blank" rel="noopener"')
         + '<a class="b g" id="ask" href="#mockup"' + (on ? '' : ' tabindex="-1" aria-disabled="true"') + '>' + ICO.go + '<span class="t"><i>' + S('Tell us what you need', 'কী দরকার জানান') + '</i><i>' + S('Start your project', 'প্রজেক্ট শুরু করুন') + '</i></span></a>'
-        + (IG ? btn('g', IG, ICO.ig, 'Instagram', S('Follow us', 'ফলো করুন'), ' target="_blank" rel="noopener"') : '') + '</div>'
+        + '</div>'
         + '<div class="sep"></div><div class="cols">' + brand + nav + con + leg + '</div>'
         + '<div class="bar"><span>© 2026 Webbo · ' + S('Dhaka', 'ঢাকা') + '</span><span class="r"><span class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="' + (bn ? '' : 'on') + '">EN</button><button type="button" data-l="bn" class="' + (bn ? 'on' : '') + '">বাং</button></span><a class="up" href="#top" aria-label="' + S('Back to top', 'উপরে যান') + '">' + ICO.up + '</a></span></div></div>';
       sh.getElementById('sw').addEventListener('click', toggle);
