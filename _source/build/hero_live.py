@@ -91,7 +91,7 @@ def css():
           '@keyframes hh-orbit{to{transform:rotate(360deg)}}'
           '.hh-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}.hh-actsp{flex-direction:column;align-items:stretch;gap:10px}'
           '.hh-ghost{position:relative;overflow:hidden;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:1px solid rgba(244,244,240,.22);background:rgba(14,14,18,.82);color:#F4F4F0;text-decoration:none;font-size:16px;font-weight:600;transition:border-color .3s,background .3s}'
-          '.hh-ghost:hover{border-color:#C8FF3D;color:#0B0B0E}.hh-ghost svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.hh-ghost:hover svg{transform:translateY(3px)}.hh-actsp .hh-ghost{min-height:58px;font-size:15px}'
+          '.hh-ghost:hover,.hh-ghost:focus-visible{border-color:#C8FF3D;color:#C8FF3D;background:rgba(200,255,61,.1)}.hh-ghost .hh-bf{display:none}.hh-ghost svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.hh-ghost:hover svg{transform:translateY(3px)}.hh-actsp .hh-ghost{min-height:58px;font-size:15px}'
           '.hh-url{margin-top:30px;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 16px;border-radius:999px;border:1px solid #2A2A33;background:rgba(14,14,18,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 15px Inter,sans-serif;color:#8A8A93;white-space:nowrap}'
           '.hh-urlp{margin-top:18px;align-self:stretch;font-size:14px;height:44px}.hh-urlt b{display:inline-block;color:#F4F4F0;font-weight:600}.hh-caret{display:inline-block;width:2px;height:18px;background:#C8FF3D;margin-left:-7px;animation:hh-caret 1s steps(1) infinite}@keyframes hh-caret{50%{opacity:0}}'
           '.hh-live{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(200,255,61,.12);color:#C8FF3D;font-size:12px;font-weight:600}.hh-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#C8FF3D;box-shadow:0 0 0 4px rgba(200,255,61,.18)}'
@@ -107,8 +107,8 @@ def css():
           '.hh-ar{display:inline-block;font-weight:600;transition:transform .45s cubic-bezier(.16,1,.3,1)}.hh-bx:hover .hh-lb .hh-ar{transform:translateX(4px)}'
           '.hh-bf{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}'
           '.hh-bf:before{content:"";position:absolute;left:-2%;right:-2%;bottom:-2%;height:0;border-radius:50% 50% 0 0/22% 22% 0 0;transition:height .55s cubic-bezier(.65,0,.25,1)}'
-          '.hh-cta .hh-bf:before{background:#F4F4F0}.hh-ghost .hh-bf:before{background:#C8FF3D}'
-          '.hh-bx:hover .hh-bf:before,.hh-bx:focus-visible .hh-bf:before{height:106%;border-radius:0}.hh-cta:active{transform:scale(.97)}'
+          '.hh-cta{background:transparent !important;transition:box-shadow .35s,color .3s,scale .3s cubic-bezier(.3,1.6,.5,1)}.hh-cta .hh-bf:before{background:#C8FF3D;left:0;right:0;bottom:0;height:104%;border-radius:0;transform:scale(1);transition:transform .45s cubic-bezier(.7,0,.2,1)}'
+          '.hh-cta:hover .hh-bf:before,.hh-cta:focus-visible .hh-bf:before{height:104%;border-radius:0;transform:scale(0)}.hh-cta:hover,.hh-cta:focus-visible{color:#C8FF3D !important;box-shadow:inset 0 0 0 2px #C8FF3D !important}.hh-bx{transition:scale .3s cubic-bezier(.3,1.6,.5,1)}.hh-bx:active{scale:.95}'
           '@media (prefers-reduced-motion: reduce){.hh-bt>span,.hh-bf:before,.hh-ar{transition:none}}'
           '.hh-fin #top,#top.hh-skip{clip-path:none !important}.hh-fin #top .hh-intro{display:none}.hh-fin .hh-bd,.hh-bd.hh-skip{display:none}'
           '@supports not (overflow:clip){.hh-rbox{vertical-align:-.2em}}'
@@ -292,8 +292,8 @@ JS = r'''
       cards: D.cards.map((c, i) => ({ ...c, n: CL[i][0], s: CL[i][1] })),
       pre: L('Need', ''), post: L('?', 'দরকার?'), postGap: bn ? '.22em' : '.02em', preD: bn ? 'none' : (ph ? 'block' : 'inline'), d0, d1, d2,
       eyebrow: L('DIGITAL STUDIO · DHAKA', 'ডিজিটাল স্টুডিও · ঢাকা'),
-      ctaA: L('Tell us what you need', 'আপনার দরকারটা বলুন'), ctaB: L('It\u2019s free to ask', 'জিজ্ঞেস করা ফ্রি'),
-      seeA: L('See our work', 'আমাদের কাজ দেখুন'), seeB: L('Worth a scroll', 'একবার দেখেই নিন'),
+      ctaA: L('Tell us what you need', 'আপনার দরকারটা বলুন'), ctaB: L('Start your project', 'প্রজেক্ট শুরু করুন'),
+      seeA: L('See our work', 'আমাদের কাজ দেখুন'), seeB: L('Browse projects', 'প্রজেক্ট দেখুন'),
       cy: D.cy,
       vA: hv !== 'B', vB: hv === 'B' || hv === 'D', vC: hv === 'C',
       actMt: (hv === 'B' || hv === 'D') ? '18px' : '40px', actMtP: (hv === 'B' || hv === 'D') ? '12px' : '22px',
@@ -326,6 +326,7 @@ JS = r'''
       if (!a || ev.defaultPrevented || ev.button > 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
       const href = a.getAttribute('href'); if (!href || href.length < 2) return;
       if (a.classList.contains('hh-cta')) this.hhSpark(ev.clientX || 0, ev.clientY || 0);
+      if (href === '#mockup' && this.fmOpen) { ev.preventDefault(); this.fmOpen(a); return; }
       if (this.hhGo(href.slice(1), href)) ev.preventDefault();
     };
     document.addEventListener('click', this.hhClick);

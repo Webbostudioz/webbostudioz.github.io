@@ -107,3 +107,9 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - The four corner cards were already removed (the logo comes out of the blast), so there was nothing to relabel.
 - Still website-biased and to do next: services list, process, FAQ, terms, footer, page title / OG text, the free-mockup form and the CTA target, the security section.
 - Hero repaint fix (10 Dec 2026): the entrance animation (`slam`) now ends with `filter:none` (it used to leave `blur(0)` on every headline word, a permanent filtered layer that repainted slowly on scroll back). When the intro ends, `hhStop` adds `hh-fin` to `<html>`, which hides the intro-only layers, the hero clip mask and the fixed star backdrop (same state returning visitors already get via `hh-skip`). The "See our work" button no longer uses a blurred backdrop. The word box is left-aligned and its width leads the roll; the roll travels ±70% so both words overlap mid-change.
+
+## 10 Dec 2026 - B4 buttons + slide-up form
+- New build step form_btn.py (after biz_slim, before build). Chain: hero_live work_alt intro_logo blackhole biz_slim form_btn build legal.
+- Button system classes are wz-* (wb-* already used by work cards). Invert style, Action hover wording EN/BN.
+- Old free-mockup form replaced by short #mockup section + slide-up sheet (fm-*). Every href="#mockup" opens it (hhClick hook + services CTA).
+- Main CSS is unwrapped in the built page, so desktop-only rules must carry their own @media (min-width:768px).
