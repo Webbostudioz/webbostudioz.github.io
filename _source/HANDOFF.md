@@ -126,3 +126,9 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - The "Ask about this" button opens the slide-up form with the matching service chip already ticked.
 - Heading: "One studio. Whatever you need to grow." Desktop now really breaks onto two lines (the old `<br>` never rendered; replaced with `.sr-br` and a width check in `srVals`).
 - `@property --n` is injected into document.head (not supported inside Shadow DOM) for the counting numbers; BN digits use `counter(n, bengali)`.
+
+## 10 Dec 2026 - Wording pass (no more "website only")
+- `_source/build/wording.py` (chain: ... services_tabs wording build legal): process steps, FAQ (new first question "Do you only build websites?"), FAQ intro, process total line.
+- legal.py: "Who we are", timeline and privacy form text now cover software, social media and events; last-updated date 10 Dec 2026.
+- build.py: tab title "Webbo — Digital Studio, Dhaka", new meta description and share text; og.png regenerated (make_og.py, N5 Switch logo).
+- Open for the owner to confirm: the free preview promise for software / social / events, and "FREE, NO COMMITMENT".

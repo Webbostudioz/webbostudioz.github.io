@@ -22,13 +22,13 @@ def split_props(css):
     for p in props: css=css.replace(p,'')
     return props, css
 SITE='https://webbostudioz.github.io/'
-OGT='Webbo — Web Design &amp; Development Studio'
-OGD='Fast, modern websites, designed and built to help businesses grow online.'
+OGT='Webbo — Digital Studio, Dhaka'
+OGD='Websites, software, social media and events, from one team in Dhaka.'
 OG=('<link rel="canonical" href="'+SITE+'">\n<link rel="apple-touch-icon" href="'+SITE+'assets/apple-touch-icon.png">\n'
     '<meta property="og:type" content="website">\n<meta property="og:site_name" content="Webbo">\n<meta property="og:url" content="'+SITE+'">\n'
     '<meta property="og:title" content="'+OGT+'">\n<meta property="og:description" content="'+OGD+'">\n'
     '<meta property="og:image" content="'+SITE+'assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-    '<meta property="og:image:alt" content="Webbo — Web design &amp; development studio">\n<meta property="og:locale" content="en_US">\n'
+    '<meta property="og:image:alt" content="Webbo — Digital studio in Dhaka">\n<meta property="og:locale" content="en_US">\n'
     '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+OGT+'">\n<meta name="twitter:description" content="'+OGD+'">\n'
     '<meta name="twitter:image" content="'+SITE+'assets/og.png">\n').replace('%','%%')
 def page(path, title, desc, variants, prefix):
@@ -56,7 +56,7 @@ def page(path, title, desc, variants, prefix):
     open(OUT+path,'w').write(html)
     print(path, len(html))
 
-page('index.html','Webbo — Web Design &amp; Development Studio','Webbo is a web design and development studio. We design and build fast, modern websites that help businesses grow online.',
+page('index.html','Webbo — Digital Studio, Dhaka','Webbo is a digital studio in Dhaka. We build websites and software, run social media and manage events for businesses and creators.',
      [('HomePhone.dc.html',PH,'HomeComp',False),('Main.dc.html',None,'HomeComp',True)],'')
 # the two demo sites are plain hand-built pages (React Bits style), kept in _source/demos
 import shutil

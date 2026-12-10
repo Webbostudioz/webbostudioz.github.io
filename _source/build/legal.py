@@ -1,6 +1,6 @@
 import os, html
 OUT = '/home/claude/webbo-site/'
-UPDATED = ('7 December 2026', '৭ ডিসেম্বর ২০২৬')
+UPDATED = ('10 December 2026', '১০ ডিসেম্বর ২০২৬')
 
 PAGES = {
  'terms': {
@@ -9,8 +9,8 @@ PAGES = {
             'Webbo-র সাথে কাজ কীভাবে হয়, এই শর্তাবলীতে তা বলা আছে। প্রতিটি প্রজেক্টের জন্য কাজ শুরুর আগে আলাদা লিখিত চুক্তি স্বাক্ষর হয়। এই শর্তাবলী আর চুক্তির মধ্যে কোনো পার্থক্য থাকলে স্বাক্ষরিত চুক্তিই প্রযোজ্য।'),
   'sections': [
    (('Who we are', 'আমরা কারা'),
-    ('Webbo is a web studio based in Dhaka, Bangladesh. We design and build websites, online stores and business systems. You can reach us on WhatsApp at +880 1998-076384 or by email at webbostudioz@yahoo.com.',
-     'Webbo ঢাকা, বাংলাদেশভিত্তিক একটি ওয়েব স্টুডিও। আমরা ওয়েবসাইট, অনলাইন স্টোর আর বিজনেস সিস্টেম ডিজাইন ও তৈরি করি। হোয়াটসঅ্যাপে +880 1998-076384 অথবা ইমেইলে webbostudioz@yahoo.com-এ যোগাযোগ করুন।')),
+    ('Webbo is a digital studio based in Dhaka, Bangladesh. We build websites, online stores and business software, run social media pages and manage events. You can reach us on WhatsApp at +880 1998-076384 or by email at webbostudioz@yahoo.com.',
+     'Webbo ঢাকা, বাংলাদেশভিত্তিক একটি ডিজিটাল স্টুডিও। আমরা ওয়েবসাইট, অনলাইন স্টোর আর বিজনেস সফটওয়্যার তৈরি করি, সোশ্যাল মিডিয়া পেজ চালাই এবং ইভেন্ট ম্যানেজ করি। হোয়াটসঅ্যাপে +880 1998-076384 অথবা ইমেইলে webbostudioz@yahoo.com-এ যোগাযোগ করুন।')),
    (('The free mockup', 'ফ্রি মকআপ'),
     ('Your first mockup is free and you are under no obligation to hire us. The mockup design stays Webbo\'s work until you sign an agreement with us.',
      'প্রথম মকআপ ফ্রি, আর এর জন্য আমাদের সাথে কাজ করার কোনো বাধ্যবাধকতা নেই। চুক্তি স্বাক্ষর না হওয়া পর্যন্ত মকআপের ডিজাইন Webbo-র কাজ হিসেবেই থাকে।')),
@@ -18,8 +18,8 @@ PAGES = {
     ('Before work starts, we both sign a written agreement that sets out the scope, price, timeline and payment schedule. The payment schedule is agreed separately for each project. Payments are made only through official payment methods, and you receive a record for every payment.',
      'কাজ শুরুর আগে আমরা দুই পক্ষ একটি লিখিত চুক্তি স্বাক্ষর করি, যেখানে কাজের পরিধি, দাম, সময়সীমা আর পেমেন্টের সময়সূচি থাকে। পেমেন্টের সময়সূচি প্রতিটি প্রজেক্টের জন্য আলাদাভাবে ঠিক করা হয়। পেমেন্ট শুধু অফিশিয়াল মাধ্যমে নেওয়া হয়, আর প্রতিটি পেমেন্টের রেকর্ড আপনি পাবেন।')),
    (('Timeline', 'সময়সীমা'),
-    ('Most projects take 10–15 days on average, depending on how custom the site is. We confirm a delivery date after you approve the mockup. If content, photos or approvals from your side arrive late, the date moves by the same amount.',
-     'বেশিরভাগ প্রজেক্টে গড়ে ১০–১৫ দিন লাগে, সাইট কতটা কাস্টম তার উপর নির্ভর করে। মকআপ অনুমোদনের পর আমরা ডেলিভারির তারিখ নিশ্চিত করি। আপনার দিক থেকে কনটেন্ট, ছবি বা অনুমোদন দেরিতে এলে তারিখও ততদিন পিছিয়ে যায়।')),
+    ('Most website projects take 10–15 days on average, depending on how custom the site is. For software, social media and events, the timeline is set in your written agreement. We confirm a delivery date after you approve the mockup. If content, photos or approvals from your side arrive late, the date moves by the same amount.',
+     'বেশিরভাগ ওয়েবসাইট প্রজেক্টে গড়ে ১০–১৫ দিন লাগে, সাইট কতটা কাস্টম তার উপর নির্ভর করে। সফটওয়্যার, সোশ্যাল মিডিয়া আর ইভেন্টের সময়সীমা আপনার লিখিত চুক্তিতে ঠিক করা থাকে। মকআপ অনুমোদনের পর আমরা ডেলিভারির তারিখ নিশ্চিত করি। আপনার দিক থেকে কনটেন্ট, ছবি বা অনুমোদন দেরিতে এলে তারিখও ততদিন পিছিয়ে যায়।')),
    (('Changes and support', 'পরিবর্তন ও সাপোর্ট'),
     ('Each project includes 3 rounds of changes before launch. After launch, we fix any problem in what we built for free for 1 month. Once the 3 rounds are used and the free month has ended, our free support ends. Any extra round of changes, fix, update or new feature after that is paid work, and we tell you the cost before we start.',
      'প্রতিটি প্রজেক্টে লঞ্চের আগে ৩ দফা পরিবর্তন অন্তর্ভুক্ত। লঞ্চের পর ১ মাস পর্যন্ত আমাদের তৈরি অংশের যেকোনো সমস্যা ফ্রিতে ঠিক করে দিই। ৩ দফা পরিবর্তন শেষ হলে এবং ফ্রি মাস পার হলে আমাদের ফ্রি সাপোর্ট শেষ হয়। এরপর বাড়তি দফার পরিবর্তন, সমস্যা সমাধান, আপডেট বা নতুন ফিচার সবই পেইড কাজ, আর কাজ শুরুর আগেই খরচ জানিয়ে দিই।')),
@@ -51,8 +51,8 @@ PAGES = {
             'আমরা যতটা সম্ভব কম তথ্য নিই, আপনার তথ্য কখনো বিক্রি করি না, আর কোনো ট্র্যাকিং বা বিজ্ঞাপনের কুকি ব্যবহার করি না।'),
   'sections': [
    (('What we collect on this website', 'এই ওয়েবসাইটে আমরা কী নিই'),
-    ('When you use the free mockup form, it opens WhatsApp with your business type, name, WhatsApp number and page link filled in. Nothing is stored on this website; we only receive the message if you press send in WhatsApp.',
-     'ফ্রি মকআপ ফর্ম ব্যবহার করলে আপনার ব্যবসার ধরন, নাম, হোয়াটসঅ্যাপ নম্বর আর পেজের লিংকসহ হোয়াটসঅ্যাপ খোলে। এই ওয়েবসাইটে কিছুই সংরক্ষণ হয় না; আপনি হোয়াটসঅ্যাপে সেন্ড চাপলেই কেবল আমরা মেসেজটি পাই।')),
+    ('When you use the “Tell us what you need” form, it opens WhatsApp with what you need, your name and your WhatsApp number filled in. Nothing is stored on this website; we only receive the message if you press send in WhatsApp.',
+     '“আপনার দরকারটা বলুন” ফর্ম ব্যবহার করলে আপনার দরকার, নাম আর হোয়াটসঅ্যাপ নম্বরসহ হোয়াটসঅ্যাপ খোলে। এই ওয়েবসাইটে কিছুই সংরক্ষণ হয় না; আপনি হোয়াটসঅ্যাপে সেন্ড চাপলেই কেবল আমরা মেসেজটি পাই।')),
    (('Cookies and tracking', 'কুকি ও ট্র্যাকিং'),
     ('This website does not use tracking or advertising cookies, and we do not run ads or analytics trackers on it. Sites we build with owner logins use one essential cookie to keep you signed in.',
      'এই ওয়েবসাইটে কোনো ট্র্যাকিং বা বিজ্ঞাপনের কুকি নেই, আর আমরা এখানে কোনো বিজ্ঞাপন বা অ্যানালিটিক্স ট্র্যাকার চালাই না। আমাদের তৈরি যেসব সাইটে মালিকের লগইন আছে, সেখানে লগইন ধরে রাখতে শুধু একটি দরকারি কুকি থাকে।')),
