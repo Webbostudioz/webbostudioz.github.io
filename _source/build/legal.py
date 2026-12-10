@@ -126,6 +126,7 @@ footer{max-width:820px;margin:0 auto;padding:32px clamp(18px,4vw,40px) 60px;disp
 """
 
 
+LEGAL_JS = """<script>(function(){function sp(el){var w=el.textContent.trim().split(/\\s+/);el.setAttribute('aria-label',el.textContent.trim());el.textContent='';w.forEach(function(x,i){var s=document.createElement('span');s.className='lg-w';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=x;el.appendChild(s)})}document.querySelectorAll('main>h1 span[lang], section h2 span[lang]').forEach(sp)})()</script>"""
 LEGAL_FX = """
 @keyframes lg-in{from{opacity:0;translate:0 26px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes lg-h{from{opacity:0;translate:0 44px;filter:blur(12px);letter-spacing:.01em}to{opacity:1;translate:0 0;filter:blur(0)}}
@@ -134,6 +135,11 @@ main>h1{animation:lg-h 1s cubic-bezier(.16,1,.3,1) .18s both}
 main>.upd{animation:lg-in .8s cubic-bezier(.16,1,.3,1) .4s both}
 main>.tabs{animation:lg-in .8s cubic-bezier(.16,1,.3,1) .5s both}
 main>.intro{animation:lg-in .9s cubic-bezier(.16,1,.3,1) .62s both}
+.lg-w{display:inline-block;margin-right:.25em}
+main>h1 .lg-w{animation:lg-w .9s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * .08s) both}
+@keyframes lg-w{from{opacity:0;translate:0 .6em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+main>h1{animation:none}
+@supports (animation-timeline: view()){section h2 .lg-w{animation:lg-w both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry calc(var(--i) * 4%) entry calc(36% + var(--i) * 4%)}}
 @supports (animation-timeline: view()){section{animation:lg-in both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 50%;animation-delay:0s !important}}
 """
 def bn_num(s):
@@ -181,6 +187,6 @@ for key, pg in PAGES.items():
 </html>
 """ % (en_t, html.escape(pg['intro'][0]), CSS, en_t, bn_t, UPDATED[0], UPDATED[1], tabs, html.escape(pg['intro'][0]), html.escape(pg['intro'][1]), '\n  '.join(secs))
     os.makedirs(OUT + key, exist_ok=True)
-    doc = doc.replace('</style>', LEGAL_FX + '</style>', 1)
+    doc = doc.replace('</style>', LEGAL_FX + '</style>', 1).replace('</body>', LEGAL_JS + '</body>', 1)
     open(OUT + key + '/index.html', 'w').write(doc)
     print(key, len(doc))

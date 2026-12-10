@@ -477,7 +477,14 @@ html.fm-lock{overflow:hidden}
 @keyframes sr-up{from{opacity:0;translate:0 38px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes sr-h{from{opacity:0;translate:0 64px;filter:blur(10px);letter-spacing:-.02em}to{opacity:1;translate:0 0;filter:blur(0);letter-spacing:-.04em}}
 section:not(#top):not(#mockup):not(#biz):not(#work) > :not(h2){animation:sr-up both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 45%}
-section:not(#top):not(#mockup):not(#biz) h2{animation:sr-h both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 55%}
+section:not(#top):not(#mockup):not(#biz) h2:not(.sr-hw){animation:sr-h both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
+
+.sr-w{display:inline-block;margin-right:.25em}.sr-w:last-child{margin-right:0}.sr-em{font-style:normal;color:#C8FF3D}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+@keyframes sr-w{from{opacity:0;translate:0 .7em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.sr-hw .sr-w{animation:sr-w both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry calc(var(--i) * 4%) entry calc(38% + var(--i) * 4%)}
 }}
 /* ----- form section ----- */
 html.fm-js:not(.fm-in) .fm-up{opacity:0;transform:translateY(18px)}
@@ -606,7 +613,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
   </section>
 
   <section id="work" class="hh-nav {{hh.skip}}" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 18px">
-    <sc-if value="{{ wk.h10 }}" hint-placeholder-val="{{ false }}"><div class="wkh10 wkh10p"><div class="wkh10-top"><div class="wkh10-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="wkh10-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2></div><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh10-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh10-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>
+    <sc-if value="{{ wk.h10 }}" hint-placeholder-val="{{ false }}"><div class="wkh10 wkh10p"><div class="wkh10-top"><div class="wkh10-l"><span class="wkh4-eb"><i></i>{{t.workEyebrow}}</span><h2 class="sr-hw wkh10-t" aria-label="{{sw.wk.label}}"><sc-for list="{{ sw.wk.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2></div><p class="wkh4-sub">{{wk.sub}}</p></div><div class="wkh10-tabs" role="group" aria-label="Filter projects"><sc-for list="{{ wk.filters }}" as="f" hint-placeholder-count="3"><button type="button" class="wkh10-tab" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}<b>{{f.count}}</b></button></sc-for></div></div></sc-if>
     <sc-if value="{{ wk.v6 }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 14px"><div class="wdp-tabs"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><button type="button" class="wdp-tab {{p.tOn}}" aria-pressed="{{p.tPressed}}" onClick="{{p.pick}}">{{p.name}}</button></sc-for></div><div class="wdp-stage"><div class="wd-laptop"><div class="wd-screen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.fcls}}" style="position: absolute; inset: 0"></div><sc-if value="{{p.fv}}" hint-placeholder-val="{{ false }}"><video class="wk-vid" src="{{p.fv}}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></sc-if></div></sc-for></div><span class="wd-base"></span></div><div class="wd-phone"><div class="wd-pscreen"><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><div class="wd-sl {{p.tOn}}"><div class="full {{p.mcls}}" style="position: absolute; inset: 0"></div><sc-if value="{{p.mv}}" hint-placeholder-val="{{ false }}"><video class="wk-vid wk-vm" src="{{p.mv}}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video></sc-if></div></sc-for></div></div></div><sc-for list="{{ wk.items }}" as="p" hint-placeholder-count="4"><sc-if value="{{p.tShow}}" hint-placeholder-val="{{ false }}"><div class="wk-in" style="display: flex; flex-direction: column; gap: 10px"><span style="display: flex; gap: 8px; align-items: center"><span class="wk-st {{p.stCls}}" style="--sd: {{p.stDot}}"><i></i>{{p.status}}</span><span class="wi-cat" style="font-size: 13px">{{p.cat}}</span></span><b style="font: 700 26px/1.1 'Space Grotesk', 'Hind Siliguri', sans-serif; letter-spacing: -.03em">{{p.name}}</b><span class="wi-d" style="font-size: 14px">{{p.desc}}</span><div style="display: flex"><sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}"><a class="wk-go" href="{{p.href}}" target="_blank" rel="noopener">{{p.openLabel}} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></sc-if></div></div></sc-if></sc-for></div></sc-if>
   </section>
 
@@ -616,7 +623,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
 
       <section id="services" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.lvEyebrow}}</span>
-    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06">{{t.lvTitleA}} <span class="chrome">{{t.lvTitleB}}</span></h2>
+    <h2 class="sr-hw" aria-label="{{sw.lv.label}}" style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06"><sc-for list="{{ sw.lv.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2>
     <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{t.lvSub}}</p>
     <div role="radiogroup" aria-label="{{t.lvEyebrow}}" style="position: relative; display: flex; flex-direction: column; gap: 14px; padding-left: 30px">
       <span aria-hidden="true" style="position: absolute; left: 11px; top: 24px; bottom: 24px; width: 2px; border-radius: 1px; background: #22222A"></span>
@@ -636,7 +643,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
 
   <section id="safe" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 14px">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.sfEyebrow}}</span>
-    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06">{{t.sfTitleA}} <span class="chrome">{{t.sfTitleB}}</span></h2>
+    <h2 class="sr-hw" aria-label="{{sw.sf.label}}" style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -.04em; line-height: 1.06"><sc-for list="{{ sw.sf.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2>
     <p style="margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{t.sfSub}}</p>
     <div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #15151A, #0F0F13); border: 1px solid #24242B; display: flex; flex-direction: column">
         <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; background: #1C1C22"><span style="flex: 1; min-width: 0; height: 26px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9AA3; white-space: nowrap; overflow: hidden"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7BE08C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg><span style="color: #7BE08C">https://</span>yourshop.com</span><span style="height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #3A3A44; display: inline-flex; align-items: center; font-size: 11px; color: #9A9AA3">{{t.sfDemo}}</span></div>
@@ -658,7 +665,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
 
   <section id="process" style="padding: 80px 18px 40px; display: flex; flex-direction: column; gap: 16px">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.procEyebrow}}</span>
-    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05">{{t.procTitle}}</h2>
+    <h2 class="sr-hw" aria-label="{{sw.pr.label}}" style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05"><sc-for list="{{ sw.pr.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2>
     <span style="font-size: 13px; color: #8A8A93">{{t.procTotal}}</span>
     <div role="tablist" aria-label="{{t.procTitle}}" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ stepsP }}" as="s" hint-placeholder-count="4"><button class="wz-ui" type="button" role="tab" aria-selected="{{s.sel}}" onClick="{{s.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0 0 6px; border: 0; background: transparent; color: #F4F4F0; cursor: pointer; text-align: left; font-family: Inter, 'Hind Siliguri', sans-serif"><span style="position: relative; width: 100%; height: 3px; border-radius: 2px; background: #26262D; overflow: hidden"><sc-if value="{{s.running}}" hint-placeholder-val="{{ false }}"><span class="stepbar" style="position: absolute; inset: 0; background: #C8FF3D; transform-origin: left center"></span></sc-if><sc-if value="{{s.still}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; background: #F4F4F0; opacity: {{s.doneOp}}"></span></sc-if></span><span style="font-size: 11px; font-weight: 700; color: {{s.nFg}}">{{s.num}}</span></button></sc-for></div>
     <div style="padding: 22px; border-radius: 20px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column">
@@ -669,7 +676,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
   </section>
 
   <section id="faq" style="padding: 80px 18px 40px; display: flex; flex-direction: column">
-    <h2 style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05">{{t.faqTitle}}</h2>
+    <h2 class="sr-hw" aria-label="{{sw.fq.label}}" style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -.04em; line-height: 1.05"><sc-for list="{{ sw.fq.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2>
     <p style="margin: 10px 0 20px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{t.faqSub}}</p>
     <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6"><div style="border-top: 1px solid #22222A"><button class="wz-ui wz-fq" type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; padding: 0; border: 0; background: transparent; color: #F4F4F0; font: 600 15px Inter, 'Hind Siliguri', sans-serif; text-align: left; cursor: pointer">{{f.q}}<span aria-hidden="true" style="flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2E2E36; display: flex; align-items: center; justify-content: center; font-size: 16px; transform: rotate({{f.rot}}); transition: transform .3s ease">+</span></button><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><p class="swap" style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #9A9AA3">{{f.a}}</p></sc-if></div></sc-for>
   </section>
@@ -720,6 +727,11 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":11540}}'>
 class Component extends DCLogic {
 
+  srVals(R, br) {
+    const mk = (parts) => { let i = 0; const w = []; parts.forEach((p) => String(p[0] || '').split(/\s+/).filter(Boolean).forEach((x, j) => w.push({ w: x, c: p[1] || '', i: i++, br: !!(p[2] && j === 0) }))); return { words: w, label: parts.map((p) => p[0]).join(' ') }; };
+    const t = R.t || {}, wk = R.wk || {};
+    return { wk: mk([[wk.titleA], [wk.titleB, 'sr-em']]), lv: mk([[t.lvTitleA], [t.lvTitleB, 'chrome', br]]), sf: mk([[t.sfTitleA], [t.sfTitleB, 'chrome']]), pr: mk([[t.procTitle]]), fq: mk([[t.faqTitle]]) };
+  }
   fmVals(L) {
     const st = this.state, sel = st.fsel || {}, E = st.errs || {};
     const CH = [L('Website', 'ওয়েবসাইট'), L('Software', 'সফটওয়্যার'), L('Social media', 'সোশ্যাল মিডিয়া'), L('Events', 'ইভেন্ট')];
@@ -2423,7 +2435,7 @@ void main(){
     R.team = R.team.map((mm) => Object.assign({}, mm, { permsP: mm.perms.map((x, j) => Object.assign({}, x, { c: R.permCols[j], txP: isOn(x.on) ? '16px' : '0px' })) }));
     R.phoneFeed2 = R.phoneFeed.slice(0, 2);
     R.stepsP = R.steps;
-    this.wkFilters = R.filters; R.wk = this.wkVals(R.work, this.state.lang === 'bn', this.state); this.wkN = R.wk.n;
+    this.wkFilters = R.filters; R.wk = this.wkVals(R.work, this.state.lang === 'bn', this.state); this.wkN = R.wk.n; R.sw = this.srVals(R);
     return R;
   }
 }

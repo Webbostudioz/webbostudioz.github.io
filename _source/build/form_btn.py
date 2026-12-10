@@ -43,7 +43,14 @@ html.fm-lock{overflow:hidden}
 @keyframes sr-up{from{opacity:0;translate:0 38px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes sr-h{from{opacity:0;translate:0 64px;filter:blur(10px);letter-spacing:-.02em}to{opacity:1;translate:0 0;filter:blur(0);letter-spacing:-.04em}}
 section:not(#top):not(#mockup):not(#biz):not(#work) > :not(h2){animation:sr-up both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 45%}
-section:not(#top):not(#mockup):not(#biz) h2{animation:sr-h both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 55%}
+section:not(#top):not(#mockup):not(#biz) h2:not(.sr-hw){animation:sr-h both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
+
+.sr-w{display:inline-block;margin-right:.25em}.sr-w:last-child{margin-right:0}.sr-em{font-style:normal;color:#C8FF3D}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+@keyframes sr-w{from{opacity:0;translate:0 .7em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.sr-hw .sr-w{animation:sr-w both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry calc(var(--i) * 4%) entry calc(38% + var(--i) * 4%)}
 }}
 /* ----- form section ----- */
 html.fm-js:not(.fm-in) .fm-up{opacity:0;transform:translateY(18px)}
@@ -164,6 +171,11 @@ def sheet():
 '''
 
 JS = r'''
+  srVals(R, br) {
+    const mk = (parts) => { let i = 0; const w = []; parts.forEach((p) => String(p[0] || '').split(/\s+/).filter(Boolean).forEach((x, j) => w.push({ w: x, c: p[1] || '', i: i++, br: !!(p[2] && j === 0) }))); return { words: w, label: parts.map((p) => p[0]).join(' ') }; };
+    const t = R.t || {}, wk = R.wk || {};
+    return { wk: mk([[wk.titleA], [wk.titleB, 'sr-em']]), lv: mk([[t.lvTitleA], [t.lvTitleB, 'chrome', br]]), sf: mk([[t.sfTitleA], [t.sfTitleB, 'chrome']]), pr: mk([[t.procTitle]]), fq: mk([[t.faqTitle]]) };
+  }
   fmVals(L) {
     const st = this.state, sel = st.fsel || {}, E = st.errs || {};
     const CH = [L('Website', 'ওয়েবসাইট'), L('Software', 'সফটওয়্যার'), L('Social media', 'সোশ্যাল মিডিয়া'), L('Events', 'ইভেন্ট')];
@@ -301,13 +313,25 @@ def patch(name, phone):
                        ('<button type="button" onClick="{{ runSafe }}"', 'wz-ui wz-wh'), ('<button type="button" role="tab" aria-selected="{{s.sel}}"', 'wz-ui'),
                        ('<button type="button" aria-label="Menu"', 'wz-ui')]:
         s = addcls(s, start, cls)
+
+    def hw(k): return '<span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span>'
+    def newh(k, attrs): return '<h2 class="sr-hw' + (' ' + attrs[0] if attrs[0] else '') + '" aria-label="{{sw.%s.label}}"' % k + (' ' + attrs[1] if attrs[1] else '') + '><sc-for list="{{ sw.%s.words }}" as="w" hint-placeholder-count="3">' % k + '<sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if>' + hw(k) + '</sc-for></h2>'
+    old = '<h2 class="wkh10-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2>'
+    s = must(s, old, newh('wk', ('wkh10-t', '')), 1, 'wk h2')
+    for k in ('lv', 'sf'):
+        m = re.search(r'<h2 (style="[^"]*")>\{\{t\.%sTitleA\}\}(?: |<br>)<span class="chrome">\{\{t\.%sTitleB\}\}</span></h2>' % (k, k), s); assert m, k
+        s = s.replace(m.group(0), newh(k, ('', m.group(1))))
+    for k, key in (('pr', 'procTitle'), ('fq', 'faqTitle')):
+        m = re.search(r'<h2 (style="[^"]*")>\{\{t\.%s\}\}</h2>' % key, s); assert m, k
+        s = s.replace(m.group(0), newh(k, ('', m.group(1))))
     # 6. script: strings + logic, state, hooks
     s = must(s, 'class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS, 1, 'class')
     s = must(s, "this.state = { lang: 'en',", "this.state = { fOpen: false, fOut: false, fSent: false, fBtn: '', fsel: {}, lang: 'en',", 1, 'state')
     s = must(s, '  componentDidMount() {\n', '  componentDidMount() {\n    this.fmMount();\n', 1, 'mount')
     s = must(s, '  componentWillUnmount() { ', '  componentWillUnmount() { this.fmUnmount(); ', 1, 'unmount')
     hh = "    R.hh = this.hhVals((en, b) => (bn ? b : en));\n" if phone else "    R.hh = this.hhVals((en, b) => (this.state.lang === 'bn' ? b : en));\n"
-    s = must(s, hh, hh + hh.replace('R.hh = this.hhVals', 'R.fm = this.fmVals'), 1, 'R.hh')
+    s = must(s, hh, hh + hh.replace('R.hh = this.hhVals', 'R.fm = this.fmVals') + '', 1, 'R.hh')
+    s = must(s, 'R.wk = this.wkVals(R.work, this.state.lang === \'bn\', this.state); this.wkN = R.wk.n;', 'R.wk = this.wkVals(R.work, this.state.lang === \'bn\', this.state); this.wkN = R.wk.n; R.sw = this.srVals(R' + ('' if phone else ', true') + ');', 1, 'R.wk')
     open(OUT + name, 'w').write(s)
     print(name, len(s))
 
