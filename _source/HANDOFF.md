@@ -133,3 +133,7 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - build.py: tab title "Webbo — Digital Studio, Dhaka", new meta description and share text; og.png regenerated (make_og.py, N5 Switch logo).
 - Open for the owner to confirm: the free preview promise for software / social / events, and "FREE, NO COMMITMENT".
 - FAQ: added software, social media and event questions (wording.py).
+
+## Footer: "The switch" (10 Dec 2026)
+- footer_switch.py (runs after wording.py, before build.py): replaces the old footer with a Shadow DOM island #ftHost. A switch powers on the WhatsApp / "Tell us what you need" (opens the form sheet) buttons; link columns, EN/BN toggle, back-to-top; resets when scrolled away and back.
+- Instagram: set IG_URL (and IG_HANDLE) at the top of footer_switch.py, rebuild; the button and the Follow link appear. Empty = hidden. Facebook, LinkedIn, X are "soon" slots: add them the same way.
