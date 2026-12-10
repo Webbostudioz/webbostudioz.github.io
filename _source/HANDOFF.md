@@ -117,3 +117,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec: legal pages (terms/privacy/copyright) get staged entrance + scroll reveal via LEGAL_FX in legal.py. nasta/osthir demos left with their own animations.
 - 10 Dec: word-by-word stagger + blur-in on every section heading (sr-hw/sr-w, per-word view() ranges via --i; srVals in form_btn.py) and legal page headings (lg-w).
 - 10 Dec: JS fallback (IntersectionObserver + WAAPI) for browsers without animation-timeline (iOS Safari <26, Firefox) in form_btn.py srFb and legal.py.
+- 10 Dec: reveal is now time-based (IntersectionObserver + WAAPI) in every browser; the CSS scroll-driven version was removed (it was scroll-linked so looked like nothing when scrolling fast).

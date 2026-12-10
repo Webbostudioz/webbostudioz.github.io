@@ -126,7 +126,7 @@ footer{max-width:820px;margin:0 auto;padding:32px clamp(18px,4vw,40px) 60px;disp
 """
 
 
-LEGAL_JS = """<script>(function(){function sp(el){var w=el.textContent.trim().split(/\\s+/);el.setAttribute('aria-label',el.textContent.trim());el.textContent='';w.forEach(function(x,i){var s=document.createElement('span');s.className='lg-w';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=x;el.appendChild(s)})}document.querySelectorAll('main>h1 span[lang], section h2 span[lang]').forEach(sp);if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))&&window.IntersectionObserver&&Element.prototype.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var w=e.target.classList.contains('lg-w'),i=parseFloat(e.target.style.getPropertyValue('--i'))||0;e.target.style.animation='none';e.target.animate([{opacity:0,translate:w?'0 .6em':'0 26px',filter:'blur(8px)'},{opacity:1,translate:'0 0',filter:'blur(0px)'}],{duration:850,delay:w?i*80:0,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})})},{threshold:.1});document.querySelectorAll('section h2 .lg-w, section').forEach(function(x){x.style.animation='none';x.style.opacity=0;io.observe(x)})}})()</script>"""
+LEGAL_JS = """<script>(function(){function sp(el){var w=el.textContent.trim().split(/\\s+/);el.setAttribute('aria-label',el.textContent.trim());el.textContent='';w.forEach(function(x,i){var s=document.createElement('span');s.className='lg-w';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=x;el.appendChild(s)})}document.querySelectorAll('main>h1 span[lang], section h2 span[lang]').forEach(sp);if(window.IntersectionObserver&&Element.prototype.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var w=e.target.classList.contains('lg-w'),i=parseFloat(e.target.style.getPropertyValue('--i'))||0;e.target.style.animation='none';e.target.animate([{opacity:0,translate:w?'0 .6em':'0 26px',filter:'blur(8px)'},{opacity:1,translate:'0 0',filter:'blur(0px)'}],{duration:850,delay:w?i*80:0,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})})},{threshold:.1});document.querySelectorAll('section h2 .lg-w, section').forEach(function(x){x.style.animation='none';x.style.opacity=0;io.observe(x)})}})()</script>"""
 LEGAL_FX = """
 @keyframes lg-in{from{opacity:0;translate:0 26px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes lg-h{from{opacity:0;translate:0 44px;filter:blur(12px);letter-spacing:.01em}to{opacity:1;translate:0 0;filter:blur(0)}}
@@ -139,8 +139,8 @@ main>.intro{animation:lg-in .9s cubic-bezier(.16,1,.3,1) .62s both}
 main>h1 .lg-w{animation:lg-w .9s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * .08s) both}
 @keyframes lg-w{from{opacity:0;translate:0 .6em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 main>h1{animation:none}
-@supports (animation-timeline: view()){section h2 .lg-w{animation:lg-w both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry calc(var(--i) * 4%) entry calc(36% + var(--i) * 4%)}}
-@supports (animation-timeline: view()){section{animation:lg-in both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 50%;animation-delay:0s !important}}
+
+
 """
 def bn_num(s):
     return ''.join('০১২৩৪৫৬৭৮৯'[int(c)] if c.isdigit() else c for c in s)
