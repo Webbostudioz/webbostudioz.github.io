@@ -34,6 +34,17 @@ html.fm-lock{overflow:hidden}
 .wz-wh:hover{background:#C8FF3D !important}
 .wk-go:active,.wafab:active{scale:.92}
 @media (prefers-reduced-motion: reduce){.wz-b,.wz-b:before,.wz-t>i,.wz-ui{transition:none}.wz-rp{display:none}}
+
+.wk-go:hover{color:#0B0B0E}
+.hh-cta{background:#0B0B0E !important}
+/* ----- scroll reveal for every section (pure CSS, scroll-driven; browsers without support just show everything) ----- */
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion: no-preference){
+@keyframes sr-up{from{opacity:0;translate:0 38px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes sr-h{from{opacity:0;translate:0 64px;filter:blur(10px);letter-spacing:-.02em}to{opacity:1;translate:0 0;filter:blur(0);letter-spacing:-.04em}}
+section:not(#top):not(#mockup):not(#biz):not(#work) > :not(h2){animation:sr-up both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 45%}
+section:not(#top):not(#mockup):not(#biz) h2{animation:sr-h both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
 /* ----- form section ----- */
 html.fm-js:not(.fm-in) .fm-up{opacity:0;transform:translateY(18px)}
 html.fm-in .fm-up{animation:fm-rise .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
