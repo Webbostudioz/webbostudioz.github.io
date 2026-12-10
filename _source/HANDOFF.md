@@ -114,3 +114,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - Old free-mockup form replaced by short #mockup section + slide-up sheet (fm-*). Every href="#mockup" opens it (hhClick hook + services CTA).
 - Main CSS is unwrapped in the built page, so desktop-only rules must carry their own @media (min-width:768px).
 - 10 Dec (later): fixed hero button bg (orbit glow showed through on hover), .wk-go hover text colour (global a:hover made it lime on lime), added CSS scroll-driven reveal for every section (sr-up/sr-h in form_btn.py, uses animation-timeline:view(), no JS).
+- 10 Dec: legal pages (terms/privacy/copyright) get staged entrance + scroll reveal via LEGAL_FX in legal.py. nasta/osthir demos left with their own animations.

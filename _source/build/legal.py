@@ -125,6 +125,17 @@ footer{max-width:820px;margin:0 auto;padding:32px clamp(18px,4vw,40px) 60px;disp
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 """
 
+
+LEGAL_FX = """
+@keyframes lg-in{from{opacity:0;translate:0 26px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes lg-h{from{opacity:0;translate:0 44px;filter:blur(12px);letter-spacing:.01em}to{opacity:1;translate:0 0;filter:blur(0)}}
+main>.eyebrow{animation:lg-in .8s cubic-bezier(.16,1,.3,1) .05s both}
+main>h1{animation:lg-h 1s cubic-bezier(.16,1,.3,1) .18s both}
+main>.upd{animation:lg-in .8s cubic-bezier(.16,1,.3,1) .4s both}
+main>.tabs{animation:lg-in .8s cubic-bezier(.16,1,.3,1) .5s both}
+main>.intro{animation:lg-in .9s cubic-bezier(.16,1,.3,1) .62s both}
+@supports (animation-timeline: view()){section{animation:lg-in both cubic-bezier(.16,1,.3,1);animation-timeline:view();animation-range:entry 0% entry 50%;animation-delay:0s !important}}
+"""
 def bn_num(s):
     return ''.join('০১২৩৪৫৬৭৮৯'[int(c)] if c.isdigit() else c for c in s)
 
@@ -170,5 +181,6 @@ for key, pg in PAGES.items():
 </html>
 """ % (en_t, html.escape(pg['intro'][0]), CSS, en_t, bn_t, UPDATED[0], UPDATED[1], tabs, html.escape(pg['intro'][0]), html.escape(pg['intro'][1]), '\n  '.join(secs))
     os.makedirs(OUT + key, exist_ok=True)
+    doc = doc.replace('</style>', LEGAL_FX + '</style>', 1)
     open(OUT + key + '/index.html', 'w').write(doc)
     print(key, len(doc))
