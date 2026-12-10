@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#09090B}
 a{color:#F4F4F0}a:hover{color:#C8FF3D}
@@ -646,24 +646,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
       <div style="display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; font-weight: 600; letter-spacing: .16em; color: #8A8A93">{{t.sfEyebrow}}</span><h2 class="sr-hw" aria-label="{{sw.sf.label}}" style="margin: 0; font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1.04"><sc-for list="{{ sw.sf.words }}" as="w" hint-placeholder-count="3"><sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if><span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span></sc-for></h2></div>
       <p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.6; color: #9A9AA3">{{t.sfSub}}</p>
     </div>
-    <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; margin-top: 64px; align-items: start">
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><sc-for list="{{ safeItems }}" as="s" hint-placeholder-count="6"><div class="cin svc2" style="animation-delay: {{s.dl}}; display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 18px; background: linear-gradient(180deg, #15151A, #101014); border: 1px solid #24242B; transition: border-color .35s ease, transform .45s cubic-bezier(.16,1,.3,1)"><span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 11px; background: rgba(200,255,61,.1); color: #C8FF3D; display: flex; align-items: center; justify-content: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span><b style="font-family: 'Space Grotesk', 'Hind Siliguri', sans-serif; font-size: 17px; font-weight: 700">{{s.t}}</b><span style="font-size: 13px; line-height: 1.55; color: #9A9AA3">{{s.d}}</span></div></sc-for></div>
-      <div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #15151A, #0F0F13); border: 1px solid #24242B; display: flex; flex-direction: column">
-        <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; background: #1C1C22"><span style="flex: 1; min-width: 0; height: 26px; padding: 0 10px; border-radius: 6px; background: #121217; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #9A9AA3; white-space: nowrap; overflow: hidden"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7BE08C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"></path></svg><span style="color: #7BE08C">https://</span>yourshop.com</span><span style="height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid #3A3A44; display: inline-flex; align-items: center; font-size: 11px; color: #9A9AA3">{{t.sfDemo}}</span></div>
-        <div aria-hidden="true" style="position: relative; height: 290px; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(200,255,61,.07), rgba(200,255,61,0) 60%)">
-          <sc-for list="{{ safeDots }}" as="d" hint-placeholder-count="8"><span class="atk" style="position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FF5F57; box-shadow: 0 0 10px rgba(255,95,87,.8); --x: {{d.x}}; --y: {{d.y}}; animation-delay: {{d.d}}; animation-duration: {{d.du}}"></span></sc-for>
-          <span class="shring" style="position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.45)"></span>
-          <span class="shring" style="animation-delay: 1.3s; position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1.5px solid rgba(200,255,61,.3)"></span>
-          <div class="{{shieldCls}}" style="position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #23232B, #121217); border: 1px solid #3A3A44; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(200,255,61,.18)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C8FF3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5.5c0 4.6-3.4 8-8 9-4.6-1-8-4.4-8-9V6.5z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div>
-        </div>
-        <div style="padding: 16px; border-top: 1px solid #22222A; display: flex; flex-direction: column; gap: 10px; min-height: 250px; box-sizing: border-box">
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><button class="wz-ui wz-wh" type="button" onClick="{{ runSafe }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 0; background: #F4F4F0; color: #0B0B0E; font: 600 13px Inter, 'Hind Siliguri', sans-serif; cursor: pointer"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>{{safeBtn}}</button><b style="font-size: 13px; font-weight: 600; color: #7BE08C">{{safeScore}}</b></div>
-          <sc-if value="{{ safeIdle }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: #6E6E78">{{t.sfIdle}}</span></sc-if>
-          <sc-for list="{{ safeLog }}" as="g" hint-placeholder-count="2"><div class="{{g.cls}}" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #16161C; border: 1px solid #22222A"><span style="flex-shrink: 0; margin-top: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(40,200,64,.15); color: #7BE08C; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">✓</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; color: #9A9AA3">{{g.a}}</span><b style="font-size: 13px; font-weight: 600; color: #F4F4F0">{{g.b}}</b></span></div></sc-for>
-        </div>
-      </div>
-
-    </div>
+    <div id="sfHost"></div>
   </section>
 
   <section id="process">
@@ -799,6 +782,92 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9760}}'>
 class Component extends DCLogic {
+
+  sfSync(bn) {
+    this._sfBn = bn;
+    if (this._sfq) return;
+    this._sfq = requestAnimationFrame(() => {
+      this._sfq = 0;
+      const host = document.getElementById('sfHost');
+      if (!host) return;
+      if (host.__sf) { if (host.__sf.bn !== this._sfBn) host.__sf.setLang(this._sfBn); return; }
+      try { host.__sf = this.sfMount(host, this._sfBn); } catch (e) { try { console.error(e); } catch (e2) {} }
+    });
+  }
+  sfMount(host, bn0) {
+    const sh = host.attachShadow({ mode: 'open' });
+    let bn = !!bn0, run = 0, played = false, io = null, running = false;
+    const BND = '০১২৩৪৫৬৭৮৯', S = (en, b) => (bn ? b : en), dg = (s) => (bn ? String(s).replace(/[0-9]/g, (d) => BND[d]) : String(s));
+    const CK = () => [{ t: S("HTTPS on every page", "প্রতিটি পেজে HTTPS"), d: S("Forms and payments travel encrypted.", "ফর্ম আর পেমেন্ট যায় এনক্রিপ্টেড হয়ে।") }, { t: S("No tracking or ad cookies", "ট্র্যাকিং বা বিজ্ঞাপনের কুকি নেই"), d: S("Logins use one essential cookie, nothing more.", "লগইনে শুধু একটি দরকারি কুকি, আর কিছু না।") }, { t: S("Keys locked on the server", "কী থাকে সার্ভারে লক করা"), d: S("Payment and API keys never sit in the browser.", "পেমেন্ট আর API কী কখনো ব্রাউজারে থাকে না।") }, { t: S("2-step login for owners", "মালিকের জন্য ২-ধাপের লগইন"), d: S("Your dashboard needs a code from your phone.", "ড্যাশবোর্ডে ঢুকতে ফোনের কোড লাগে।") }, { t: S("Backups and version history", "ব্যাকআপ আর ভার্সন হিস্টরি"), d: S("Every change is saved, so we can roll back.", "প্রতিটি পরিবর্তন সেভ থাকে, দরকারে আগের অবস্থায় ফেরানো যায়।") }, { t: S("You own your data and domain", "ডেটা আর ডোমেইন আপনার"), d: S("Customers, content and domain stay yours, even if you leave us.", "কাস্টমার, কনটেন্ট আর ডোমেইন আপনারই থাকে, আমাদের ছেড়ে গেলেও।") }];
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const reduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+    const CSS = [
+      ':host{display:block;margin-top:6px}',
+      '*{box-sizing:border-box}',
+      '.term{max-width:980px;margin:0 auto;border:1px solid #2A2A33;border-radius:16px;background:#08080B;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(200,255,61,.04);overflow:hidden}',
+      '.tb{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#101015;border-bottom:1px solid #1D1D24}',
+      '.tb i{width:11px;height:11px;border-radius:50%;flex:none}.tb i:nth-child(1){background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}',
+      '.tb span{margin-left:10px;font:400 12px "JetBrains Mono",ui-monospace,monospace;color:#6A6A74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '.rb{margin-left:auto;flex:none;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;min-height:32px;padding:0 14px;border-radius:999px;background:transparent;color:#0B0B0E;font:600 12.5px Inter,"Hind Siliguri",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .35s,color .3s,scale .3s cubic-bezier(.3,1.6,.5,1)}',
+      '.rb:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#C8FF3D;transition:transform .45s cubic-bezier(.7,0,.2,1)}',
+      '.rb:hover,.rb:focus-visible{color:#C8FF3D;box-shadow:inset 0 0 0 2px #C8FF3D;outline:none}.rb:hover:before,.rb:focus-visible:before{transform:scale(0)}.rb:active{scale:.94}',
+      '.body{padding:18px 18px 22px;font:400 12.5px/1.75 "JetBrains Mono","Hind Siliguri",ui-monospace,monospace;color:#B4B4BC;min-height:392px;position:relative}',
+      '.l{white-space:pre-wrap;word-break:break-word;opacity:0;animation:tin .25s forwards}@keyframes tin{to{opacity:1}}',
+      '.p{color:#C8FF3D}.d{color:#5A5A64}.g{color:#C8FF3D;font-weight:600}.w{color:#F4F4F0}.y{color:#E8C547}.ds{color:#7A7A84}',
+      '.cur{display:inline-block;width:.6em;height:1.1em;background:#C8FF3D;vertical-align:-.2em;animation:cb 1s steps(2) infinite;margin-left:2px}@keyframes cb{50%{opacity:0}}',
+      '.sum{margin-top:14px;border:1px solid #33401B;border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,rgba(200,255,61,.1),rgba(200,255,61,.02));display:flex;align-items:center;gap:14px;animation:tin .5s both}',
+      '.sum b{font:700 34px "Space Grotesk","Hind Siliguri",sans-serif;color:#C8FF3D;letter-spacing:-.04em}.sum span{font:400 13px/1.45 Inter,"Hind Siliguri",sans-serif;color:#B4B4BC}.sum span strong{display:block;font:600 16px "Space Grotesk","Hind Siliguri",sans-serif;color:#F4F4F0}',
+      '@media (min-width:768px){.body{font-size:14.5px;padding:26px 28px 28px;min-height:430px}.rb{min-height:34px;font-size:13px}}',
+      '@media (prefers-reduced-motion:reduce){.l,.sum{animation:none;opacity:1}.cur{animation:none}}'
+    ].join('');
+    let tA = null, btn = null;
+    const render = () => {
+      run++; running = false; played = false;
+      sh.innerHTML = '<style>' + CSS + '</style><div class="term"><div class="tb"><i></i><i></i><i></i><span>webbo — scan yourshop.com</span><button class="rb" type="button">' + S('↻ Re-run', '↻ আবার চালান') + '</button></div><div class="body" id="t" aria-live="polite"></div></div>';
+      tA = sh.getElementById('t'); btn = sh.querySelector('.rb');
+      btn.addEventListener('click', () => scan());
+    };
+    const line = (html, cls) => { const d = document.createElement('div'); d.className = 'l' + (cls ? ' ' + cls : ''); d.innerHTML = html; const c = tA.querySelector('.cur'); if (c) c.remove(); tA.appendChild(d); return d; };
+    const typeLine = async (txt, html, my, speed) => {
+      const d = document.createElement('div'); d.className = 'l'; d.style.opacity = 1; d.style.animation = 'none'; tA.appendChild(d);
+      for (let i = 1; i <= txt.length; i++) { if (my !== run) return d; d.textContent = txt.slice(0, i); await sleep(speed); }
+      d.innerHTML = html; return d;
+    };
+    const finalHtml = (c, nar) => '<span class="g">✓</span> <span class="w">' + c.t + '</span>' + (nar ? '' : ' <span class="ds">— ' + c.d + '</span>');
+    const summary = () => {
+      const s = document.createElement('div'); s.className = 'sum';
+      s.innerHTML = '<b>' + dg('6/6') + '</b><span><strong>' + S('All checks passed', 'সব চেক পাস') + '</strong>' + S('Nothing flagged on this demo site.', 'এই ডেমো সাইটে কিছুই ধরা পড়েনি।') + '</span>';
+      tA.appendChild(s);
+      const c = document.createElement('div'); c.className = 'l'; c.style.marginTop = '12px'; c.innerHTML = '<span class="p">$</span> <span class="cur"></span>'; tA.appendChild(c);
+    };
+    const scan = async () => {
+      const my = ++run; running = true; played = true; tA.innerHTML = '';
+      const nar = tA.offsetWidth < 560;
+      if (reduce()) { line('<span class="p">$</span> <span class="w">webbo scan yourshop.com --demo</span>'); CK().forEach((c) => line(finalHtml(c, nar))); summary(); running = false; return; }
+      await typeLine('$ webbo scan yourshop.com --demo', '<span class="p">$</span> <span class="w">webbo scan yourshop.com --demo</span>', my, 26); if (my !== run) return;
+      await sleep(350);
+      line('<span class="d">' + S('› connecting…  demo scan, not a real audit', '› সংযোগ হচ্ছে…  ডেমো স্ক্যান, আসল অডিট নয়') + '</span>'); await sleep(500);
+      const N = nar ? 8 : 10, list = CK();
+      for (let i = 0; i < list.length; i++) {
+        if (my !== run) return;
+        const c = list[i], d = line('<span class="y">▸</span> <span class="bar"></span> <span class="w">' + c.t + '</span>'), bar = d.querySelector('.bar');
+        for (let p = 0; p <= N; p++) { if (my !== run) return; bar.textContent = '[' + '█'.repeat(p) + '░'.repeat(N - p) + ']'; await sleep(50); }
+        d.innerHTML = finalHtml(c, nar); await sleep(130);
+      }
+      if (my !== run) return; await sleep(300); summary(); running = false;
+    };
+    render();
+    io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) { if (e.intersectionRatio === 0 && played) { run++; running = false; played = false; tA.innerHTML = ''; } return; }
+      if (e.intersectionRatio >= 0.35 && !played) scan();
+    }), { threshold: [0, 0.35] });
+    io.observe(host);
+    return {
+      get bn() { return bn; },
+      setLang(b) { bn = !!b; render(); const r = host.getBoundingClientRect(); if (r.top < window.innerHeight * 0.65 && r.bottom > window.innerHeight * 0.35) scan(); },
+      destroy() { run++; if (io) io.disconnect(); sh.innerHTML = ''; }
+    };
+  }
 
   srVals(R, br) {
     const mk = (parts) => { let i = 0; const w = []; parts.forEach((p) => String(p[0] || '').split(/\s+/).filter(Boolean).forEach((x, j) => w.push({ w: x, c: p[1] || '', i: i++, br: !!(p[2] && j === 0) }))); return { words: w, label: parts.map((p) => p[0]).join(' ') }; };
@@ -2395,7 +2464,7 @@ void main(){
   }
   renderVals() {
     const st = this.state, bn = st.lang === 'bn';
-    this.bzSync(bn);
+    this.bzSync(bn); this.sfSync(bn);
     const L = (en, b) => (bn ? b : en);
     const t = {
       nWork: L('Work', 'কাজ'), nServices: L('Services', 'সার্ভিস'), nProcess: L('Process', 'প্রক্রিয়া'), wa: L('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'),

@@ -119,3 +119,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec: JS fallback (IntersectionObserver + WAAPI) for browsers without animation-timeline (iOS Safari <26, Firefox) in form_btn.py srFb and legal.py.
 - 10 Dec: reveal is now time-based (IntersectionObserver + WAAPI) in every browser; the CSS scroll-driven version was removed (it was scroll-linked so looked like nothing when scrolling fast).
 - 10 Dec: reveal replays every time an element re-enters the viewport (reset when fully out).
+- 10 Dec: Security section is now the terminal scan (take A), Shadow DOM island #sfHost (safe_scan.py, step after form_btn; chain: ... biz_slim form_btn safe_scan build legal). Old attack demo/feature grid removed from the template (safeDots etc. vals now unused). JetBrains Mono added to the Google Fonts link.
