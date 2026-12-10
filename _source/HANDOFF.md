@@ -120,3 +120,9 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec: reveal is now time-based (IntersectionObserver + WAAPI) in every browser; the CSS scroll-driven version was removed (it was scroll-linked so looked like nothing when scrolling fast).
 - 10 Dec: reveal replays every time an element re-enters the viewport (reset when fully out).
 - 10 Dec: Security section is now the terminal scan (take A), Shadow DOM island #sfHost (safe_scan.py, step after form_btn; chain: ... biz_slim form_btn safe_scan build legal). Old attack demo/feature grid removed from the template (safeDots etc. vals now unused). JetBrains Mono added to the Google Fonts link.
+
+## 10 Dec 2026 - Services rewrite ("What we do")
+- The three-level cards are gone. #services is now four animated tabs (Websites, Software, Social media, Events) with a live looping preview each, EN/BN, phone + desktop. Built by `_source/build/services_tabs.py` (chain: ... safe_scan services_tabs build legal). Shadow DOM island `#svHost` (`svSync`/`svMount`), tabs auto-advance every 16s, pause when off screen, replay on re-entry, arrow keys work.
+- The "Ask about this" button opens the slide-up form with the matching service chip already ticked.
+- Heading: "One studio. Whatever you need to grow." Desktop now really breaks onto two lines (the old `<br>` never rendered; replaced with `.sr-br` and a width check in `srVals`).
+- `@property --n` is injected into document.head (not supported inside Shadow DOM) for the counting numbers; BN digits use `counter(n, bengali)`.

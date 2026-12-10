@@ -38,7 +38,7 @@ html.fm-lock{overflow:hidden}
 .wk-go:hover{color:#0B0B0E}
 .hh-cta{background:#0B0B0E !important}
 
-.sr-w{display:inline-block;margin-right:.25em}.sr-w:last-child{margin-right:0}.sr-em{font-style:normal;color:#C8FF3D}
+.sr-br{display:block;height:0}.sr-w{display:inline-block;margin-right:.25em}.sr-w:last-child{margin-right:0}.sr-em{font-style:normal;color:#C8FF3D}
 html.sr-fb .sr-hw .sr-w,html.sr-fb section:not(#top):not(#mockup):not(#biz):not(#work) > :not(h2){opacity:0}
 /* ----- form section ----- */
 html.fm-js:not(.fm-in) .fm-up{opacity:0;transform:translateY(18px)}
@@ -162,7 +162,7 @@ JS = r'''
   srVals(R, br) {
     const mk = (parts) => { let i = 0; const w = []; parts.forEach((p) => String(p[0] || '').split(/\s+/).filter(Boolean).forEach((x, j) => w.push({ w: x, c: p[1] || '', i: i++, br: !!(p[2] && j === 0) }))); return { words: w, label: parts.map((p) => p[0]).join(' ') }; };
     const t = R.t || {}, wk = R.wk || {};
-    return { wk: mk([[wk.titleA], [wk.titleB, 'sr-em']]), lv: mk([[t.lvTitleA], [t.lvTitleB, 'chrome', br]]), sf: mk([[t.sfTitleA], [t.sfTitleB, 'chrome']]), pr: mk([[t.procTitle]]), fq: mk([[t.faqTitle]]) };
+    return { wk: mk([[wk.titleA], [wk.titleB, 'sr-em']]), lv: mk([[t.lvTitleA], [t.lvTitleB, 'chrome', br || (typeof window !== 'undefined' && window.innerWidth >= 768)]]), sf: mk([[t.sfTitleA], [t.sfTitleB, 'chrome']]), pr: mk([[t.procTitle]]), fq: mk([[t.faqTitle]]) };
   }
   fmVals(L) {
     const st = this.state, sel = st.fsel || {}, E = st.errs || {};
@@ -328,7 +328,7 @@ def patch(name, phone):
         s = addcls(s, start, cls)
 
     def hw(k): return '<span class="sr-w" style="--i: {{w.i}}"><span class="{{w.c}}">{{w.w}}</span></span>'
-    def newh(k, attrs): return '<h2 class="sr-hw' + (' ' + attrs[0] if attrs[0] else '') + '" aria-label="{{sw.%s.label}}"' % k + (' ' + attrs[1] if attrs[1] else '') + '><sc-for list="{{ sw.%s.words }}" as="w" hint-placeholder-count="3">' % k + '<sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><br></sc-if>' + hw(k) + '</sc-for></h2>'
+    def newh(k, attrs): return '<h2 class="sr-hw' + (' ' + attrs[0] if attrs[0] else '') + '" aria-label="{{sw.%s.label}}"' % k + (' ' + attrs[1] if attrs[1] else '') + '><sc-for list="{{ sw.%s.words }}" as="w" hint-placeholder-count="3">' % k + '<sc-if value="{{ w.br }}" hint-placeholder-val="{{ false }}"><span class="sr-br"></span></sc-if>' + hw(k) + '</sc-for></h2>'
     old = '<h2 class="wkh10-t">{{wk.titleA}} <em>{{wk.titleB}}</em></h2>'
     s = must(s, old, newh('wk', ('wkh10-t', '')), 1, 'wk h2')
     for k in ('lv', 'sf'):
