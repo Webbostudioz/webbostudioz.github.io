@@ -1039,7 +1039,6 @@ class Component extends DCLogic {
     const title = L('Tell us what you need.', 'আপনার দরকারটা বলুন।'), sheetT = L('Tell us what you need', 'আপনার দরকারটা বলুন');
     const words = (s, a, b) => s.split(' ').map((w, i) => ({ w, d: (a + i * b).toFixed(2) + 's' }));
     return {
-      eyebrow: L('FREE, NO COMMITMENT', 'ফ্রি, কোনো বাধ্যবাধকতা নেই'),
       title, words: words(title, .1, .08), sw: words(sheetT, .12, .07), sheetT,
       sub: L('Websites, software, social media or events. Tell us in a few taps and we’ll message you on WhatsApp.', 'ওয়েবসাইট, সফটওয়্যার, সোশ্যাল মিডিয়া বা ইভেন্ট। কয়েকটা ট্যাপে জানান, আমরা হোয়াটসঅ্যাপে মেসেজ দেব।'),
       openA: L('Tell us what you need', 'আপনার দরকারটা বলুন'), hStart: L('Start your project', 'প্রজেক্ট শুরু করুন'),
@@ -1050,7 +1049,7 @@ class Component extends DCLogic {
       chips: CH.map((label, i) => ({ label, on: sel[i] ? 'true' : 'false', cls: sel[i] ? 'on' : '', pick: () => { const n = Object.assign({}, this.state.fsel || {}); if (n[i]) delete n[i]; else n[i] = 1; this.setState({ fsel: n }); } })),
       fName: L('Name (optional)', 'নাম (ঐচ্ছিক)'), fWa: L('WhatsApp number', 'হোয়াটসঅ্যাপ নম্বর'), eWa: L('Enter your 11-digit number', 'আপনার ১১ ডিজিটের নম্বর লিখুন'),
       send: L('Send on WhatsApp', 'হোয়াটসঅ্যাপে পাঠান'), opening: L('Opening WhatsApp', 'হোয়াটসঅ্যাপ খুলছে'),
-      note: L('Opens WhatsApp. No spam, no commitment.', 'হোয়াটসঅ্যাপ খুলবে। কোনো স্প্যাম নেই, কোনো বাধ্যবাধকতা নেই।'),
+      note: L('Opens WhatsApp. No spam.', 'হোয়াটসঅ্যাপ খুলবে। কোনো স্প্যাম নেই।'),
       sentT: L('Almost there!', 'প্রায় হয়ে গেছে!'), sentS: L('WhatsApp opened with your details filled in. Press send there and we’ll reply.', 'আপনার তথ্যসহ হোয়াটসঅ্যাপ খুলেছে। সেখানে সেন্ড চাপুন, আমরা উত্তর দেব।'), done: L('Done', 'ঠিক আছে'),
       show: !!st.fOpen, out: st.fOut ? 'out' : '', form: !st.fSent, sent: !!st.fSent, btn: st.fBtn || '', waBad: E.wa ? 'bad' : '',
       open: () => this.fmOpen(), close: () => this.fmClose(), stop: (e) => { try { e.stopPropagation(); } catch (x) {} },
@@ -2637,7 +2636,7 @@ void main(){
       whyEyebrow: L('WHY WEBBO', 'কেন WEBBO'), whyTitle: L('Promises you can hold us to', 'যে কথা আমরা রাখি'), whySub: L('No fake reviews, no vague claims. Just clear commitments, written into every project.', 'কোনো বানানো রিভিউ বা ফাঁকা দাবি নয়। শুধু পরিষ্কার প্রতিশ্রুতি, যা প্রতিটি প্রজেক্টে লিখিত থাকে।'),
       checkLine: L("Don't take our word for it. Open a live site we built and try it on your phone.", 'শুধু আমাদের কথায় বিশ্বাস করবেন না। আমাদের বানানো একটি লাইভ সাইট খুলে নিজের ফোনে দেখুন।'), checkBtn: L('Try a live site', 'লাইভ সাইট দেখুন'),
       faqTitle: L('Questions?', 'প্রশ্ন আছে?'), faqSub: L('The things business owners and creators ask us most. Still unsure? Message us on WhatsApp.', 'ব্যবসার মালিক আর ক্রিয়েটররা আমাদের যা সবচেয়ে বেশি জিজ্ঞেস করেন। আরও জানতে হোয়াটসঅ্যাপে মেসেজ দিন।'),
-      formEyebrow: L('FREE, NO COMMITMENT', 'ফ্রি, কোনো বাধ্যবাধকতা নেই'), orChat: L('Rather just chat? Message us on WhatsApp.', 'সরাসরি কথা বলতে চান? হোয়াটসঅ্যাপে মেসেজ দিন।'), formTitle: L("Got a business? Let's see it online.", 'ব্যবসা আছে? চলুন অনলাইনে দেখি।'), formSub: L("Tell us a little about your business. We'll design how your site could look and send it to you on WhatsApp.", 'আপনার ব্যবসা সম্পর্কে একটু জানান। আপনার সাইট কেমন হতে পারে, তা ডিজাইন করে হোয়াটসঅ্যাপে পাঠিয়ে দেব।'),
+      orChat: L('Rather just chat? Message us on WhatsApp.', 'সরাসরি কথা বলতে চান? হোয়াটসঅ্যাপে মেসেজ দিন।'), formTitle: L("Got a business? Let's see it online.", 'ব্যবসা আছে? চলুন অনলাইনে দেখি।'), formSub: L("Tell us a little about your business. We'll design how your site could look and send it to you on WhatsApp.", 'আপনার ব্যবসা সম্পর্কে একটু জানান। আপনার সাইট কেমন হতে পারে, তা ডিজাইন করে হোয়াটসঅ্যাপে পাঠিয়ে দেব।'),
       fType: L('YOUR BUSINESS', 'আপনার ব্যবসা'), fName: L('BUSINESS NAME', 'ব্যবসার নাম'), fNamePh: L('e.g. Dhanmondi Bakes', 'যেমন: ধানমন্ডি বেকস'), fWa: L('YOUR WHATSAPP', 'আপনার হোয়াটসঅ্যাপ'), fLink: L('FACEBOOK OR INSTAGRAM PAGE (OPTIONAL)', 'ফেসবুক বা ইনস্টাগ্রাম পেজ (ঐচ্ছিক)'), fSend: L('Send me my free mockup', 'আমার ফ্রি মকআপ পাঠান'),
       eType: L('Pick one', 'একটি বেছে নিন'), eName: L('Enter your business name', 'ব্যবসার নাম লিখুন'), eWa: L('Enter a WhatsApp number (11 digits)', 'হোয়াটসঅ্যাপ নম্বর লিখুন (১১ ডিজিট)'),
       sentTitle: L('Almost there!', 'প্রায় হয়ে গেছে!'), sentSub: L('WhatsApp opened with your details filled in. Press send there, and we will reply with your free mockup.', 'আপনার তথ্যসহ হোয়াটসঅ্যাপ খুলেছে। সেখানে সেন্ড চাপুন, আমরা আপনার ফ্রি মকআপ নিয়ে উত্তর দেব।'), again: L('Send another', 'আরেকটি পাঠান'),

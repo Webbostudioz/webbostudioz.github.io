@@ -141,3 +141,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec 2026: removed the 'Tell us what you need' card section (#mockup; the form sheet still opens from hero, services and footer buttons). Footer refined: brand column with social icons, centred 1120px layout, wiggle + hint if buttons are tapped while the switch is off, ripple press effect.
 - 10 Dec 2026: footer: removed the 'READY WHEN YOU ARE' eyebrow and the 'Switched on. Say hi.' line.
 - 10 Dec 2026: footer: removed the Instagram button from the switch buttons; Instagram stays as the icon in the footer brand column.
+- 10 Dec 2026: removed 'FREE, NO COMMITMENT' wording; form note now reads 'Opens WhatsApp. No spam.'

@@ -170,7 +170,6 @@ JS = r'''
     const title = L('Tell us what you need.', 'আপনার দরকারটা বলুন।'), sheetT = L('Tell us what you need', 'আপনার দরকারটা বলুন');
     const words = (s, a, b) => s.split(' ').map((w, i) => ({ w, d: (a + i * b).toFixed(2) + 's' }));
     return {
-      eyebrow: L('FREE, NO COMMITMENT', 'ফ্রি, কোনো বাধ্যবাধকতা নেই'),
       title, words: words(title, .1, .08), sw: words(sheetT, .12, .07), sheetT,
       sub: L('Websites, software, social media or events. Tell us in a few taps and we’ll message you on WhatsApp.', 'ওয়েবসাইট, সফটওয়্যার, সোশ্যাল মিডিয়া বা ইভেন্ট। কয়েকটা ট্যাপে জানান, আমরা হোয়াটসঅ্যাপে মেসেজ দেব।'),
       openA: L('Tell us what you need', 'আপনার দরকারটা বলুন'), hStart: L('Start your project', 'প্রজেক্ট শুরু করুন'),
@@ -181,7 +180,7 @@ JS = r'''
       chips: CH.map((label, i) => ({ label, on: sel[i] ? 'true' : 'false', cls: sel[i] ? 'on' : '', pick: () => { const n = Object.assign({}, this.state.fsel || {}); if (n[i]) delete n[i]; else n[i] = 1; this.setState({ fsel: n }); } })),
       fName: L('Name (optional)', 'নাম (ঐচ্ছিক)'), fWa: L('WhatsApp number', 'হোয়াটসঅ্যাপ নম্বর'), eWa: L('Enter your 11-digit number', 'আপনার ১১ ডিজিটের নম্বর লিখুন'),
       send: L('Send on WhatsApp', 'হোয়াটসঅ্যাপে পাঠান'), opening: L('Opening WhatsApp', 'হোয়াটসঅ্যাপ খুলছে'),
-      note: L('Opens WhatsApp. No spam, no commitment.', 'হোয়াটসঅ্যাপ খুলবে। কোনো স্প্যাম নেই, কোনো বাধ্যবাধকতা নেই।'),
+      note: L('Opens WhatsApp. No spam.', 'হোয়াটসঅ্যাপ খুলবে। কোনো স্প্যাম নেই।'),
       sentT: L('Almost there!', 'প্রায় হয়ে গেছে!'), sentS: L('WhatsApp opened with your details filled in. Press send there and we’ll reply.', 'আপনার তথ্যসহ হোয়াটসঅ্যাপ খুলেছে। সেখানে সেন্ড চাপুন, আমরা উত্তর দেব।'), done: L('Done', 'ঠিক আছে'),
       show: !!st.fOpen, out: st.fOut ? 'out' : '', form: !st.fSent, sent: !!st.fSent, btn: st.fBtn || '', waBad: E.wa ? 'bad' : '',
       open: () => this.fmOpen(), close: () => this.fmClose(), stop: (e) => { try { e.stopPropagation(); } catch (x) {} },
