@@ -25,7 +25,7 @@ JS = r'''
     const CSS = [
       ':host{display:block;margin-top:6px}',
       '*{box-sizing:border-box}',
-      '.term{max-width:980px;margin:0 auto;border:1px solid #2A2A33;border-radius:16px;background:#08080B;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(200,255,61,.04);overflow:hidden}',
+      '.term{width:100%;border:1px solid #2A2A33;border-radius:16px;background:#08080B;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(200,255,61,.04);overflow:hidden}',
       '.tb{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#101015;border-bottom:1px solid #1D1D24}',
       '.tb i{width:11px;height:11px;border-radius:50%;flex:none}.tb i:nth-child(1){background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}',
       '.tb span{margin-left:10px;font:400 12px "JetBrains Mono",ui-monospace,monospace;color:#6A6A74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
@@ -103,7 +103,7 @@ def patch(name, phone):
     i = s.index('<section id="safe"'); j = s.index('</section>', i)
     sec = s[i:j]
     start = sec.index('<div style="position: relative; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, #15151A') if phone else sec.index('<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr)')
-    s = s[:i] + sec[:start] + '<div id="sfHost"></div>\n  ' + s[j:]
+    s = s[:i] + sec[:start] + ('<div id="sfHost"></div>' if phone else '<div id="sfHost" style="margin-top: 56px"></div>') + '\n  ' + s[j:]
     s = s.replace('class Component extends DCLogic {\n', 'class Component extends DCLogic {\n' + JS.replace('__CHECKS__', ck), 1)
     assert s.count('this.bzSync(bn);') == 1
     s = s.replace('this.bzSync(bn);', 'this.bzSync(bn); this.sfSync(bn);', 1)
