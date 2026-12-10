@@ -2,8 +2,8 @@
 import re, json
 OUT = '/home/claude/webbo-canvas/project/'
 MARK = 'ftMount('
-IG_URL = ''   # set to the Instagram profile URL (https://instagram.com/<handle>) to show the Instagram button; empty = hidden
-IG_HANDLE = ''
+IG_URL = 'https://www.instagram.com/webbo.inc/'
+IG_HANDLE = '@webbo.inc'
 
 CSS = r'''
 :host{display:block;--lime:#C8FF3D;--hd:'Space Grotesk','Hind Siliguri',system-ui,sans-serif;--tx:Inter,'Hind Siliguri',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color:#F4F4F0;font:400 15px/1.5 var(--tx)}

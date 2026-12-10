@@ -137,3 +137,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 ## Footer: "The switch" (10 Dec 2026)
 - footer_switch.py (runs after wording.py, before build.py): replaces the old footer with a Shadow DOM island #ftHost. A switch powers on the WhatsApp / "Tell us what you need" (opens the form sheet) buttons; link columns, EN/BN toggle, back-to-top; resets when scrolled away and back.
 - Instagram: set IG_URL (and IG_HANDLE) at the top of footer_switch.py, rebuild; the button and the Follow link appear. Empty = hidden. Facebook, LinkedIn, X are "soon" slots: add them the same way.
+- 10 Dec 2026: Instagram set to https://www.instagram.com/webbo.inc/ (IG_URL in footer_switch.py).
