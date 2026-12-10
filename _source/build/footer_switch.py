@@ -12,7 +12,7 @@ CSS = r'''
 .glow{position:absolute;left:50%;top:90px;width:min(860px,100vw);height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(200,255,61,.24),rgba(200,255,61,0));opacity:0;transition:opacity .9s ease;pointer-events:none}
 .f.on .glow{opacity:1}
 .eyb{position:relative;font:600 11px var(--mono);letter-spacing:.2em;color:#7A7A84}
-h3{position:relative;margin:14px 0 30px;font:700 40px/1.02 var(--hd);letter-spacing:-.05em}
+h3{position:relative;margin:0 0 30px;font:700 40px/1.02 var(--hd);letter-spacing:-.05em}
 h3 em{font-style:normal;color:#3A3A44;transition:color .6s}.f.on h3 em{color:var(--lime)}
 .bn h3{letter-spacing:-.01em;line-height:1.3}.bn .eyb,.bn .col h4,.bn .hint{font-family:var(--tx);letter-spacing:.04em}
 .sw{position:relative;display:block;width:196px;height:110px;border-radius:999px;background:#17171C;border:1px solid #2E2E36;margin:0 auto 16px;transition:background .5s,border-color .5s,box-shadow .6s;box-shadow:inset 0 2px 10px rgba(0,0,0,.6);-webkit-tap-highlight-color:transparent}
@@ -57,7 +57,7 @@ a.ico:active{scale:.9}a.ico:focus-visible{outline:2px solid var(--lime);outline-
 .up{width:44px;height:44px;border-radius:50%;border:1px solid #2A2A33;display:inline-flex;align-items:center;justify-content:center;transition:all .25s}.up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.up:hover{background:var(--lime);color:#0B0B0E;border-color:var(--lime);transform:translateY(-3px)}}.up:active{scale:.9}.up:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (min-width:768px){
-h3{font-size:72px;margin-bottom:34px}
+h3{font-size:72px;margin-bottom:38px}
 .sw{width:248px;height:140px}.sw:before{width:112px;height:112px;left:14px;top:14px}.f.on .sw:before{transform:translateX(108px)}.sw:active:before{width:124px}
 .cols{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}.brand{grid-column:auto}
 }
@@ -103,10 +103,9 @@ JS = r'''
       const soc = (IG ? '<a class="ico" href="' + IG + '" target="_blank" rel="noopener" aria-label="Instagram">' + ICO.ig + '</a>' : '') + off(ICO.fb, 'Facebook') + off(ICO.li, 'LinkedIn') + off(ICO.x, 'X');
       const brand = '<div class="brand">' + LOGO + '<p>' + S('Websites, software, social media and events, from one team in Dhaka.', 'ওয়েবসাইট, সফটওয়্যার, সোশ্যাল মিডিয়া আর ইভেন্ট, ঢাকার একই টিম থেকে।') + '</p><div class="soc">' + soc + '</div>' + (IG && IGH ? '<span class="hdl">' + IGH + '</span>' : '') + '</div>';
       sh.innerHTML = '<style>' + CSS + '</style><div class="f' + (on ? ' on' : '') + (used ? ' used' : '') + (bn ? ' bn' : '') + '" id="f"><div class="glow"></div>'
-        + '<div class="eyb">' + S('READY WHEN YOU ARE', 'প্রস্তুত হলেই শুরু') + '</div>'
         + '<h3>' + S('Switch your<br>business <em>on.</em>', 'আপনার ব্যবসা<br><em>চালু করুন।</em>') + '</h3>'
         + '<button class="sw" id="sw" type="button" aria-pressed="' + on + '" aria-label="' + S('Flip the switch', 'সুইচটা চালু করুন') + '"></button>'
-        + '<div class="hint" id="hint" aria-live="polite">' + (on ? S('● Switched on. Say hi.', '● চালু হয়েছে। হ্যালো বলুন।') : S('↑ tap the switch', '↑ সুইচটা টিপুন')) + '</div>'
+        + '<div class="hint" id="hint" aria-live="polite">' + (on ? '' : S('↑ tap the switch', '↑ সুইচটা টিপুন')) + '</div>'
         + '<div class="acts">' + btn('', WA, ICO.wa, S('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'), S('Say hello', 'হ্যালো বলুন'), ' target="_blank" rel="noopener"')
         + '<a class="b g" id="ask" href="#mockup"' + (on ? '' : ' tabindex="-1" aria-disabled="true"') + '>' + ICO.go + '<span class="t"><i>' + S('Tell us what you need', 'কী দরকার জানান') + '</i><i>' + S('Start your project', 'প্রজেক্ট শুরু করুন') + '</i></span></a>'
         + (IG ? btn('g', IG, ICO.ig, 'Instagram', S('Follow us', 'ফলো করুন'), ' target="_blank" rel="noopener"') : '') + '</div>'
@@ -134,7 +133,7 @@ JS = r'''
       on = !on; used = true;
       const f = sh.getElementById('f'), s = sh.getElementById('sw'), h = sh.getElementById('hint');
       f.classList.toggle('on', on); f.classList.add('used'); s.setAttribute('aria-pressed', on); h.classList.remove('nope');
-      h.textContent = on ? S('● Switched on. Say hi.', '● চালু হয়েছে। হ্যালো বলুন।') : S('↑ tap the switch', '↑ সুইচটা টিপুন');
+      h.textContent = on ? '' : S('↑ tap the switch', '↑ সুইচটা টিপুন');
       sh.querySelectorAll('.b').forEach((a) => { if (on) { a.removeAttribute('tabindex'); a.removeAttribute('aria-disabled'); } else { a.setAttribute('tabindex', '-1'); a.setAttribute('aria-disabled', 'true'); } });
     };
     render();

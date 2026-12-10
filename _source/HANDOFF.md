@@ -139,3 +139,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - Instagram: set IG_URL (and IG_HANDLE) at the top of footer_switch.py, rebuild; the button and the Follow link appear. Empty = hidden. Facebook, LinkedIn, X are "soon" slots: add them the same way.
 - 10 Dec 2026: Instagram set to https://www.instagram.com/webbo.inc/ (IG_URL in footer_switch.py).
 - 10 Dec 2026: removed the 'Tell us what you need' card section (#mockup; the form sheet still opens from hero, services and footer buttons). Footer refined: brand column with social icons, centred 1120px layout, wiggle + hint if buttons are tapped while the switch is off, ripple press effect.
+- 10 Dec 2026: footer: removed the 'READY WHEN YOU ARE' eyebrow and the 'Switched on. Say hi.' line.
