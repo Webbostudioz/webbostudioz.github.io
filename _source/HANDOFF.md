@@ -144,3 +144,6 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec 2026: removed 'FREE, NO COMMITMENT' wording; form note now reads 'Opens WhatsApp. No spam.'
 - 10 Dec 2026: free mockup is for websites only; software, social media and events are confirmed after a consultation or meeting. Updated Process step 2 ('Mockup or meeting') and Terms ('Mockups and consultations').
 - 10 Dec 2026: Bangla review pass: desktop nav 'FAQ' now shows 'প্রশ্নোত্তর' in Bangla (nFaq). No other untranslated visible text found (only brand names and demo data).
+
+## Marketing assets (10 Dec 2026)
+- `_source/marketing-assets/posters/`: the 3 Webbo posters (story 9:16 and square 1:1), rendered stills (png) and 8 s videos (mp4), plus their HTML sources (`p1-story.html` etc.) and `shoot.py` (Playwright script that renders stills and videos; it expects Chrome at /usr/bin/google-chrome and the HTML files in /home/claude/posters, so change those paths on a new machine). Starting material for the Instagram page @webbo.inc.
