@@ -552,7 +552,7 @@ html.fm-in .fm-sec .fm-wd>span{animation:fm-wd .95s cubic-bezier(.16,1,.3,1) bot
       <a class="wz-nl" href="#work" style="--nlp: 14px; --nlb: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: #C9C9CF">{{t.nWork}}</a>
       <a class="wz-nl" href="#services" style="--nlp: 14px; --nlb: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: #C9C9CF">{{t.nServices}}</a>
       <a class="wz-nl" href="#process" style="--nlp: 14px; --nlb: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: #C9C9CF">{{t.nProcess}}</a>
-      <a class="wz-nl" href="#faq" style="--nlp: 14px; --nlb: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: #C9C9CF">FAQ</a>
+      <a class="wz-nl" href="#faq" style="--nlp: 14px; --nlb: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; color: #C9C9CF">{{t.nFaq}}</a>
       <div role="group" aria-label="Language" style="position: relative; display: inline-flex; margin-left: 10px; padding: 4px; border-radius: 999px; border: 1px solid #2A2A33; background: #111116">
         <span aria-hidden="true" style="position: absolute; top: 4px; left: 4px; width: 50px; height: 36px; border-radius: 999px; background: #F4F4F0; transform: translateX({{langX}}); transition: transform .4s cubic-bezier(.16,1,.3,1)"></span>
         <button class="wz-ui" type="button" aria-pressed="{{enOn}}" onClick="{{ toEn }}" style="position: relative; width: 50px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: {{enFg}}; font: 600 13px Inter, sans-serif; cursor: pointer">EN</button>
@@ -2625,7 +2625,7 @@ void main(){
     this.bzSync(bn); this.sfSync(bn); this.svSync(bn); this.ftSync(bn);
     const L = (en, b) => (bn ? b : en);
     const t = {
-      nWork: L('Work', 'কাজ'), nServices: L('Services', 'সার্ভিস'), nProcess: L('Process', 'প্রক্রিয়া'), wa: L('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'),
+      nWork: L('Work', 'কাজ'), nServices: L('Services', 'সার্ভিস'), nProcess: L('Process', 'প্রক্রিয়া'), nFaq: L('FAQ', 'প্রশ্নোত্তর'), wa: L('Chat on WhatsApp', 'হোয়াটসঅ্যাপে কথা বলুন'),
       eyebrow: L('WEB STUDIO · DHAKA', 'ওয়েব স্টুডিও · ঢাকা'), h1a: L('What do you run?', 'আপনার কিসের ব্যবসা?'), h1b: L("We'll show you its website.", 'আমরা দেখাব তার ওয়েবসাইট।'), pickLabel: L('Pick your business', 'আপনার ব্যবসা বেছে নিন'),
       workEyebrow: L('OUR WORK', 'আমাদের কাজ'), workTitle: L('Selected work', 'বাছাই করা কাজ'), workHint: L('Hover a project to scroll through it. Switch to phone view to see it on mobile.', 'স্ক্রল করে দেখতে প্রজেক্টের ওপর মাউস রাখুন। মোবাইলে কেমন দেখায়, ফোন ভিউতে দেখুন।'),
       visit: L('Visit site', 'সাইট দেখুন'), building: L('Being built', 'তৈরি হচ্ছে'),

@@ -36,3 +36,15 @@ for name in ('Main.dc.html', 'HomePhone.dc.html'):
         assert s.count(a) == 1, (name, s.count(a), a[:70])
         s = s.replace(a, b)
     open(OUT + name, 'w').write(s); print(name, len(s))
+
+# nav: translate the FAQ link (Main template literal) and define nFaq in both files' strings
+for name in ('Main.dc.html', 'HomePhone.dc.html'):
+    s = open(OUT + name).read()
+    if name == 'Main.dc.html':
+        a = 'color: #C9C9CF">FAQ</a>'
+        assert s.count(a) == 1
+        s = s.replace(a, 'color: #C9C9CF">{{t.nFaq}}</a>')
+    k = "nProcess: L('Process', 'প্রক্রিয়া')"
+    assert s.count(k) == 1, name
+    s = s.replace(k, k + ", nFaq: L('FAQ', 'প্রশ্নোত্তর')")
+    open(OUT + name, 'w').write(s)

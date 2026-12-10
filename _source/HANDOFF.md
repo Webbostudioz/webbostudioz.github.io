@@ -143,3 +143,4 @@ Careful when copying the built site into this repo: `/home/claude/webbo-site/` m
 - 10 Dec 2026: footer: removed the Instagram button from the switch buttons; Instagram stays as the icon in the footer brand column.
 - 10 Dec 2026: removed 'FREE, NO COMMITMENT' wording; form note now reads 'Opens WhatsApp. No spam.'
 - 10 Dec 2026: free mockup is for websites only; software, social media and events are confirmed after a consultation or meeting. Updated Process step 2 ('Mockup or meeting') and Terms ('Mockups and consultations').
+- 10 Dec 2026: Bangla review pass: desktop nav 'FAQ' now shows 'প্রশ্নোত্তর' in Bangla (nFaq). No other untranslated visible text found (only brand names and demo data).
